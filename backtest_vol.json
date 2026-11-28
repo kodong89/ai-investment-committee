@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T23:15:35Z",
+ "updated": "2026-11-28T23:21:03Z",
  "period": "2023-11-29 ~ 2026-11-27",
  "rules": {
   "진입": "신호가 난 다음 날 시가 (라쉬키는 신호 봉 고가 돌파 시)",
@@ -351,6 +351,177 @@
     "strong_share_pct": 72.9,
     "strong_exp_r": 1.482,
     "normal_exp_r": 1.049
+   },
+   "vix_lo": {
+    "trades": 172,
+    "win_rate": 42.4,
+    "avg_win_r": 3.52,
+    "avg_loss_r": -0.77,
+    "expectancy_r": 1.051,
+    "profit_factor": 3.37,
+    "avg_days": 17.7,
+    "total_r": 180.7,
+    "equity_ret_pct": 426.3,
+    "mdd_pct": -15.3,
+    "best_r": 28.71,
+    "worst_r": -1.55,
+    "per_year": {
+     "2023": 15,
+     "2024": 63,
+     "2025": 59,
+     "2026": 35
+    },
+    "max_open": 17,
+    "over4_pct": 50.4,
+    "pf_1": {
+     "ret_pct": 210.9,
+     "cagr_pct": 47.3,
+     "mdd_pct": -14.4,
+     "taken": 91,
+     "skipped": 81,
+     "avg_invested_pct": 43
+    },
+    "pf_2": {
+     "ret_pct": 479.3,
+     "cagr_pct": 82.1,
+     "mdd_pct": -26.3,
+     "taken": 91,
+     "skipped": 81,
+     "avg_invested_pct": 78
+    },
+    "pf_15": {
+     "ret_pct": 349.2,
+     "cagr_pct": 67.0,
+     "mdd_pct": -20.9,
+     "taken": 91,
+     "skipped": 81,
+     "avg_invested_pct": 62
+    },
+    "pf_conv": {
+     "ret_pct": 484.6,
+     "cagr_pct": 82.7,
+     "mdd_pct": -22.6,
+     "taken": 91,
+     "skipped": 81,
+     "avg_invested_pct": 70
+    },
+    "strong_share_pct": 72.1,
+    "strong_exp_r": 1.254,
+    "normal_exp_r": 0.525
+   },
+   "vix_mid": {
+    "trades": 24,
+    "win_rate": 41.7,
+    "avg_win_r": 2.68,
+    "avg_loss_r": -0.88,
+    "expectancy_r": 0.605,
+    "profit_factor": 2.18,
+    "avg_days": 14.9,
+    "total_r": 14.5,
+    "equity_ret_pct": 14.9,
+    "mdd_pct": -5.7,
+    "best_r": 6.93,
+    "worst_r": -1.02,
+    "per_year": {
+     "2024": 6,
+     "2025": 12,
+     "2026": 6
+    },
+    "max_open": 3,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": 14.6,
+     "cagr_pct": 8.4,
+     "mdd_pct": -5.8,
+     "taken": 24,
+     "skipped": 0,
+     "avg_invested_pct": 23
+    },
+    "pf_2": {
+     "ret_pct": 29.7,
+     "cagr_pct": 16.6,
+     "mdd_pct": -11.3,
+     "taken": 24,
+     "skipped": 0,
+     "avg_invested_pct": 46
+    },
+    "pf_15": {
+     "ret_pct": 21.8,
+     "cagr_pct": 12.4,
+     "mdd_pct": -8.6,
+     "taken": 24,
+     "skipped": 0,
+     "avg_invested_pct": 35
+    },
+    "pf_conv": {
+     "ret_pct": 12.6,
+     "cagr_pct": 7.3,
+     "mdd_pct": -8.7,
+     "taken": 24,
+     "skipped": 0,
+     "avg_invested_pct": 34
+    },
+    "strong_share_pct": 50.0,
+    "strong_exp_r": -0.167,
+    "normal_exp_r": 1.377
+   },
+   "vix_hi": {
+    "trades": 2,
+    "win_rate": 50.0,
+    "avg_win_r": 0.06,
+    "avg_loss_r": -1.01,
+    "expectancy_r": -0.476,
+    "profit_factor": 0.06,
+    "avg_days": 8.5,
+    "total_r": -1.0,
+    "equity_ret_pct": -1.0,
+    "mdd_pct": -1.0,
+    "best_r": 0.06,
+    "worst_r": -1.01,
+    "per_year": {
+     "2024": 1,
+     "2025": 1
+    },
+    "max_open": 1,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -1.0,
+     "cagr_pct": -1.1,
+     "mdd_pct": -1.0,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 14
+    },
+    "pf_2": {
+     "ret_pct": -1.9,
+     "cagr_pct": -2.2,
+     "mdd_pct": -2.0,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 27
+    },
+    "pf_15": {
+     "ret_pct": -1.4,
+     "cagr_pct": -1.6,
+     "mdd_pct": -1.5,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 20
+    },
+    "pf_conv": {
+     "ret_pct": -1.9,
+     "cagr_pct": -2.2,
+     "mdd_pct": -2.0,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 27
+    },
+    "strong_share_pct": 100.0,
+    "strong_exp_r": -0.476,
+    "normal_exp_r": 0.0
+   },
+   "idx_dn": {
+    "trades": 0
    },
    "hot": {
     "trades": 177,
@@ -2049,7 +2220,9 @@
      "stop_pct": 6.77,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.520000457763672,
+     "idx_up": true
     },
     {
      "sym": "PLTR",
@@ -2062,7 +2235,9 @@
      "stop_pct": 6.27,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.84000015258789,
+     "idx_up": true
     },
     {
      "sym": "CRWD",
@@ -2075,7 +2250,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.200000762939453,
+     "idx_up": true
     },
     {
      "sym": "NET",
@@ -2088,7 +2265,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.200000762939453,
+     "idx_up": true
     },
     {
      "sym": "SNOW",
@@ -2101,7 +2280,9 @@
      "stop_pct": 7.78,
      "strong": true,
      "market": "us",
-     "group": "faded"
+     "group": "faded",
+     "vix": 15.210000038146973,
+     "idx_up": true
     },
     {
      "sym": "ANET",
@@ -2114,7 +2295,9 @@
      "stop_pct": 6.5,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.079999923706055,
+     "idx_up": true
     },
     {
      "sym": "NVDA",
@@ -2127,7 +2310,9 @@
      "stop_pct": 5.22,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 16.040000915527344,
+     "idx_up": true
     },
     {
      "sym": "HOOD",
@@ -2140,7 +2325,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.850000381469727,
+     "idx_up": true
     }
    ]
   },
@@ -2316,6 +2503,232 @@
     "strong_share_pct": 71.9,
     "strong_exp_r": 1.224,
     "normal_exp_r": 0.513
+   },
+   "vix_lo": {
+    "trades": 184,
+    "win_rate": 41.3,
+    "avg_win_r": 3.5,
+    "avg_loss_r": -0.78,
+    "expectancy_r": 0.989,
+    "profit_factor": 3.16,
+    "avg_days": 17.3,
+    "total_r": 182.0,
+    "equity_ret_pct": 431.4,
+    "mdd_pct": -15.3,
+    "best_r": 28.71,
+    "worst_r": -1.7,
+    "per_year": {
+     "2023": 16,
+     "2024": 69,
+     "2025": 64,
+     "2026": 35
+    },
+    "max_open": 17,
+    "over4_pct": 53.8,
+    "pf_1": {
+     "ret_pct": 212.1,
+     "cagr_pct": 47.5,
+     "mdd_pct": -14.4,
+     "taken": 92,
+     "skipped": 92,
+     "avg_invested_pct": 43
+    },
+    "pf_2": {
+     "ret_pct": 482.7,
+     "cagr_pct": 82.5,
+     "mdd_pct": -26.3,
+     "taken": 92,
+     "skipped": 92,
+     "avg_invested_pct": 79
+    },
+    "pf_15": {
+     "ret_pct": 351.7,
+     "cagr_pct": 67.3,
+     "mdd_pct": -20.9,
+     "taken": 92,
+     "skipped": 92,
+     "avg_invested_pct": 63
+    },
+    "pf_conv": {
+     "ret_pct": 488.1,
+     "cagr_pct": 83.1,
+     "mdd_pct": -22.6,
+     "taken": 92,
+     "skipped": 92,
+     "avg_invested_pct": 71
+    },
+    "strong_share_pct": 72.8,
+    "strong_exp_r": 1.19,
+    "normal_exp_r": 0.45
+   },
+   "vix_mid": {
+    "trades": 27,
+    "win_rate": 44.4,
+    "avg_win_r": 2.41,
+    "avg_loss_r": -0.89,
+    "expectancy_r": 0.577,
+    "profit_factor": 2.17,
+    "avg_days": 15.6,
+    "total_r": 15.6,
+    "equity_ret_pct": 16.1,
+    "mdd_pct": -6.3,
+    "best_r": 6.93,
+    "worst_r": -1.02,
+    "per_year": {
+     "2024": 8,
+     "2025": 13,
+     "2026": 6
+    },
+    "max_open": 4,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": 15.7,
+     "cagr_pct": 9.0,
+     "mdd_pct": -6.3,
+     "taken": 27,
+     "skipped": 0,
+     "avg_invested_pct": 26
+    },
+    "pf_2": {
+     "ret_pct": 31.9,
+     "cagr_pct": 17.8,
+     "mdd_pct": -12.3,
+     "taken": 27,
+     "skipped": 0,
+     "avg_invested_pct": 52
+    },
+    "pf_15": {
+     "ret_pct": 23.5,
+     "cagr_pct": 13.3,
+     "mdd_pct": -9.4,
+     "taken": 27,
+     "skipped": 0,
+     "avg_invested_pct": 39
+    },
+    "pf_conv": {
+     "ret_pct": 16.0,
+     "cagr_pct": 9.2,
+     "mdd_pct": -8.8,
+     "taken": 27,
+     "skipped": 0,
+     "avg_invested_pct": 40
+    },
+    "strong_share_pct": 51.9,
+    "strong_exp_r": 0.004,
+    "normal_exp_r": 1.193
+   },
+   "vix_hi": {
+    "trades": 4,
+    "win_rate": 50.0,
+    "avg_win_r": 0.06,
+    "avg_loss_r": -0.87,
+    "expectancy_r": -0.407,
+    "profit_factor": 0.07,
+    "avg_days": 6.0,
+    "total_r": -1.6,
+    "equity_ret_pct": -1.6,
+    "mdd_pct": -1.7,
+    "best_r": 0.06,
+    "worst_r": -1.01,
+    "per_year": {
+     "2024": 1,
+     "2025": 2,
+     "2026": 1
+    },
+    "max_open": 1,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -1.6,
+     "cagr_pct": -0.8,
+     "mdd_pct": -1.7,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 13
+    },
+    "pf_2": {
+     "ret_pct": -3.2,
+     "cagr_pct": -1.7,
+     "mdd_pct": -3.5,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 26
+    },
+    "pf_15": {
+     "ret_pct": -2.4,
+     "cagr_pct": -1.3,
+     "mdd_pct": -2.6,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 20
+    },
+    "pf_conv": {
+     "ret_pct": -2.6,
+     "cagr_pct": -1.3,
+     "mdd_pct": -2.7,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 20
+    },
+    "strong_share_pct": 50.0,
+    "strong_exp_r": -0.476,
+    "normal_exp_r": -0.338
+   },
+   "idx_dn": {
+    "trades": 17,
+    "win_rate": 35.3,
+    "avg_win_r": 1.86,
+    "avg_loss_r": -0.86,
+    "expectancy_r": 0.098,
+    "profit_factor": 1.18,
+    "avg_days": 13.0,
+    "total_r": 1.7,
+    "equity_ret_pct": 1.3,
+    "mdd_pct": -7.8,
+    "best_r": 7.51,
+    "worst_r": -1.7,
+    "per_year": {
+     "2023": 1,
+     "2024": 8,
+     "2025": 7,
+     "2026": 1
+    },
+    "max_open": 4,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": 1.2,
+     "cagr_pct": 0.4,
+     "mdd_pct": -7.8,
+     "taken": 17,
+     "skipped": 0,
+     "avg_invested_pct": 22
+    },
+    "pf_2": {
+     "ret_pct": 2.1,
+     "cagr_pct": 0.7,
+     "mdd_pct": -14.8,
+     "taken": 17,
+     "skipped": 0,
+     "avg_invested_pct": 44
+    },
+    "pf_15": {
+     "ret_pct": 1.5,
+     "cagr_pct": 0.5,
+     "mdd_pct": -11.5,
+     "taken": 17,
+     "skipped": 0,
+     "avg_invested_pct": 34
+    },
+    "pf_conv": {
+     "ret_pct": 6.8,
+     "cagr_pct": 2.2,
+     "mdd_pct": -11.4,
+     "taken": 17,
+     "skipped": 0,
+     "avg_invested_pct": 37
+    },
+    "strong_share_pct": 70.6,
+    "strong_exp_r": 0.505,
+    "normal_exp_r": -0.879
    },
    "hot": {
     "trades": 194,
@@ -4015,7 +4428,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 26.799999237060547,
+     "idx_up": false
     },
     {
      "sym": "TSLA",
@@ -4028,7 +4443,9 @@
      "stop_pct": 6.77,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.520000457763672,
+     "idx_up": true
     },
     {
      "sym": "PLTR",
@@ -4041,7 +4458,9 @@
      "stop_pct": 6.27,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.84000015258789,
+     "idx_up": true
     },
     {
      "sym": "CRWD",
@@ -4054,7 +4473,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.200000762939453,
+     "idx_up": true
     },
     {
      "sym": "NET",
@@ -4067,7 +4488,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.200000762939453,
+     "idx_up": true
     },
     {
      "sym": "SNOW",
@@ -4080,7 +4503,9 @@
      "stop_pct": 7.78,
      "strong": true,
      "market": "us",
-     "group": "faded"
+     "group": "faded",
+     "vix": 15.210000038146973,
+     "idx_up": true
     },
     {
      "sym": "ANET",
@@ -4093,7 +4518,9 @@
      "stop_pct": 6.5,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.079999923706055,
+     "idx_up": true
     },
     {
      "sym": "NVDA",
@@ -4106,7 +4533,9 @@
      "stop_pct": 5.22,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 16.040000915527344,
+     "idx_up": true
     }
    ]
   },
@@ -4282,6 +4711,177 @@
     "strong_share_pct": 73.5,
     "strong_exp_r": 0.697,
     "normal_exp_r": 1.016
+   },
+   "vix_lo": {
+    "trades": 174,
+    "win_rate": 46.6,
+    "avg_win_r": 2.39,
+    "avg_loss_r": -0.78,
+    "expectancy_r": 0.692,
+    "profit_factor": 2.65,
+    "avg_days": 17.1,
+    "total_r": 120.5,
+    "equity_ret_pct": 215.7,
+    "mdd_pct": -7.3,
+    "best_r": 20.51,
+    "worst_r": -1.55,
+    "per_year": {
+     "2023": 15,
+     "2024": 64,
+     "2025": 60,
+     "2026": 35
+    },
+    "max_open": 16,
+    "over4_pct": 50.2,
+    "pf_1": {
+     "ret_pct": 126.6,
+     "cagr_pct": 32.2,
+     "mdd_pct": -9.0,
+     "taken": 95,
+     "skipped": 79,
+     "avg_invested_pct": 43
+    },
+    "pf_2": {
+     "ret_pct": 296.7,
+     "cagr_pct": 60.1,
+     "mdd_pct": -17.0,
+     "taken": 95,
+     "skipped": 79,
+     "avg_invested_pct": 79
+    },
+    "pf_15": {
+     "ret_pct": 211.1,
+     "cagr_pct": 47.3,
+     "mdd_pct": -13.2,
+     "taken": 95,
+     "skipped": 79,
+     "avg_invested_pct": 63
+    },
+    "pf_conv": {
+     "ret_pct": 280.3,
+     "cagr_pct": 57.8,
+     "mdd_pct": -15.3,
+     "taken": 95,
+     "skipped": 79,
+     "avg_invested_pct": 71
+    },
+    "strong_share_pct": 72.4,
+    "strong_exp_r": 0.742,
+    "normal_exp_r": 0.562
+   },
+   "vix_mid": {
+    "trades": 24,
+    "win_rate": 41.7,
+    "avg_win_r": 2.14,
+    "avg_loss_r": -0.88,
+    "expectancy_r": 0.377,
+    "profit_factor": 1.74,
+    "avg_days": 14.9,
+    "total_r": 9.1,
+    "equity_ret_pct": 9.1,
+    "mdd_pct": -5.7,
+    "best_r": 4.46,
+    "worst_r": -1.02,
+    "per_year": {
+     "2024": 6,
+     "2025": 12,
+     "2026": 6
+    },
+    "max_open": 3,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": 8.9,
+     "cagr_pct": 5.2,
+     "mdd_pct": -5.8,
+     "taken": 24,
+     "skipped": 0,
+     "avg_invested_pct": 23
+    },
+    "pf_2": {
+     "ret_pct": 17.9,
+     "cagr_pct": 10.2,
+     "mdd_pct": -11.3,
+     "taken": 24,
+     "skipped": 0,
+     "avg_invested_pct": 46
+    },
+    "pf_15": {
+     "ret_pct": 13.2,
+     "cagr_pct": 7.6,
+     "mdd_pct": -8.6,
+     "taken": 24,
+     "skipped": 0,
+     "avg_invested_pct": 35
+    },
+    "pf_conv": {
+     "ret_pct": 7.5,
+     "cagr_pct": 4.4,
+     "mdd_pct": -8.7,
+     "taken": 24,
+     "skipped": 0,
+     "avg_invested_pct": 34
+    },
+    "strong_share_pct": 50.0,
+    "strong_exp_r": -0.134,
+    "normal_exp_r": 0.888
+   },
+   "vix_hi": {
+    "trades": 2,
+    "win_rate": 50.0,
+    "avg_win_r": 0.06,
+    "avg_loss_r": -1.01,
+    "expectancy_r": -0.476,
+    "profit_factor": 0.06,
+    "avg_days": 8.5,
+    "total_r": -1.0,
+    "equity_ret_pct": -1.0,
+    "mdd_pct": -1.0,
+    "best_r": 0.06,
+    "worst_r": -1.01,
+    "per_year": {
+     "2024": 1,
+     "2025": 1
+    },
+    "max_open": 1,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -1.0,
+     "cagr_pct": -1.1,
+     "mdd_pct": -1.0,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 14
+    },
+    "pf_2": {
+     "ret_pct": -1.9,
+     "cagr_pct": -2.2,
+     "mdd_pct": -2.0,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 27
+    },
+    "pf_15": {
+     "ret_pct": -1.4,
+     "cagr_pct": -1.6,
+     "mdd_pct": -1.5,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 20
+    },
+    "pf_conv": {
+     "ret_pct": -1.9,
+     "cagr_pct": -2.2,
+     "mdd_pct": -2.0,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 27
+    },
+    "strong_share_pct": 100.0,
+    "strong_exp_r": -0.476,
+    "normal_exp_r": 0.0
+   },
+   "idx_dn": {
+    "trades": 0
    },
    "hot": {
     "trades": 179,
@@ -5980,7 +6580,9 @@
      "stop_pct": 6.77,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.520000457763672,
+     "idx_up": true
     },
     {
      "sym": "PLTR",
@@ -5993,7 +6595,9 @@
      "stop_pct": 6.27,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.84000015258789,
+     "idx_up": true
     },
     {
      "sym": "CRWD",
@@ -6006,7 +6610,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.200000762939453,
+     "idx_up": true
     },
     {
      "sym": "NET",
@@ -6019,7 +6625,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.200000762939453,
+     "idx_up": true
     },
     {
      "sym": "SNOW",
@@ -6032,7 +6640,9 @@
      "stop_pct": 7.78,
      "strong": true,
      "market": "us",
-     "group": "faded"
+     "group": "faded",
+     "vix": 15.210000038146973,
+     "idx_up": true
     },
     {
      "sym": "ANET",
@@ -6045,7 +6655,9 @@
      "stop_pct": 6.5,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.079999923706055,
+     "idx_up": true
     },
     {
      "sym": "NVDA",
@@ -6058,7 +6670,9 @@
      "stop_pct": 5.22,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 16.040000915527344,
+     "idx_up": true
     },
     {
      "sym": "HOOD",
@@ -6071,7 +6685,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.850000381469727,
+     "idx_up": true
     }
    ]
   },
@@ -6247,6 +6863,230 @@
     "strong_share_pct": 73.5,
     "strong_exp_r": 0.509,
     "normal_exp_r": 0.63
+   },
+   "vix_lo": {
+    "trades": 134,
+    "win_rate": 43.3,
+    "avg_win_r": 2.53,
+    "avg_loss_r": -0.82,
+    "expectancy_r": 0.632,
+    "profit_factor": 2.37,
+    "avg_days": 16.9,
+    "total_r": 84.7,
+    "equity_ret_pct": 122.4,
+    "mdd_pct": -8.9,
+    "best_r": 20.51,
+    "worst_r": -1.7,
+    "per_year": {
+     "2023": 11,
+     "2024": 59,
+     "2025": 44,
+     "2026": 20
+    },
+    "max_open": 14,
+    "over4_pct": 37.3,
+    "pf_1": {
+     "ret_pct": 100.5,
+     "cagr_pct": 27.3,
+     "mdd_pct": -6.9,
+     "taken": 87,
+     "skipped": 47,
+     "avg_invested_pct": 41
+    },
+    "pf_2": {
+     "ret_pct": 219.6,
+     "cagr_pct": 49.7,
+     "mdd_pct": -13.5,
+     "taken": 87,
+     "skipped": 47,
+     "avg_invested_pct": 76
+    },
+    "pf_15": {
+     "ret_pct": 163.3,
+     "cagr_pct": 40.0,
+     "mdd_pct": -10.2,
+     "taken": 87,
+     "skipped": 47,
+     "avg_invested_pct": 60
+    },
+    "pf_conv": {
+     "ret_pct": 208.0,
+     "cagr_pct": 47.8,
+     "mdd_pct": -10.9,
+     "taken": 87,
+     "skipped": 47,
+     "avg_invested_pct": 67
+    },
+    "strong_share_pct": 76.1,
+    "strong_exp_r": 0.754,
+    "normal_exp_r": 0.244
+   },
+   "vix_mid": {
+    "trades": 21,
+    "win_rate": 52.4,
+    "avg_win_r": 2.05,
+    "avg_loss_r": -0.89,
+    "expectancy_r": 0.655,
+    "profit_factor": 2.55,
+    "avg_days": 18.0,
+    "total_r": 13.7,
+    "equity_ret_pct": 14.3,
+    "mdd_pct": -4.4,
+    "best_r": 4.46,
+    "worst_r": -1.02,
+    "per_year": {
+     "2024": 7,
+     "2025": 11,
+     "2026": 3
+    },
+    "max_open": 4,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": 14.0,
+     "cagr_pct": 8.4,
+     "mdd_pct": -4.4,
+     "taken": 21,
+     "skipped": 0,
+     "avg_invested_pct": 25
+    },
+    "pf_2": {
+     "ret_pct": 28.9,
+     "cagr_pct": 16.9,
+     "mdd_pct": -8.6,
+     "taken": 21,
+     "skipped": 0,
+     "avg_invested_pct": 50
+    },
+    "pf_15": {
+     "ret_pct": 21.1,
+     "cagr_pct": 12.5,
+     "mdd_pct": -6.5,
+     "taken": 21,
+     "skipped": 0,
+     "avg_invested_pct": 38
+    },
+    "pf_conv": {
+     "ret_pct": 16.0,
+     "cagr_pct": 9.5,
+     "mdd_pct": -5.9,
+     "taken": 21,
+     "skipped": 0,
+     "avg_invested_pct": 40
+    },
+    "strong_share_pct": 52.4,
+    "strong_exp_r": 0.151,
+    "normal_exp_r": 1.209
+   },
+   "vix_hi": {
+    "trades": 1,
+    "win_rate": 100.0,
+    "avg_win_r": 0.06,
+    "avg_loss_r": 0,
+    "expectancy_r": 0.055,
+    "profit_factor": null,
+    "avg_days": 2.0,
+    "total_r": 0.1,
+    "equity_ret_pct": 0.1,
+    "mdd_pct": 0.0,
+    "best_r": 0.06,
+    "worst_r": 0.06,
+    "per_year": {
+     "2026": 1
+    },
+    "max_open": 1,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": 0.1,
+     "cagr_pct": 0.6,
+     "mdd_pct": 0.0,
+     "taken": 1,
+     "skipped": 0,
+     "avg_invested_pct": 12
+    },
+    "pf_2": {
+     "ret_pct": 0.1,
+     "cagr_pct": 1.1,
+     "mdd_pct": 0.0,
+     "taken": 1,
+     "skipped": 0,
+     "avg_invested_pct": 25
+    },
+    "pf_15": {
+     "ret_pct": 0.1,
+     "cagr_pct": 0.8,
+     "mdd_pct": 0.0,
+     "taken": 1,
+     "skipped": 0,
+     "avg_invested_pct": 19
+    },
+    "pf_conv": {
+     "ret_pct": 0.1,
+     "cagr_pct": 0.6,
+     "mdd_pct": 0.0,
+     "taken": 1,
+     "skipped": 0,
+     "avg_invested_pct": 12
+    },
+    "strong_share_pct": 0.0,
+    "strong_exp_r": 0.0,
+    "normal_exp_r": 0.055
+   },
+   "idx_dn": {
+    "trades": 12,
+    "win_rate": 41.7,
+    "avg_win_r": 0.84,
+    "avg_loss_r": -0.93,
+    "expectancy_r": -0.194,
+    "profit_factor": 0.64,
+    "avg_days": 12.5,
+    "total_r": -2.3,
+    "equity_ret_pct": -2.4,
+    "mdd_pct": -5.7,
+    "best_r": 1.82,
+    "worst_r": -1.7,
+    "per_year": {
+     "2023": 1,
+     "2024": 6,
+     "2025": 4,
+     "2026": 1
+    },
+    "max_open": 3,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -2.4,
+     "cagr_pct": -0.8,
+     "mdd_pct": -5.7,
+     "taken": 12,
+     "skipped": 0,
+     "avg_invested_pct": 20
+    },
+    "pf_2": {
+     "ret_pct": -4.4,
+     "cagr_pct": -1.5,
+     "mdd_pct": -10.8,
+     "taken": 12,
+     "skipped": 0,
+     "avg_invested_pct": 39
+    },
+    "pf_15": {
+     "ret_pct": -3.6,
+     "cagr_pct": -1.2,
+     "mdd_pct": -8.5,
+     "taken": 12,
+     "skipped": 0,
+     "avg_invested_pct": 30
+    },
+    "pf_conv": {
+     "ret_pct": -0.8,
+     "cagr_pct": -0.3,
+     "mdd_pct": -7.3,
+     "taken": 12,
+     "skipped": 0,
+     "avg_invested_pct": 31
+    },
+    "strong_share_pct": 66.7,
+    "strong_exp_r": 0.167,
+    "normal_exp_r": -0.916
    },
    "hot": {
     "trades": 139,
@@ -7936,7 +8776,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 26.799999237060547,
+     "idx_up": false
     },
     {
      "sym": "PLTR",
@@ -7949,7 +8791,9 @@
      "stop_pct": 6.27,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.84000015258789,
+     "idx_up": true
     },
     {
      "sym": "CRWD",
@@ -7962,7 +8806,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.200000762939453,
+     "idx_up": true
     },
     {
      "sym": "SNOW",
@@ -7975,7 +8821,9 @@
      "stop_pct": 7.78,
      "strong": true,
      "market": "us",
-     "group": "faded"
+     "group": "faded",
+     "vix": 15.210000038146973,
+     "idx_up": true
     },
     {
      "sym": "HOOD",
@@ -7988,7 +8836,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.850000381469727,
+     "idx_up": true
     },
     {
      "sym": "NVDA",
@@ -8001,7 +8851,9 @@
      "stop_pct": 6.42,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.430000305175781,
+     "idx_up": true
     },
     {
      "sym": "SNOW",
@@ -8014,7 +8866,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "faded"
+     "group": "faded",
+     "vix": 14.529999732971191,
+     "idx_up": true
     },
     {
      "sym": "CRWD",
@@ -8027,7 +8881,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.430000305175781,
+     "idx_up": true
     }
    ]
   },
@@ -8203,6 +9059,232 @@
     "strong_share_pct": 72.3,
     "strong_exp_r": 0.577,
     "normal_exp_r": 0.49
+   },
+   "vix_lo": {
+    "trades": 186,
+    "win_rate": 45.2,
+    "avg_win_r": 2.38,
+    "avg_loss_r": -0.79,
+    "expectancy_r": 0.642,
+    "profit_factor": 2.48,
+    "avg_days": 16.8,
+    "total_r": 119.4,
+    "equity_ret_pct": 211.8,
+    "mdd_pct": -7.3,
+    "best_r": 20.51,
+    "worst_r": -1.7,
+    "per_year": {
+     "2023": 16,
+     "2024": 70,
+     "2025": 65,
+     "2026": 35
+    },
+    "max_open": 16,
+    "over4_pct": 53.5,
+    "pf_1": {
+     "ret_pct": 127.4,
+     "cagr_pct": 32.4,
+     "mdd_pct": -9.0,
+     "taken": 96,
+     "skipped": 90,
+     "avg_invested_pct": 43
+    },
+    "pf_2": {
+     "ret_pct": 298.9,
+     "cagr_pct": 60.4,
+     "mdd_pct": -17.0,
+     "taken": 96,
+     "skipped": 90,
+     "avg_invested_pct": 80
+    },
+    "pf_15": {
+     "ret_pct": 212.8,
+     "cagr_pct": 47.6,
+     "mdd_pct": -13.2,
+     "taken": 96,
+     "skipped": 90,
+     "avg_invested_pct": 63
+    },
+    "pf_conv": {
+     "ret_pct": 282.5,
+     "cagr_pct": 58.1,
+     "mdd_pct": -15.3,
+     "taken": 96,
+     "skipped": 90,
+     "avg_invested_pct": 71
+    },
+    "strong_share_pct": 73.1,
+    "strong_exp_r": 0.699,
+    "normal_exp_r": 0.486
+   },
+   "vix_mid": {
+    "trades": 27,
+    "win_rate": 44.4,
+    "avg_win_r": 1.97,
+    "avg_loss_r": -0.89,
+    "expectancy_r": 0.38,
+    "profit_factor": 1.77,
+    "avg_days": 15.6,
+    "total_r": 10.3,
+    "equity_ret_pct": 10.4,
+    "mdd_pct": -6.3,
+    "best_r": 4.46,
+    "worst_r": -1.02,
+    "per_year": {
+     "2024": 8,
+     "2025": 13,
+     "2026": 6
+    },
+    "max_open": 4,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": 10.1,
+     "cagr_pct": 5.9,
+     "mdd_pct": -6.3,
+     "taken": 27,
+     "skipped": 0,
+     "avg_invested_pct": 26
+    },
+    "pf_2": {
+     "ret_pct": 20.3,
+     "cagr_pct": 11.6,
+     "mdd_pct": -12.3,
+     "taken": 27,
+     "skipped": 0,
+     "avg_invested_pct": 52
+    },
+    "pf_15": {
+     "ret_pct": 15.0,
+     "cagr_pct": 8.6,
+     "mdd_pct": -9.4,
+     "taken": 27,
+     "skipped": 0,
+     "avg_invested_pct": 39
+    },
+    "pf_conv": {
+     "ret_pct": 11.0,
+     "cagr_pct": 6.4,
+     "mdd_pct": -8.8,
+     "taken": 27,
+     "skipped": 0,
+     "avg_invested_pct": 40
+    },
+    "strong_share_pct": 51.9,
+    "strong_exp_r": 0.045,
+    "normal_exp_r": 0.742
+   },
+   "vix_hi": {
+    "trades": 4,
+    "win_rate": 50.0,
+    "avg_win_r": 0.06,
+    "avg_loss_r": -0.87,
+    "expectancy_r": -0.407,
+    "profit_factor": 0.07,
+    "avg_days": 6.0,
+    "total_r": -1.6,
+    "equity_ret_pct": -1.6,
+    "mdd_pct": -1.7,
+    "best_r": 0.06,
+    "worst_r": -1.01,
+    "per_year": {
+     "2024": 1,
+     "2025": 2,
+     "2026": 1
+    },
+    "max_open": 1,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -1.6,
+     "cagr_pct": -0.8,
+     "mdd_pct": -1.7,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 13
+    },
+    "pf_2": {
+     "ret_pct": -3.2,
+     "cagr_pct": -1.7,
+     "mdd_pct": -3.5,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 26
+    },
+    "pf_15": {
+     "ret_pct": -2.4,
+     "cagr_pct": -1.3,
+     "mdd_pct": -2.6,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 20
+    },
+    "pf_conv": {
+     "ret_pct": -2.6,
+     "cagr_pct": -1.3,
+     "mdd_pct": -2.7,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 20
+    },
+    "strong_share_pct": 50.0,
+    "strong_exp_r": -0.476,
+    "normal_exp_r": -0.338
+   },
+   "idx_dn": {
+    "trades": 17,
+    "win_rate": 35.3,
+    "avg_win_r": 1.49,
+    "avg_loss_r": -0.86,
+    "expectancy_r": -0.032,
+    "profit_factor": 0.94,
+    "avg_days": 13.0,
+    "total_r": -0.5,
+    "equity_ret_pct": -0.7,
+    "mdd_pct": -7.8,
+    "best_r": 4.75,
+    "worst_r": -1.7,
+    "per_year": {
+     "2023": 1,
+     "2024": 8,
+     "2025": 7,
+     "2026": 1
+    },
+    "max_open": 4,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -0.8,
+     "cagr_pct": -0.3,
+     "mdd_pct": -7.8,
+     "taken": 17,
+     "skipped": 0,
+     "avg_invested_pct": 22
+    },
+    "pf_2": {
+     "ret_pct": -1.7,
+     "cagr_pct": -0.6,
+     "mdd_pct": -14.8,
+     "taken": 17,
+     "skipped": 0,
+     "avg_invested_pct": 44
+    },
+    "pf_15": {
+     "ret_pct": -1.5,
+     "cagr_pct": -0.5,
+     "mdd_pct": -11.5,
+     "taken": 17,
+     "skipped": 0,
+     "avg_invested_pct": 34
+    },
+    "pf_conv": {
+     "ret_pct": 2.8,
+     "cagr_pct": 0.9,
+     "mdd_pct": -11.4,
+     "taken": 17,
+     "skipped": 0,
+     "avg_invested_pct": 37
+    },
+    "strong_share_pct": 70.6,
+    "strong_exp_r": 0.321,
+    "normal_exp_r": -0.879
    },
    "hot": {
     "trades": 196,
@@ -9902,7 +10984,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 26.799999237060547,
+     "idx_up": false
     },
     {
      "sym": "TSLA",
@@ -9915,7 +10999,9 @@
      "stop_pct": 6.77,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.520000457763672,
+     "idx_up": true
     },
     {
      "sym": "PLTR",
@@ -9928,7 +11014,9 @@
      "stop_pct": 6.27,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.84000015258789,
+     "idx_up": true
     },
     {
      "sym": "CRWD",
@@ -9941,7 +11029,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.200000762939453,
+     "idx_up": true
     },
     {
      "sym": "NET",
@@ -9954,7 +11044,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.200000762939453,
+     "idx_up": true
     },
     {
      "sym": "SNOW",
@@ -9967,7 +11059,9 @@
      "stop_pct": 7.78,
      "strong": true,
      "market": "us",
-     "group": "faded"
+     "group": "faded",
+     "vix": 15.210000038146973,
+     "idx_up": true
     },
     {
      "sym": "ANET",
@@ -9980,7 +11074,9 @@
      "stop_pct": 6.5,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.079999923706055,
+     "idx_up": true
     },
     {
      "sym": "NVDA",
@@ -9993,7 +11089,9 @@
      "stop_pct": 5.22,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 16.040000915527344,
+     "idx_up": true
     }
    ]
   },
@@ -10006,7 +11104,7 @@
    "profit_factor": 2.41,
    "avg_days": 15.5,
    "total_r": 166.0,
-   "equity_ret_pct": 387.4,
+   "equity_ret_pct": 387.5,
    "mdd_pct": -10.6,
    "best_r": 20.51,
    "worst_r": -1.7,
@@ -10169,6 +11267,230 @@
     "strong_share_pct": 47.1,
     "strong_exp_r": 0.826,
     "normal_exp_r": 0.31
+   },
+   "vix_lo": {
+    "trades": 248,
+    "win_rate": 44.4,
+    "avg_win_r": 2.38,
+    "avg_loss_r": -0.73,
+    "expectancy_r": 0.651,
+    "profit_factor": 2.61,
+    "avg_days": 15.9,
+    "total_r": 161.6,
+    "equity_ret_pct": 368.1,
+    "mdd_pct": -7.3,
+    "best_r": 20.51,
+    "worst_r": -1.7,
+    "per_year": {
+     "2023": 17,
+     "2024": 92,
+     "2025": 78,
+     "2026": 61
+    },
+    "max_open": 18,
+    "over4_pct": 61.5,
+    "pf_1": {
+     "ret_pct": 128.1,
+     "cagr_pct": 32.5,
+     "mdd_pct": -8.4,
+     "taken": 119,
+     "skipped": 129,
+     "avg_invested_pct": 44
+    },
+    "pf_2": {
+     "ret_pct": 314.1,
+     "cagr_pct": 62.4,
+     "mdd_pct": -16.1,
+     "taken": 119,
+     "skipped": 129,
+     "avg_invested_pct": 83
+    },
+    "pf_15": {
+     "ret_pct": 216.2,
+     "cagr_pct": 48.1,
+     "mdd_pct": -12.3,
+     "taken": 119,
+     "skipped": 129,
+     "avg_invested_pct": 65
+    },
+    "pf_conv": {
+     "ret_pct": 258.7,
+     "cagr_pct": 54.6,
+     "mdd_pct": -13.0,
+     "taken": 119,
+     "skipped": 129,
+     "avg_invested_pct": 64
+    },
+    "strong_share_pct": 48.8,
+    "strong_exp_r": 0.861,
+    "normal_exp_r": 0.452
+   },
+   "vix_mid": {
+    "trades": 30,
+    "win_rate": 40.0,
+    "avg_win_r": 1.83,
+    "avg_loss_r": -0.83,
+    "expectancy_r": 0.236,
+    "profit_factor": 1.47,
+    "avg_days": 13.8,
+    "total_r": 7.1,
+    "equity_ret_pct": 6.9,
+    "mdd_pct": -6.2,
+    "best_r": 4.46,
+    "worst_r": -1.07,
+    "per_year": {
+     "2024": 10,
+     "2025": 13,
+     "2026": 7
+    },
+    "max_open": 5,
+    "over4_pct": 2.0,
+    "pf_1": {
+     "ret_pct": 7.8,
+     "cagr_pct": 4.6,
+     "mdd_pct": -5.4,
+     "taken": 29,
+     "skipped": 1,
+     "avg_invested_pct": 27
+    },
+    "pf_2": {
+     "ret_pct": 15.5,
+     "cagr_pct": 8.9,
+     "mdd_pct": -10.9,
+     "taken": 29,
+     "skipped": 1,
+     "avg_invested_pct": 53
+    },
+    "pf_15": {
+     "ret_pct": 11.6,
+     "cagr_pct": 6.7,
+     "mdd_pct": -8.0,
+     "taken": 29,
+     "skipped": 1,
+     "avg_invested_pct": 40
+    },
+    "pf_conv": {
+     "ret_pct": 9.9,
+     "cagr_pct": 5.7,
+     "mdd_pct": -6.9,
+     "taken": 29,
+     "skipped": 1,
+     "avg_invested_pct": 39
+    },
+    "strong_share_pct": 36.7,
+    "strong_exp_r": 0.151,
+    "normal_exp_r": 0.286
+   },
+   "vix_hi": {
+    "trades": 5,
+    "win_rate": 40.0,
+    "avg_win_r": 0.06,
+    "avg_loss_r": -0.92,
+    "expectancy_r": -0.528,
+    "profit_factor": 0.04,
+    "avg_days": 5.2,
+    "total_r": -2.6,
+    "equity_ret_pct": -2.6,
+    "mdd_pct": -2.7,
+    "best_r": 0.06,
+    "worst_r": -1.01,
+    "per_year": {
+     "2025": 2,
+     "2026": 3
+    },
+    "max_open": 1,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -2.6,
+     "cagr_pct": -1.6,
+     "mdd_pct": -2.7,
+     "taken": 5,
+     "skipped": 0,
+     "avg_invested_pct": 12
+    },
+    "pf_2": {
+     "ret_pct": -5.2,
+     "cagr_pct": -3.3,
+     "mdd_pct": -5.3,
+     "taken": 5,
+     "skipped": 0,
+     "avg_invested_pct": 25
+    },
+    "pf_15": {
+     "ret_pct": -3.9,
+     "cagr_pct": -2.5,
+     "mdd_pct": -4.0,
+     "taken": 5,
+     "skipped": 0,
+     "avg_invested_pct": 19
+    },
+    "pf_conv": {
+     "ret_pct": -2.6,
+     "cagr_pct": -1.6,
+     "mdd_pct": -2.6,
+     "taken": 5,
+     "skipped": 0,
+     "avg_invested_pct": 15
+    },
+    "strong_share_pct": 20.0,
+    "strong_exp_r": 0.062,
+    "normal_exp_r": -0.675
+   },
+   "idx_dn": {
+    "trades": 21,
+    "win_rate": 33.3,
+    "avg_win_r": 1.45,
+    "avg_loss_r": -0.8,
+    "expectancy_r": -0.049,
+    "profit_factor": 0.91,
+    "avg_days": 12.1,
+    "total_r": -1.0,
+    "equity_ret_pct": -1.2,
+    "mdd_pct": -7.3,
+    "best_r": 4.75,
+    "worst_r": -1.7,
+    "per_year": {
+     "2024": 10,
+     "2025": 9,
+     "2026": 2
+    },
+    "max_open": 4,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -1.3,
+     "cagr_pct": -0.4,
+     "mdd_pct": -7.3,
+     "taken": 21,
+     "skipped": 0,
+     "avg_invested_pct": 27
+    },
+    "pf_2": {
+     "ret_pct": -2.5,
+     "cagr_pct": -0.9,
+     "mdd_pct": -13.8,
+     "taken": 21,
+     "skipped": 0,
+     "avg_invested_pct": 54
+    },
+    "pf_15": {
+     "ret_pct": -2.1,
+     "cagr_pct": -0.7,
+     "mdd_pct": -10.8,
+     "taken": 21,
+     "skipped": 0,
+     "avg_invested_pct": 40
+    },
+    "pf_conv": {
+     "ret_pct": 4.4,
+     "cagr_pct": 1.5,
+     "mdd_pct": -9.2,
+     "taken": 21,
+     "skipped": 0,
+     "avg_invested_pct": 40
+    },
+    "strong_share_pct": 42.9,
+    "strong_exp_r": 0.636,
+    "normal_exp_r": -0.562
    },
    "hot": {
     "trades": 255,
@@ -11476,7 +12798,7 @@
      "avg_win_r": 2.53,
      "avg_loss_r": -1.26,
      "expectancy_r": 1.902,
-     "profit_factor": 10.03,
+     "profit_factor": 10.04,
      "avg_days": 27.0,
      "total_r": 11.4,
      "equity_ret_pct": 11.7,
@@ -11877,7 +13199,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 26.799999237060547,
+     "idx_up": false
     },
     {
      "sym": "TSLA",
@@ -11890,7 +13214,9 @@
      "stop_pct": 6.64,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 19.030000686645508,
+     "idx_up": true
     },
     {
      "sym": "PLTR",
@@ -11903,7 +13229,9 @@
      "stop_pct": 7.92,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.869999885559082,
+     "idx_up": true
     },
     {
      "sym": "CRWD",
@@ -11916,7 +13244,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.200000762939453,
+     "idx_up": true
     },
     {
      "sym": "NET",
@@ -11929,7 +13259,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.84000015258789,
+     "idx_up": true
     },
     {
      "sym": "SNOW",
@@ -11942,7 +13274,9 @@
      "stop_pct": 7.78,
      "strong": true,
      "market": "us",
-     "group": "faded"
+     "group": "faded",
+     "vix": 15.210000038146973,
+     "idx_up": true
     },
     {
      "sym": "ANET",
@@ -11955,7 +13289,9 @@
      "stop_pct": 6.5,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.079999923706055,
+     "idx_up": true
     },
     {
      "sym": "NVDA",
@@ -11968,7 +13304,9 @@
      "stop_pct": 5.75,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.869999885559082,
+     "idx_up": true
     }
    ]
   },
@@ -12144,6 +13482,230 @@
     "strong_share_pct": 45.1,
     "strong_exp_r": 0.878,
     "normal_exp_r": 0.255
+   },
+   "vix_lo": {
+    "trades": 272,
+    "win_rate": 44.5,
+    "avg_win_r": 2.36,
+    "avg_loss_r": -0.75,
+    "expectancy_r": 0.633,
+    "profit_factor": 2.52,
+    "avg_days": 15.8,
+    "total_r": 172.3,
+    "equity_ret_pct": 418.6,
+    "mdd_pct": -11.6,
+    "best_r": 20.51,
+    "worst_r": -2.36,
+    "per_year": {
+     "2023": 18,
+     "2024": 98,
+     "2025": 89,
+     "2026": 67
+    },
+    "max_open": 20,
+    "over4_pct": 66.5,
+    "pf_1": {
+     "ret_pct": 111.4,
+     "cagr_pct": 29.1,
+     "mdd_pct": -9.0,
+     "taken": 123,
+     "skipped": 149,
+     "avg_invested_pct": 44
+    },
+    "pf_2": {
+     "ret_pct": 257.5,
+     "cagr_pct": 54.5,
+     "mdd_pct": -17.0,
+     "taken": 123,
+     "skipped": 149,
+     "avg_invested_pct": 84
+    },
+    "pf_15": {
+     "ret_pct": 182.3,
+     "cagr_pct": 42.5,
+     "mdd_pct": -13.3,
+     "taken": 123,
+     "skipped": 149,
+     "avg_invested_pct": 65
+    },
+    "pf_conv": {
+     "ret_pct": 225.9,
+     "cagr_pct": 49.7,
+     "mdd_pct": -16.5,
+     "taken": 123,
+     "skipped": 149,
+     "avg_invested_pct": 64
+    },
+    "strong_share_pct": 47.8,
+    "strong_exp_r": 0.873,
+    "normal_exp_r": 0.415
+   },
+   "vix_mid": {
+    "trades": 30,
+    "win_rate": 36.7,
+    "avg_win_r": 1.77,
+    "avg_loss_r": -0.84,
+    "expectancy_r": 0.119,
+    "profit_factor": 1.22,
+    "avg_days": 12.8,
+    "total_r": 3.6,
+    "equity_ret_pct": 3.3,
+    "mdd_pct": -7.1,
+    "best_r": 4.46,
+    "worst_r": -1.07,
+    "per_year": {
+     "2024": 10,
+     "2025": 13,
+     "2026": 7
+    },
+    "max_open": 5,
+    "over4_pct": 2.0,
+    "pf_1": {
+     "ret_pct": 4.1,
+     "cagr_pct": 2.3,
+     "mdd_pct": -6.3,
+     "taken": 29,
+     "skipped": 1,
+     "avg_invested_pct": 24
+    },
+    "pf_2": {
+     "ret_pct": 7.9,
+     "cagr_pct": 4.3,
+     "mdd_pct": -12.7,
+     "taken": 29,
+     "skipped": 1,
+     "avg_invested_pct": 48
+    },
+    "pf_15": {
+     "ret_pct": 6.0,
+     "cagr_pct": 3.3,
+     "mdd_pct": -9.4,
+     "taken": 29,
+     "skipped": 1,
+     "avg_invested_pct": 37
+    },
+    "pf_conv": {
+     "ret_pct": 3.6,
+     "cagr_pct": 1.9,
+     "mdd_pct": -7.9,
+     "taken": 29,
+     "skipped": 1,
+     "avg_invested_pct": 34
+    },
+    "strong_share_pct": 33.3,
+    "strong_exp_r": -0.085,
+    "normal_exp_r": 0.221
+   },
+   "vix_hi": {
+    "trades": 4,
+    "win_rate": 25.0,
+    "avg_win_r": 0.06,
+    "avg_loss_r": -0.92,
+    "expectancy_r": -0.675,
+    "profit_factor": 0.02,
+    "avg_days": 2.5,
+    "total_r": -2.7,
+    "equity_ret_pct": -2.7,
+    "mdd_pct": -2.7,
+    "best_r": 0.06,
+    "worst_r": -1.01,
+    "per_year": {
+     "2025": 1,
+     "2026": 3
+    },
+    "max_open": 1,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -2.7,
+     "cagr_pct": -1.7,
+     "mdd_pct": -2.7,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 12
+    },
+    "pf_2": {
+     "ret_pct": -5.3,
+     "cagr_pct": -3.3,
+     "mdd_pct": -5.4,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 25
+    },
+    "pf_15": {
+     "ret_pct": -4.0,
+     "cagr_pct": -2.5,
+     "mdd_pct": -4.1,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 19
+    },
+    "pf_conv": {
+     "ret_pct": -2.7,
+     "cagr_pct": -1.7,
+     "mdd_pct": -2.7,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 12
+    },
+    "strong_share_pct": 0.0,
+    "strong_exp_r": 0.0,
+    "normal_exp_r": -0.675
+   },
+   "idx_dn": {
+    "trades": 22,
+    "win_rate": 31.8,
+    "avg_win_r": 1.45,
+    "avg_loss_r": -0.81,
+    "expectancy_r": -0.092,
+    "profit_factor": 0.83,
+    "avg_days": 11.8,
+    "total_r": -2.0,
+    "equity_ret_pct": -2.2,
+    "mdd_pct": -7.3,
+    "best_r": 4.75,
+    "worst_r": -1.7,
+    "per_year": {
+     "2024": 10,
+     "2025": 10,
+     "2026": 2
+    },
+    "max_open": 4,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -2.3,
+     "cagr_pct": -0.8,
+     "mdd_pct": -7.3,
+     "taken": 22,
+     "skipped": 0,
+     "avg_invested_pct": 26
+    },
+    "pf_2": {
+     "ret_pct": -4.5,
+     "cagr_pct": -1.6,
+     "mdd_pct": -13.8,
+     "taken": 22,
+     "skipped": 0,
+     "avg_invested_pct": 52
+    },
+    "pf_15": {
+     "ret_pct": -3.6,
+     "cagr_pct": -1.3,
+     "mdd_pct": -10.8,
+     "taken": 22,
+     "skipped": 0,
+     "avg_invested_pct": 39
+    },
+    "pf_conv": {
+     "ret_pct": 3.3,
+     "cagr_pct": 1.1,
+     "mdd_pct": -9.2,
+     "taken": 22,
+     "skipped": 0,
+     "avg_invested_pct": 38
+    },
+    "strong_share_pct": 40.9,
+    "strong_exp_r": 0.636,
+    "normal_exp_r": -0.597
    },
    "hot": {
     "trades": 272,
@@ -13854,7 +15416,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 26.799999237060547,
+     "idx_up": false
     },
     {
      "sym": "TSLA",
@@ -13867,7 +15431,9 @@
      "stop_pct": 6.64,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 19.030000686645508,
+     "idx_up": true
     },
     {
      "sym": "PLTR",
@@ -13880,7 +15446,9 @@
      "stop_pct": 7.92,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.869999885559082,
+     "idx_up": true
     },
     {
      "sym": "TSLA",
@@ -13893,7 +15461,9 @@
      "stop_pct": 6.74,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.520000457763672,
+     "idx_up": true
     },
     {
      "sym": "CRWD",
@@ -13906,7 +15476,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.200000762939453,
+     "idx_up": true
     },
     {
      "sym": "NET",
@@ -13919,7 +15491,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.84000015258789,
+     "idx_up": true
     },
     {
      "sym": "SNOW",
@@ -13932,7 +15506,9 @@
      "stop_pct": 7.78,
      "strong": true,
      "market": "us",
-     "group": "faded"
+     "group": "faded",
+     "vix": 15.210000038146973,
+     "idx_up": true
     },
     {
      "sym": "ANET",
@@ -13945,7 +15521,9 @@
      "stop_pct": 6.5,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.079999923706055,
+     "idx_up": true
     }
    ]
   },
@@ -14121,6 +15699,232 @@
     "strong_share_pct": 71.2,
     "strong_exp_r": 0.577,
     "normal_exp_r": 0.439
+   },
+   "vix_lo": {
+    "trades": 189,
+    "win_rate": 44.4,
+    "avg_win_r": 2.38,
+    "avg_loss_r": -0.79,
+    "expectancy_r": 0.618,
+    "profit_factor": 2.41,
+    "avg_days": 16.7,
+    "total_r": 116.9,
+    "equity_ret_pct": 204.1,
+    "mdd_pct": -9.2,
+    "best_r": 20.51,
+    "worst_r": -1.7,
+    "per_year": {
+     "2023": 16,
+     "2024": 70,
+     "2025": 66,
+     "2026": 37
+    },
+    "max_open": 16,
+    "over4_pct": 53.9,
+    "pf_1": {
+     "ret_pct": 125.1,
+     "cagr_pct": 31.9,
+     "mdd_pct": -9.9,
+     "taken": 97,
+     "skipped": 92,
+     "avg_invested_pct": 43
+    },
+    "pf_2": {
+     "ret_pct": 290.8,
+     "cagr_pct": 59.3,
+     "mdd_pct": -18.6,
+     "taken": 97,
+     "skipped": 92,
+     "avg_invested_pct": 80
+    },
+    "pf_15": {
+     "ret_pct": 208.0,
+     "cagr_pct": 46.8,
+     "mdd_pct": -14.6,
+     "taken": 97,
+     "skipped": 92,
+     "avg_invested_pct": 63
+    },
+    "pf_conv": {
+     "ret_pct": 278.6,
+     "cagr_pct": 57.5,
+     "mdd_pct": -16.1,
+     "taken": 97,
+     "skipped": 92,
+     "avg_invested_pct": 71
+    },
+    "strong_share_pct": 72.0,
+    "strong_exp_r": 0.699,
+    "normal_exp_r": 0.411
+   },
+   "vix_mid": {
+    "trades": 28,
+    "win_rate": 42.9,
+    "avg_win_r": 1.97,
+    "avg_loss_r": -0.9,
+    "expectancy_r": 0.331,
+    "profit_factor": 1.65,
+    "avg_days": 15.2,
+    "total_r": 9.3,
+    "equity_ret_pct": 9.3,
+    "mdd_pct": -7.3,
+    "best_r": 4.46,
+    "worst_r": -1.02,
+    "per_year": {
+     "2024": 8,
+     "2025": 14,
+     "2026": 6
+    },
+    "max_open": 4,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": 9.0,
+     "cagr_pct": 5.2,
+     "mdd_pct": -7.3,
+     "taken": 28,
+     "skipped": 0,
+     "avg_invested_pct": 26
+    },
+    "pf_2": {
+     "ret_pct": 17.9,
+     "cagr_pct": 10.2,
+     "mdd_pct": -14.1,
+     "taken": 28,
+     "skipped": 0,
+     "avg_invested_pct": 51
+    },
+    "pf_15": {
+     "ret_pct": 13.2,
+     "cagr_pct": 7.6,
+     "mdd_pct": -10.8,
+     "taken": 28,
+     "skipped": 0,
+     "avg_invested_pct": 38
+    },
+    "pf_conv": {
+     "ret_pct": 9.8,
+     "cagr_pct": 5.7,
+     "mdd_pct": -9.7,
+     "taken": 28,
+     "skipped": 0,
+     "avg_invested_pct": 39
+    },
+    "strong_share_pct": 50.0,
+    "strong_exp_r": 0.045,
+    "normal_exp_r": 0.617
+   },
+   "vix_hi": {
+    "trades": 4,
+    "win_rate": 50.0,
+    "avg_win_r": 0.06,
+    "avg_loss_r": -0.87,
+    "expectancy_r": -0.407,
+    "profit_factor": 0.07,
+    "avg_days": 6.0,
+    "total_r": -1.6,
+    "equity_ret_pct": -1.6,
+    "mdd_pct": -1.7,
+    "best_r": 0.06,
+    "worst_r": -1.01,
+    "per_year": {
+     "2024": 1,
+     "2025": 2,
+     "2026": 1
+    },
+    "max_open": 1,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -1.6,
+     "cagr_pct": -0.8,
+     "mdd_pct": -1.7,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 13
+    },
+    "pf_2": {
+     "ret_pct": -3.2,
+     "cagr_pct": -1.7,
+     "mdd_pct": -3.5,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 26
+    },
+    "pf_15": {
+     "ret_pct": -2.4,
+     "cagr_pct": -1.3,
+     "mdd_pct": -2.6,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 20
+    },
+    "pf_conv": {
+     "ret_pct": -2.6,
+     "cagr_pct": -1.3,
+     "mdd_pct": -2.7,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 20
+    },
+    "strong_share_pct": 50.0,
+    "strong_exp_r": -0.476,
+    "normal_exp_r": -0.338
+   },
+   "idx_dn": {
+    "trades": 18,
+    "win_rate": 33.3,
+    "avg_win_r": 1.49,
+    "avg_loss_r": -0.88,
+    "expectancy_r": -0.086,
+    "profit_factor": 0.85,
+    "avg_days": 12.6,
+    "total_r": -1.6,
+    "equity_ret_pct": -1.7,
+    "mdd_pct": -7.8,
+    "best_r": 4.75,
+    "worst_r": -1.7,
+    "per_year": {
+     "2023": 1,
+     "2024": 8,
+     "2025": 8,
+     "2026": 1
+    },
+    "max_open": 4,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -1.8,
+     "cagr_pct": -0.6,
+     "mdd_pct": -7.8,
+     "taken": 18,
+     "skipped": 0,
+     "avg_invested_pct": 22
+    },
+    "pf_2": {
+     "ret_pct": -3.7,
+     "cagr_pct": -1.3,
+     "mdd_pct": -14.8,
+     "taken": 18,
+     "skipped": 0,
+     "avg_invested_pct": 43
+    },
+    "pf_15": {
+     "ret_pct": -2.9,
+     "cagr_pct": -1.0,
+     "mdd_pct": -11.5,
+     "taken": 18,
+     "skipped": 0,
+     "avg_invested_pct": 33
+    },
+    "pf_conv": {
+     "ret_pct": 1.8,
+     "cagr_pct": 0.6,
+     "mdd_pct": -11.4,
+     "taken": 18,
+     "skipped": 0,
+     "avg_invested_pct": 36
+    },
+    "strong_share_pct": 66.7,
+    "strong_exp_r": 0.321,
+    "normal_exp_r": -0.901
    },
    "hot": {
     "trades": 197,
@@ -15821,7 +17625,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 26.799999237060547,
+     "idx_up": false
     },
     {
      "sym": "TSLA",
@@ -15834,7 +17640,9 @@
      "stop_pct": 6.77,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.520000457763672,
+     "idx_up": true
     },
     {
      "sym": "PLTR",
@@ -15847,7 +17655,9 @@
      "stop_pct": 6.27,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.84000015258789,
+     "idx_up": true
     },
     {
      "sym": "CRWD",
@@ -15860,7 +17670,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.200000762939453,
+     "idx_up": true
     },
     {
      "sym": "NET",
@@ -15873,7 +17685,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.200000762939453,
+     "idx_up": true
     },
     {
      "sym": "SNOW",
@@ -15886,7 +17700,9 @@
      "stop_pct": 7.78,
      "strong": true,
      "market": "us",
-     "group": "faded"
+     "group": "faded",
+     "vix": 15.210000038146973,
+     "idx_up": true
     },
     {
      "sym": "ANET",
@@ -15899,7 +17715,9 @@
      "stop_pct": 6.5,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.079999923706055,
+     "idx_up": true
     },
     {
      "sym": "NVDA",
@@ -15912,7 +17730,9 @@
      "stop_pct": 5.22,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 16.040000915527344,
+     "idx_up": true
     }
    ]
   },
@@ -16088,6 +17908,230 @@
     "strong_share_pct": 45.5,
     "strong_exp_r": 0.826,
     "normal_exp_r": 0.308
+   },
+   "vix_lo": {
+    "trades": 257,
+    "win_rate": 44.0,
+    "avg_win_r": 2.34,
+    "avg_loss_r": -0.73,
+    "expectancy_r": 0.623,
+    "profit_factor": 2.53,
+    "avg_days": 15.8,
+    "total_r": 160.2,
+    "equity_ret_pct": 361.7,
+    "mdd_pct": -10.7,
+    "best_r": 20.51,
+    "worst_r": -1.7,
+    "per_year": {
+     "2023": 17,
+     "2024": 93,
+     "2025": 81,
+     "2026": 66
+    },
+    "max_open": 18,
+    "over4_pct": 63.5,
+    "pf_1": {
+     "ret_pct": 121.7,
+     "cagr_pct": 31.2,
+     "mdd_pct": -7.9,
+     "taken": 120,
+     "skipped": 137,
+     "avg_invested_pct": 44
+    },
+    "pf_2": {
+     "ret_pct": 292.0,
+     "cagr_pct": 59.4,
+     "mdd_pct": -15.3,
+     "taken": 120,
+     "skipped": 137,
+     "avg_invested_pct": 83
+    },
+    "pf_15": {
+     "ret_pct": 203.3,
+     "cagr_pct": 46.0,
+     "mdd_pct": -11.7,
+     "taken": 120,
+     "skipped": 137,
+     "avg_invested_pct": 65
+    },
+    "pf_conv": {
+     "ret_pct": 242.5,
+     "cagr_pct": 52.2,
+     "mdd_pct": -14.6,
+     "taken": 120,
+     "skipped": 137,
+     "avg_invested_pct": 63
+    },
+    "strong_share_pct": 47.1,
+    "strong_exp_r": 0.861,
+    "normal_exp_r": 0.412
+   },
+   "vix_mid": {
+    "trades": 31,
+    "win_rate": 38.7,
+    "avg_win_r": 1.83,
+    "avg_loss_r": -0.84,
+    "expectancy_r": 0.196,
+    "profit_factor": 1.38,
+    "avg_days": 13.4,
+    "total_r": 6.1,
+    "equity_ret_pct": 5.8,
+    "mdd_pct": -7.1,
+    "best_r": 4.46,
+    "worst_r": -1.07,
+    "per_year": {
+     "2024": 10,
+     "2025": 14,
+     "2026": 7
+    },
+    "max_open": 5,
+    "over4_pct": 2.0,
+    "pf_1": {
+     "ret_pct": 6.7,
+     "cagr_pct": 3.6,
+     "mdd_pct": -6.3,
+     "taken": 30,
+     "skipped": 1,
+     "avg_invested_pct": 26
+    },
+    "pf_2": {
+     "ret_pct": 13.2,
+     "cagr_pct": 7.0,
+     "mdd_pct": -12.7,
+     "taken": 30,
+     "skipped": 1,
+     "avg_invested_pct": 51
+    },
+    "pf_15": {
+     "ret_pct": 10.0,
+     "cagr_pct": 5.4,
+     "mdd_pct": -9.4,
+     "taken": 30,
+     "skipped": 1,
+     "avg_invested_pct": 39
+    },
+    "pf_conv": {
+     "ret_pct": 8.8,
+     "cagr_pct": 4.7,
+     "mdd_pct": -7.9,
+     "taken": 30,
+     "skipped": 1,
+     "avg_invested_pct": 38
+    },
+    "strong_share_pct": 35.5,
+    "strong_exp_r": 0.151,
+    "normal_exp_r": 0.221
+   },
+   "vix_hi": {
+    "trades": 5,
+    "win_rate": 40.0,
+    "avg_win_r": 0.06,
+    "avg_loss_r": -0.92,
+    "expectancy_r": -0.528,
+    "profit_factor": 0.04,
+    "avg_days": 5.2,
+    "total_r": -2.6,
+    "equity_ret_pct": -2.6,
+    "mdd_pct": -2.7,
+    "best_r": 0.06,
+    "worst_r": -1.01,
+    "per_year": {
+     "2025": 2,
+     "2026": 3
+    },
+    "max_open": 1,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -2.6,
+     "cagr_pct": -1.6,
+     "mdd_pct": -2.7,
+     "taken": 5,
+     "skipped": 0,
+     "avg_invested_pct": 12
+    },
+    "pf_2": {
+     "ret_pct": -5.2,
+     "cagr_pct": -3.3,
+     "mdd_pct": -5.3,
+     "taken": 5,
+     "skipped": 0,
+     "avg_invested_pct": 25
+    },
+    "pf_15": {
+     "ret_pct": -3.9,
+     "cagr_pct": -2.5,
+     "mdd_pct": -4.0,
+     "taken": 5,
+     "skipped": 0,
+     "avg_invested_pct": 19
+    },
+    "pf_conv": {
+     "ret_pct": -2.6,
+     "cagr_pct": -1.6,
+     "mdd_pct": -2.6,
+     "taken": 5,
+     "skipped": 0,
+     "avg_invested_pct": 15
+    },
+    "strong_share_pct": 20.0,
+    "strong_exp_r": 0.062,
+    "normal_exp_r": -0.675
+   },
+   "idx_dn": {
+    "trades": 22,
+    "win_rate": 31.8,
+    "avg_win_r": 1.45,
+    "avg_loss_r": -0.81,
+    "expectancy_r": -0.092,
+    "profit_factor": 0.83,
+    "avg_days": 11.8,
+    "total_r": -2.0,
+    "equity_ret_pct": -2.2,
+    "mdd_pct": -7.3,
+    "best_r": 4.75,
+    "worst_r": -1.7,
+    "per_year": {
+     "2024": 10,
+     "2025": 10,
+     "2026": 2
+    },
+    "max_open": 4,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -2.3,
+     "cagr_pct": -0.8,
+     "mdd_pct": -7.3,
+     "taken": 22,
+     "skipped": 0,
+     "avg_invested_pct": 26
+    },
+    "pf_2": {
+     "ret_pct": -4.5,
+     "cagr_pct": -1.6,
+     "mdd_pct": -13.8,
+     "taken": 22,
+     "skipped": 0,
+     "avg_invested_pct": 52
+    },
+    "pf_15": {
+     "ret_pct": -3.6,
+     "cagr_pct": -1.3,
+     "mdd_pct": -10.8,
+     "taken": 22,
+     "skipped": 0,
+     "avg_invested_pct": 39
+    },
+    "pf_conv": {
+     "ret_pct": 3.3,
+     "cagr_pct": 1.1,
+     "mdd_pct": -9.2,
+     "taken": 22,
+     "skipped": 0,
+     "avg_invested_pct": 38
+    },
+    "strong_share_pct": 40.9,
+    "strong_exp_r": 0.636,
+    "normal_exp_r": -0.597
    },
    "hot": {
     "trades": 261,
@@ -17797,7 +19841,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 26.799999237060547,
+     "idx_up": false
     },
     {
      "sym": "TSLA",
@@ -17810,7 +19856,9 @@
      "stop_pct": 6.64,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 19.030000686645508,
+     "idx_up": true
     },
     {
      "sym": "PLTR",
@@ -17823,7 +19871,9 @@
      "stop_pct": 7.92,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.869999885559082,
+     "idx_up": true
     },
     {
      "sym": "TSLA",
@@ -17836,7 +19886,9 @@
      "stop_pct": 6.74,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.520000457763672,
+     "idx_up": true
     },
     {
      "sym": "CRWD",
@@ -17849,7 +19901,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.200000762939453,
+     "idx_up": true
     },
     {
      "sym": "NET",
@@ -17862,7 +19916,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.84000015258789,
+     "idx_up": true
     },
     {
      "sym": "SNOW",
@@ -17875,7 +19931,9 @@
      "stop_pct": 7.78,
      "strong": true,
      "market": "us",
-     "group": "faded"
+     "group": "faded",
+     "vix": 15.210000038146973,
+     "idx_up": true
     },
     {
      "sym": "ANET",
@@ -17888,7 +19946,9 @@
      "stop_pct": 6.5,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.079999923706055,
+     "idx_up": true
     }
    ]
   },
@@ -18064,6 +20124,232 @@
     "strong_share_pct": 72.7,
     "strong_exp_r": 0.608,
     "normal_exp_r": 0.574
+   },
+   "vix_lo": {
+    "trades": 264,
+    "win_rate": 43.2,
+    "avg_win_r": 2.26,
+    "avg_loss_r": -0.75,
+    "expectancy_r": 0.551,
+    "profit_factor": 2.3,
+    "avg_days": 15.1,
+    "total_r": 145.4,
+    "equity_ret_pct": 300.1,
+    "mdd_pct": -11.7,
+    "best_r": 20.51,
+    "worst_r": -1.76,
+    "per_year": {
+     "2023": 19,
+     "2024": 106,
+     "2025": 93,
+     "2026": 46
+    },
+    "max_open": 17,
+    "over4_pct": 64.2,
+    "pf_1": {
+     "ret_pct": 125.4,
+     "cagr_pct": 32.0,
+     "mdd_pct": -9.8,
+     "taken": 115,
+     "skipped": 149,
+     "avg_invested_pct": 42
+    },
+    "pf_2": {
+     "ret_pct": 305.3,
+     "cagr_pct": 61.2,
+     "mdd_pct": -18.7,
+     "taken": 115,
+     "skipped": 149,
+     "avg_invested_pct": 78
+    },
+    "pf_15": {
+     "ret_pct": 213.8,
+     "cagr_pct": 47.8,
+     "mdd_pct": -14.4,
+     "taken": 115,
+     "skipped": 149,
+     "avg_invested_pct": 62
+    },
+    "pf_conv": {
+     "ret_pct": 274.8,
+     "cagr_pct": 57.0,
+     "mdd_pct": -15.9,
+     "taken": 115,
+     "skipped": 149,
+     "avg_invested_pct": 70
+    },
+    "strong_share_pct": 73.5,
+    "strong_exp_r": 0.613,
+    "normal_exp_r": 0.379
+   },
+   "vix_mid": {
+    "trades": 34,
+    "win_rate": 44.1,
+    "avg_win_r": 2.27,
+    "avg_loss_r": -0.78,
+    "expectancy_r": 0.57,
+    "profit_factor": 2.32,
+    "avg_days": 16.7,
+    "total_r": 19.4,
+    "equity_ret_pct": 20.6,
+    "mdd_pct": -5.8,
+    "best_r": 6.76,
+    "worst_r": -1.02,
+    "per_year": {
+     "2024": 9,
+     "2025": 18,
+     "2026": 7
+    },
+    "max_open": 6,
+    "over4_pct": 12.5,
+    "pf_1": {
+     "ret_pct": 16.3,
+     "cagr_pct": 9.3,
+     "mdd_pct": -5.0,
+     "taken": 29,
+     "skipped": 5,
+     "avg_invested_pct": 29
+    },
+    "pf_2": {
+     "ret_pct": 32.1,
+     "cagr_pct": 17.9,
+     "mdd_pct": -9.9,
+     "taken": 29,
+     "skipped": 5,
+     "avg_invested_pct": 58
+    },
+    "pf_15": {
+     "ret_pct": 24.1,
+     "cagr_pct": 13.7,
+     "mdd_pct": -7.5,
+     "taken": 29,
+     "skipped": 5,
+     "avg_invested_pct": 44
+    },
+    "pf_conv": {
+     "ret_pct": 15.4,
+     "cagr_pct": 8.8,
+     "mdd_pct": -7.0,
+     "taken": 29,
+     "skipped": 5,
+     "avg_invested_pct": 41
+    },
+    "strong_share_pct": 47.1,
+    "strong_exp_r": 0.046,
+    "normal_exp_r": 1.035
+   },
+   "vix_hi": {
+    "trades": 7,
+    "win_rate": 57.1,
+    "avg_win_r": 1.38,
+    "avg_loss_r": -0.61,
+    "expectancy_r": 0.525,
+    "profit_factor": 3.01,
+    "avg_days": 18.0,
+    "total_r": 3.7,
+    "equity_ret_pct": 3.7,
+    "mdd_pct": -1.8,
+    "best_r": 3.27,
+    "worst_r": -1.01,
+    "per_year": {
+     "2024": 1,
+     "2025": 5,
+     "2026": 1
+    },
+    "max_open": 4,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": 3.6,
+     "cagr_pct": 1.9,
+     "mdd_pct": -1.8,
+     "taken": 7,
+     "skipped": 0,
+     "avg_invested_pct": 24
+    },
+    "pf_2": {
+     "ret_pct": 7.2,
+     "cagr_pct": 3.6,
+     "mdd_pct": -3.6,
+     "taken": 7,
+     "skipped": 0,
+     "avg_invested_pct": 47
+    },
+    "pf_15": {
+     "ret_pct": 5.4,
+     "cagr_pct": 2.8,
+     "mdd_pct": -2.7,
+     "taken": 7,
+     "skipped": 0,
+     "avg_invested_pct": 35
+    },
+    "pf_conv": {
+     "ret_pct": 5.8,
+     "cagr_pct": 2.9,
+     "mdd_pct": -2.9,
+     "taken": 7,
+     "skipped": 0,
+     "avg_invested_pct": 40
+    },
+    "strong_share_pct": 57.1,
+    "strong_exp_r": 0.557,
+    "normal_exp_r": 0.481
+   },
+   "idx_dn": {
+    "trades": 23,
+    "win_rate": 47.8,
+    "avg_win_r": 2.14,
+    "avg_loss_r": -0.77,
+    "expectancy_r": 0.62,
+    "profit_factor": 2.54,
+    "avg_days": 18.1,
+    "total_r": 14.2,
+    "equity_ret_pct": 14.7,
+    "mdd_pct": -6.6,
+    "best_r": 6.76,
+    "worst_r": -1.7,
+    "per_year": {
+     "2023": 1,
+     "2024": 8,
+     "2025": 13,
+     "2026": 1
+    },
+    "max_open": 6,
+    "over4_pct": 5.3,
+    "pf_1": {
+     "ret_pct": 5.8,
+     "cagr_pct": 1.9,
+     "mdd_pct": -6.6,
+     "taken": 21,
+     "skipped": 2,
+     "avg_invested_pct": 26
+    },
+    "pf_2": {
+     "ret_pct": 11.5,
+     "cagr_pct": 3.7,
+     "mdd_pct": -12.4,
+     "taken": 21,
+     "skipped": 2,
+     "avg_invested_pct": 52
+    },
+    "pf_15": {
+     "ret_pct": 8.4,
+     "cagr_pct": 2.7,
+     "mdd_pct": -9.7,
+     "taken": 21,
+     "skipped": 2,
+     "avg_invested_pct": 40
+    },
+    "pf_conv": {
+     "ret_pct": 14.3,
+     "cagr_pct": 4.6,
+     "mdd_pct": -9.0,
+     "taken": 21,
+     "skipped": 2,
+     "avg_invested_pct": 45
+    },
+    "strong_share_pct": 65.2,
+    "strong_exp_r": 0.555,
+    "normal_exp_r": 0.74
    },
    "hot": {
     "trades": 277,
@@ -19770,7 +22056,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 26.799999237060547,
+     "idx_up": false
     },
     {
      "sym": "TSLA",
@@ -19783,7 +22071,9 @@
      "stop_pct": 6.77,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.520000457763672,
+     "idx_up": true
     },
     {
      "sym": "PLTR",
@@ -19796,7 +22086,9 @@
      "stop_pct": 6.27,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.84000015258789,
+     "idx_up": true
     },
     {
      "sym": "CRWD",
@@ -19809,7 +22101,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.200000762939453,
+     "idx_up": true
     },
     {
      "sym": "NET",
@@ -19822,7 +22116,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.200000762939453,
+     "idx_up": true
     },
     {
      "sym": "SNOW",
@@ -19835,7 +22131,9 @@
      "stop_pct": 7.78,
      "strong": true,
      "market": "us",
-     "group": "faded"
+     "group": "faded",
+     "vix": 15.210000038146973,
+     "idx_up": true
     },
     {
      "sym": "ANET",
@@ -19848,7 +22146,9 @@
      "stop_pct": 7.99,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.210000038146973,
+     "idx_up": true
     },
     {
      "sym": "NVDA",
@@ -19861,7 +22161,9 @@
      "stop_pct": 5.47,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.180000305175781,
+     "idx_up": true
     }
    ]
   },
@@ -20037,6 +22339,178 @@
     "strong_share_pct": 68.8,
     "strong_exp_r": 0.385,
     "normal_exp_r": 0.475
+   },
+   "vix_lo": {
+    "trades": 78,
+    "win_rate": 42.3,
+    "avg_win_r": 2.21,
+    "avg_loss_r": -0.79,
+    "expectancy_r": 0.48,
+    "profit_factor": 2.05,
+    "avg_days": 15.8,
+    "total_r": 37.4,
+    "equity_ret_pct": 41.4,
+    "mdd_pct": -10.8,
+    "best_r": 20.51,
+    "worst_r": -1.7,
+    "per_year": {
+     "2023": 7,
+     "2024": 31,
+     "2025": 27,
+     "2026": 13
+    },
+    "max_open": 9,
+    "over4_pct": 20.5,
+    "pf_1": {
+     "ret_pct": 36.6,
+     "cagr_pct": 11.5,
+     "mdd_pct": -12.2,
+     "taken": 62,
+     "skipped": 16,
+     "avg_invested_pct": 34
+    },
+    "pf_2": {
+     "ret_pct": 69.9,
+     "cagr_pct": 20.3,
+     "mdd_pct": -23.1,
+     "taken": 62,
+     "skipped": 16,
+     "avg_invested_pct": 65
+    },
+    "pf_15": {
+     "ret_pct": 54.9,
+     "cagr_pct": 16.5,
+     "mdd_pct": -17.8,
+     "taken": 62,
+     "skipped": 16,
+     "avg_invested_pct": 51
+    },
+    "pf_conv": {
+     "ret_pct": 78.2,
+     "cagr_pct": 22.3,
+     "mdd_pct": -19.0,
+     "taken": 62,
+     "skipped": 16,
+     "avg_invested_pct": 57
+    },
+    "strong_share_pct": 71.8,
+    "strong_exp_r": 0.673,
+    "normal_exp_r": -0.013
+   },
+   "vix_mid": {
+    "trades": 14,
+    "win_rate": 57.1,
+    "avg_win_r": 1.91,
+    "avg_loss_r": -0.98,
+    "expectancy_r": 0.671,
+    "profit_factor": 2.6,
+    "avg_days": 19.2,
+    "total_r": 9.4,
+    "equity_ret_pct": 9.6,
+    "mdd_pct": -3.4,
+    "best_r": 3.22,
+    "worst_r": -1.01,
+    "per_year": {
+     "2024": 5,
+     "2025": 6,
+     "2026": 3
+    },
+    "max_open": 4,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": 9.4,
+     "cagr_pct": 5.6,
+     "mdd_pct": -3.4,
+     "taken": 14,
+     "skipped": 0,
+     "avg_invested_pct": 24
+    },
+    "pf_2": {
+     "ret_pct": 18.6,
+     "cagr_pct": 11.0,
+     "mdd_pct": -6.7,
+     "taken": 14,
+     "skipped": 0,
+     "avg_invested_pct": 47
+    },
+    "pf_15": {
+     "ret_pct": 14.0,
+     "cagr_pct": 8.4,
+     "mdd_pct": -5.1,
+     "taken": 14,
+     "skipped": 0,
+     "avg_invested_pct": 35
+    },
+    "pf_conv": {
+     "ret_pct": 9.8,
+     "cagr_pct": 5.9,
+     "mdd_pct": -5.0,
+     "taken": 14,
+     "skipped": 0,
+     "avg_invested_pct": 38
+    },
+    "strong_share_pct": 42.9,
+    "strong_exp_r": 0.126,
+    "normal_exp_r": 1.08
+   },
+   "vix_hi": {
+    "trades": 0
+   },
+   "idx_dn": {
+    "trades": 10,
+    "win_rate": 40.0,
+    "avg_win_r": 1.04,
+    "avg_loss_r": -0.92,
+    "expectancy_r": -0.137,
+    "profit_factor": 0.75,
+    "avg_days": 14.5,
+    "total_r": -1.4,
+    "equity_ret_pct": -1.4,
+    "mdd_pct": -4.7,
+    "best_r": 1.82,
+    "worst_r": -1.7,
+    "per_year": {
+     "2023": 1,
+     "2024": 5,
+     "2025": 4
+    },
+    "max_open": 3,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -1.4,
+     "cagr_pct": -0.9,
+     "mdd_pct": -4.7,
+     "taken": 10,
+     "skipped": 0,
+     "avg_invested_pct": 20
+    },
+    "pf_2": {
+     "ret_pct": -3.0,
+     "cagr_pct": -1.9,
+     "mdd_pct": -9.3,
+     "taken": 10,
+     "skipped": 0,
+     "avg_invested_pct": 41
+    },
+    "pf_15": {
+     "ret_pct": -2.2,
+     "cagr_pct": -1.4,
+     "mdd_pct": -7.0,
+     "taken": 10,
+     "skipped": 0,
+     "avg_invested_pct": 31
+    },
+    "pf_conv": {
+     "ret_pct": 0.8,
+     "cagr_pct": 0.5,
+     "mdd_pct": -6.2,
+     "taken": 10,
+     "skipped": 0,
+     "avg_invested_pct": 33
+    },
+    "strong_share_pct": 70.0,
+    "strong_exp_r": 0.336,
+    "normal_exp_r": -1.24
    },
    "hot": {
     "trades": 81,
@@ -21600,7 +24074,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.200000762939453,
+     "idx_up": true
     },
     {
      "sym": "HOOD",
@@ -21613,7 +24089,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.850000381469727,
+     "idx_up": true
     },
     {
      "sym": "NVDA",
@@ -21626,7 +24104,9 @@
      "stop_pct": 6.42,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.430000305175781,
+     "idx_up": true
     },
     {
      "sym": "SNOW",
@@ -21639,7 +24119,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "faded"
+     "group": "faded",
+     "vix": 14.529999732971191,
+     "idx_up": true
     },
     {
      "sym": "CRWD",
@@ -21652,7 +24134,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.430000305175781,
+     "idx_up": true
     },
     {
      "sym": "SHOP",
@@ -21665,7 +24149,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.149999618530273,
+     "idx_up": true
     },
     {
      "sym": "NET",
@@ -21678,7 +24164,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.460000038146973,
+     "idx_up": true
     },
     {
      "sym": "AVGO",
@@ -21691,7 +24179,9 @@
      "stop_pct": 7.01,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 16.049999237060547,
+     "idx_up": true
     }
    ]
   },
@@ -21866,6 +24356,174 @@
     "strong_share_pct": 57.1,
     "strong_exp_r": -0.505,
     "normal_exp_r": 1.199
+   },
+   "vix_lo": {
+    "trades": 51,
+    "win_rate": 43.1,
+    "avg_win_r": 2.19,
+    "avg_loss_r": -0.96,
+    "expectancy_r": 0.398,
+    "profit_factor": 1.73,
+    "avg_days": 15.4,
+    "total_r": 20.3,
+    "equity_ret_pct": 21.3,
+    "mdd_pct": -10.0,
+    "best_r": 7.53,
+    "worst_r": -1.88,
+    "per_year": {
+     "2023": 1,
+     "2024": 22,
+     "2025": 19,
+     "2026": 9
+    },
+    "max_open": 7,
+    "over4_pct": 3.4,
+    "pf_1": {
+     "ret_pct": 22.1,
+     "cagr_pct": 7.2,
+     "mdd_pct": -10.1,
+     "taken": 48,
+     "skipped": 3,
+     "avg_invested_pct": 30
+    },
+    "pf_2": {
+     "ret_pct": 39.1,
+     "cagr_pct": 12.1,
+     "mdd_pct": -18.8,
+     "taken": 48,
+     "skipped": 3,
+     "avg_invested_pct": 55
+    },
+    "pf_15": {
+     "ret_pct": 32.3,
+     "cagr_pct": 10.2,
+     "mdd_pct": -14.9,
+     "taken": 48,
+     "skipped": 3,
+     "avg_invested_pct": 44
+    },
+    "pf_conv": {
+     "ret_pct": 32.5,
+     "cagr_pct": 10.3,
+     "mdd_pct": -18.2,
+     "taken": 48,
+     "skipped": 3,
+     "avg_invested_pct": 51
+    },
+    "strong_share_pct": 78.4,
+    "strong_exp_r": 0.396,
+    "normal_exp_r": 0.407
+   },
+   "vix_mid": {
+    "trades": 5,
+    "win_rate": 60.0,
+    "avg_win_r": 1.91,
+    "avg_loss_r": -0.69,
+    "expectancy_r": 0.871,
+    "profit_factor": 4.14,
+    "avg_days": 15.8,
+    "total_r": 4.4,
+    "equity_ret_pct": 4.3,
+    "mdd_pct": -1.0,
+    "best_r": 4.46,
+    "worst_r": -1.02,
+    "per_year": {
+     "2025": 5
+    },
+    "max_open": 3,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": 4.4,
+     "cagr_pct": 17.3,
+     "mdd_pct": -1.0,
+     "taken": 5,
+     "skipped": 0,
+     "avg_invested_pct": 26
+    },
+    "pf_2": {
+     "ret_pct": 9.3,
+     "cagr_pct": 39.5,
+     "mdd_pct": -1.5,
+     "taken": 5,
+     "skipped": 0,
+     "avg_invested_pct": 49
+    },
+    "pf_15": {
+     "ret_pct": 6.6,
+     "cagr_pct": 26.9,
+     "mdd_pct": -1.5,
+     "taken": 5,
+     "skipped": 0,
+     "avg_invested_pct": 39
+    },
+    "pf_conv": {
+     "ret_pct": 3.5,
+     "cagr_pct": 13.8,
+     "mdd_pct": -1.5,
+     "taken": 5,
+     "skipped": 0,
+     "avg_invested_pct": 42
+    },
+    "strong_share_pct": 60.0,
+    "strong_exp_r": -0.449,
+    "normal_exp_r": 2.85
+   },
+   "vix_hi": {
+    "trades": 0
+   },
+   "idx_dn": {
+    "trades": 2,
+    "win_rate": 50.0,
+    "avg_win_r": 0.33,
+    "avg_loss_r": -1.01,
+    "expectancy_r": -0.341,
+    "profit_factor": 0.33,
+    "avg_days": 15.5,
+    "total_r": -0.7,
+    "equity_ret_pct": -0.7,
+    "mdd_pct": -1.0,
+    "best_r": 0.33,
+    "worst_r": -1.01,
+    "per_year": {
+     "2024": 2
+    },
+    "max_open": 1,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -0.7,
+     "cagr_pct": -4.5,
+     "mdd_pct": -1.0,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 12
+    },
+    "pf_2": {
+     "ret_pct": -1.4,
+     "cagr_pct": -9.0,
+     "mdd_pct": -2.0,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 25
+    },
+    "pf_15": {
+     "ret_pct": -1.0,
+     "cagr_pct": -6.8,
+     "mdd_pct": -1.5,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 19
+    },
+    "pf_conv": {
+     "ret_pct": -1.4,
+     "cagr_pct": -9.0,
+     "mdd_pct": -2.0,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 25
+    },
+    "strong_share_pct": 100.0,
+    "strong_exp_r": -0.341,
+    "normal_exp_r": 0.0
    },
    "hot": {
     "trades": 46,
@@ -23081,7 +25739,7 @@
      "win_rate": 100.0,
      "avg_win_r": 0.52,
      "avg_loss_r": 0,
-     "expectancy_r": 0.516,
+     "expectancy_r": 0.515,
      "profit_factor": null,
      "avg_days": 15.0,
      "total_r": 1.0,
@@ -23129,7 +25787,7 @@
      },
      "strong_share_pct": 50.0,
      "strong_exp_r": 0.044,
-     "normal_exp_r": 0.988
+     "normal_exp_r": 0.987
     }
    },
    "recent": [
@@ -23144,7 +25802,9 @@
      "stop_pct": 6.27,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.84000015258789,
+     "idx_up": true
     },
     {
      "sym": "SNOW",
@@ -23157,7 +25817,9 @@
      "stop_pct": 7.78,
      "strong": true,
      "market": "us",
-     "group": "faded"
+     "group": "faded",
+     "vix": 15.210000038146973,
+     "idx_up": true
     },
     {
      "sym": "SNOW",
@@ -23170,7 +25832,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "faded"
+     "group": "faded",
+     "vix": 14.529999732971191,
+     "idx_up": true
     },
     {
      "sym": "SNOW",
@@ -23183,7 +25847,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "faded"
+     "group": "faded",
+     "vix": 17.09000015258789,
+     "idx_up": true
     },
     {
      "sym": "AVGO",
@@ -23196,7 +25862,9 @@
      "stop_pct": 7.01,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 16.049999237060547,
+     "idx_up": true
     },
     {
      "sym": "에코프로비엠",
@@ -23209,7 +25877,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "faded"
+     "group": "faded",
+     "vix": 17.079999923706055,
+     "idx_up": true
     },
     {
      "sym": "에코프로",
@@ -23222,7 +25892,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "faded"
+     "group": "faded",
+     "vix": 19.5,
+     "idx_up": true
     },
     {
      "sym": "한미반도체",
@@ -23235,7 +25907,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.199999809265137,
+     "idx_up": true
     }
    ]
   },
@@ -23411,6 +26085,230 @@
     "strong_share_pct": 38.5,
     "strong_exp_r": 0.905,
     "normal_exp_r": 0.512
+   },
+   "vix_lo": {
+    "trades": 63,
+    "win_rate": 47.6,
+    "avg_win_r": 1.99,
+    "avg_loss_r": -0.65,
+    "expectancy_r": 0.608,
+    "profit_factor": 2.79,
+    "avg_days": 15.6,
+    "total_r": 38.3,
+    "equity_ret_pct": 44.9,
+    "mdd_pct": -6.3,
+    "best_r": 8.07,
+    "worst_r": -1.04,
+    "per_year": {
+     "2023": 4,
+     "2024": 23,
+     "2025": 22,
+     "2026": 14
+    },
+    "max_open": 6,
+    "over4_pct": 4.0,
+    "pf_1": {
+     "ret_pct": 33.2,
+     "cagr_pct": 10.6,
+     "mdd_pct": -6.3,
+     "taken": 61,
+     "skipped": 2,
+     "avg_invested_pct": 33
+    },
+    "pf_2": {
+     "ret_pct": 68.8,
+     "cagr_pct": 20.3,
+     "mdd_pct": -12.2,
+     "taken": 61,
+     "skipped": 2,
+     "avg_invested_pct": 63
+    },
+    "pf_15": {
+     "ret_pct": 51.9,
+     "cagr_pct": 15.9,
+     "mdd_pct": -9.3,
+     "taken": 61,
+     "skipped": 2,
+     "avg_invested_pct": 49
+    },
+    "pf_conv": {
+     "ret_pct": 38.7,
+     "cagr_pct": 12.2,
+     "mdd_pct": -9.9,
+     "taken": 61,
+     "skipped": 2,
+     "avg_invested_pct": 45
+    },
+    "strong_share_pct": 36.5,
+    "strong_exp_r": 0.253,
+    "normal_exp_r": 0.812
+   },
+   "vix_mid": {
+    "trades": 12,
+    "win_rate": 33.3,
+    "avg_win_r": 0.24,
+    "avg_loss_r": -0.85,
+    "expectancy_r": -0.489,
+    "profit_factor": 0.14,
+    "avg_days": 9.2,
+    "total_r": -5.9,
+    "equity_ret_pct": -5.7,
+    "mdd_pct": -6.2,
+    "best_r": 0.41,
+    "worst_r": -1.02,
+    "per_year": {
+     "2024": 6,
+     "2025": 3,
+     "2026": 3
+    },
+    "max_open": 2,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -5.7,
+     "cagr_pct": -3.4,
+     "mdd_pct": -6.2,
+     "taken": 12,
+     "skipped": 0,
+     "avg_invested_pct": 19
+    },
+    "pf_2": {
+     "ret_pct": -10.7,
+     "cagr_pct": -6.5,
+     "mdd_pct": -11.7,
+     "taken": 12,
+     "skipped": 0,
+     "avg_invested_pct": 36
+    },
+    "pf_15": {
+     "ret_pct": -8.5,
+     "cagr_pct": -5.1,
+     "mdd_pct": -9.2,
+     "taken": 12,
+     "skipped": 0,
+     "avg_invested_pct": 28
+    },
+    "pf_conv": {
+     "ret_pct": -6.5,
+     "cagr_pct": -3.9,
+     "mdd_pct": -7.3,
+     "taken": 12,
+     "skipped": 0,
+     "avg_invested_pct": 26
+    },
+    "strong_share_pct": 33.3,
+    "strong_exp_r": -0.316,
+    "normal_exp_r": -0.575
+   },
+   "vix_hi": {
+    "trades": 2,
+    "win_rate": 0.0,
+    "avg_win_r": 0,
+    "avg_loss_r": -0.87,
+    "expectancy_r": -0.871,
+    "profit_factor": 0.0,
+    "avg_days": 3.0,
+    "total_r": -1.7,
+    "equity_ret_pct": -1.7,
+    "mdd_pct": -1.7,
+    "best_r": -0.73,
+    "worst_r": -1.01,
+    "per_year": {
+     "2025": 1,
+     "2026": 1
+    },
+    "max_open": 1,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -1.7,
+     "cagr_pct": -1.9,
+     "mdd_pct": -1.7,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 12
+    },
+    "pf_2": {
+     "ret_pct": -3.5,
+     "cagr_pct": -3.8,
+     "mdd_pct": -3.5,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 25
+    },
+    "pf_15": {
+     "ret_pct": -2.6,
+     "cagr_pct": -2.8,
+     "mdd_pct": -2.6,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 19
+    },
+    "pf_conv": {
+     "ret_pct": -1.7,
+     "cagr_pct": -1.9,
+     "mdd_pct": -1.7,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 12
+    },
+    "strong_share_pct": 0.0,
+    "strong_exp_r": 0.0,
+    "normal_exp_r": -0.871
+   },
+   "idx_dn": {
+    "trades": 7,
+    "win_rate": 28.6,
+    "avg_win_r": 1.0,
+    "avg_loss_r": -0.92,
+    "expectancy_r": -0.369,
+    "profit_factor": 0.44,
+    "avg_days": 10.0,
+    "total_r": -2.6,
+    "equity_ret_pct": -2.6,
+    "mdd_pct": -2.6,
+    "best_r": 1.59,
+    "worst_r": -1.02,
+    "per_year": {
+     "2024": 3,
+     "2025": 3,
+     "2026": 1
+    },
+    "max_open": 2,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -2.6,
+     "cagr_pct": -1.2,
+     "mdd_pct": -2.6,
+     "taken": 7,
+     "skipped": 0,
+     "avg_invested_pct": 18
+    },
+    "pf_2": {
+     "ret_pct": -4.7,
+     "cagr_pct": -2.2,
+     "mdd_pct": -4.7,
+     "taken": 7,
+     "skipped": 0,
+     "avg_invested_pct": 34
+    },
+    "pf_15": {
+     "ret_pct": -3.8,
+     "cagr_pct": -1.8,
+     "mdd_pct": -3.8,
+     "taken": 7,
+     "skipped": 0,
+     "avg_invested_pct": 26
+    },
+    "pf_conv": {
+     "ret_pct": -1.2,
+     "cagr_pct": -0.5,
+     "mdd_pct": -2.6,
+     "taken": 7,
+     "skipped": 0,
+     "avg_invested_pct": 27
+    },
+    "strong_share_pct": 42.9,
+    "strong_exp_r": 0.327,
+    "normal_exp_r": -0.892
    },
    "hot": {
     "trades": 65,
@@ -25080,7 +27978,9 @@
      "stop_pct": 6.74,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.520000457763672,
+     "idx_up": true
     },
     {
      "sym": "NET",
@@ -25093,7 +27993,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.84000015258789,
+     "idx_up": true
     },
     {
      "sym": "NVDA",
@@ -25106,7 +28008,9 @@
      "stop_pct": 5.75,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.869999885559082,
+     "idx_up": true
     },
     {
      "sym": "한화에어로스페이스",
@@ -25119,7 +28023,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.8100004196167,
+     "idx_up": true
     },
     {
      "sym": "한화에어로스페이스",
@@ -25132,7 +28038,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.200000762939453,
+     "idx_up": true
     },
     {
      "sym": "HOOD",
@@ -25145,7 +28053,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.850000381469727,
+     "idx_up": true
     },
     {
      "sym": "CRWD",
@@ -25158,7 +28068,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.430000305175781,
+     "idx_up": true
     },
     {
      "sym": "CRWD",
@@ -25171,7 +28083,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 16.5,
+     "idx_up": true
     }
    ]
   },
@@ -25343,6 +28257,227 @@
     "strong_share_pct": 0.0,
     "strong_exp_r": 0.0,
     "normal_exp_r": 0.066
+   },
+   "vix_lo": {
+    "trades": 35,
+    "win_rate": 45.7,
+    "avg_win_r": 1.84,
+    "avg_loss_r": -0.68,
+    "expectancy_r": 0.471,
+    "profit_factor": 2.27,
+    "avg_days": 15.5,
+    "total_r": 16.5,
+    "equity_ret_pct": 17.4,
+    "mdd_pct": -3.6,
+    "best_r": 3.75,
+    "worst_r": -1.01,
+    "per_year": {
+     "2024": 9,
+     "2025": 10,
+     "2026": 16
+    },
+    "max_open": 5,
+    "over4_pct": 1.6,
+    "pf_1": {
+     "ret_pct": 13.0,
+     "cagr_pct": 4.6,
+     "mdd_pct": -3.6,
+     "taken": 34,
+     "skipped": 1,
+     "avg_invested_pct": 23
+    },
+    "pf_2": {
+     "ret_pct": 26.5,
+     "cagr_pct": 9.0,
+     "mdd_pct": -7.2,
+     "taken": 34,
+     "skipped": 1,
+     "avg_invested_pct": 47
+    },
+    "pf_15": {
+     "ret_pct": 19.7,
+     "cagr_pct": 6.8,
+     "mdd_pct": -5.4,
+     "taken": 34,
+     "skipped": 1,
+     "avg_invested_pct": 35
+    },
+    "pf_conv": {
+     "ret_pct": 15.6,
+     "cagr_pct": 5.5,
+     "mdd_pct": -3.6,
+     "taken": 34,
+     "skipped": 1,
+     "avg_invested_pct": 25
+    },
+    "strong_share_pct": 5.7,
+    "strong_exp_r": 1.231,
+    "normal_exp_r": 0.425
+   },
+   "vix_mid": {
+    "trades": 5,
+    "win_rate": 20.0,
+    "avg_win_r": 2.73,
+    "avg_loss_r": -0.96,
+    "expectancy_r": -0.226,
+    "profit_factor": 0.71,
+    "avg_days": 8.4,
+    "total_r": -1.1,
+    "equity_ret_pct": -1.2,
+    "mdd_pct": -2.0,
+    "best_r": 2.73,
+    "worst_r": -1.01,
+    "per_year": {
+     "2024": 2,
+     "2025": 1,
+     "2026": 2
+    },
+    "max_open": 1,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -1.2,
+     "cagr_pct": -0.7,
+     "mdd_pct": -2.0,
+     "taken": 5,
+     "skipped": 0,
+     "avg_invested_pct": 13
+    },
+    "pf_2": {
+     "ret_pct": -2.5,
+     "cagr_pct": -1.4,
+     "mdd_pct": -4.0,
+     "taken": 5,
+     "skipped": 0,
+     "avg_invested_pct": 26
+    },
+    "pf_15": {
+     "ret_pct": -1.8,
+     "cagr_pct": -1.0,
+     "mdd_pct": -3.0,
+     "taken": 5,
+     "skipped": 0,
+     "avg_invested_pct": 20
+    },
+    "pf_conv": {
+     "ret_pct": -1.2,
+     "cagr_pct": -0.7,
+     "mdd_pct": -2.0,
+     "taken": 5,
+     "skipped": 0,
+     "avg_invested_pct": 13
+    },
+    "strong_share_pct": 0.0,
+    "strong_exp_r": 0.0,
+    "normal_exp_r": -0.226
+   },
+   "vix_hi": {
+    "trades": 2,
+    "win_rate": 50.0,
+    "avg_win_r": 0.06,
+    "avg_loss_r": -1.01,
+    "expectancy_r": -0.478,
+    "profit_factor": 0.05,
+    "avg_days": 1.5,
+    "total_r": -1.0,
+    "equity_ret_pct": -1.0,
+    "mdd_pct": -1.0,
+    "best_r": 0.06,
+    "worst_r": -1.01,
+    "per_year": {
+     "2026": 2
+    },
+    "max_open": 1,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -1.0,
+     "cagr_pct": -1.4,
+     "mdd_pct": -1.0,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 12
+    },
+    "pf_2": {
+     "ret_pct": -1.9,
+     "cagr_pct": -2.8,
+     "mdd_pct": -2.0,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 25
+    },
+    "pf_15": {
+     "ret_pct": -1.4,
+     "cagr_pct": -2.1,
+     "mdd_pct": -1.5,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 19
+    },
+    "pf_conv": {
+     "ret_pct": -1.0,
+     "cagr_pct": -1.4,
+     "mdd_pct": -1.0,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 12
+    },
+    "strong_share_pct": 0.0,
+    "strong_exp_r": 0.0,
+    "normal_exp_r": -0.478
+   },
+   "idx_dn": {
+    "trades": 3,
+    "win_rate": 33.3,
+    "avg_win_r": 0.06,
+    "avg_loss_r": -0.85,
+    "expectancy_r": -0.546,
+    "profit_factor": 0.03,
+    "avg_days": 3.3,
+    "total_r": -1.6,
+    "equity_ret_pct": -1.6,
+    "mdd_pct": -1.7,
+    "best_r": 0.06,
+    "worst_r": -1.01,
+    "per_year": {
+     "2025": 1,
+     "2026": 2
+    },
+    "max_open": 1,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -1.6,
+     "cagr_pct": -0.9,
+     "mdd_pct": -1.7,
+     "taken": 3,
+     "skipped": 0,
+     "avg_invested_pct": 13
+    },
+    "pf_2": {
+     "ret_pct": -3.3,
+     "cagr_pct": -1.8,
+     "mdd_pct": -3.4,
+     "taken": 3,
+     "skipped": 0,
+     "avg_invested_pct": 26
+    },
+    "pf_15": {
+     "ret_pct": -2.4,
+     "cagr_pct": -1.3,
+     "mdd_pct": -2.5,
+     "taken": 3,
+     "skipped": 0,
+     "avg_invested_pct": 19
+    },
+    "pf_conv": {
+     "ret_pct": -1.6,
+     "cagr_pct": -0.9,
+     "mdd_pct": -1.7,
+     "taken": 3,
+     "skipped": 0,
+     "avg_invested_pct": 13
+    },
+    "strong_share_pct": 0.0,
+    "strong_exp_r": 0.0,
+    "normal_exp_r": -0.546
    },
    "hot": {
     "trades": 34,
@@ -26610,7 +29745,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 26.799999237060547,
+     "idx_up": false
     },
     {
      "sym": "TSLA",
@@ -26623,7 +29760,9 @@
      "stop_pct": 6.64,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 19.030000686645508,
+     "idx_up": true
     },
     {
      "sym": "TSLA",
@@ -26636,7 +29775,9 @@
      "stop_pct": 6.74,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.520000457763672,
+     "idx_up": true
     },
     {
      "sym": "COIN",
@@ -26649,7 +29790,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.869999885559082,
+     "idx_up": true
     },
     {
      "sym": "한화에어로스페이스",
@@ -26662,7 +29805,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.8100004196167,
+     "idx_up": true
     },
     {
      "sym": "한화에어로스페이스",
@@ -26675,7 +29820,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.200000762939453,
+     "idx_up": true
     },
     {
      "sym": "HOOD",
@@ -26688,7 +29835,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.850000381469727,
+     "idx_up": true
     },
     {
      "sym": "삼양식품",
@@ -26701,7 +29850,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.890000343322754,
+     "idx_up": true
     }
    ]
   },
@@ -26877,6 +30028,124 @@
     "strong_share_pct": 80.0,
     "strong_exp_r": 0.817,
     "normal_exp_r": -1.012
+   },
+   "vix_lo": {
+    "trades": 49,
+    "win_rate": 36.7,
+    "avg_win_r": 2.5,
+    "avg_loss_r": -0.98,
+    "expectancy_r": 0.303,
+    "profit_factor": 1.49,
+    "avg_days": 14.8,
+    "total_r": 14.8,
+    "equity_ret_pct": 14.8,
+    "mdd_pct": -11.4,
+    "best_r": 7.46,
+    "worst_r": -2.36,
+    "per_year": {
+     "2023": 8,
+     "2024": 19,
+     "2025": 15,
+     "2026": 7
+    },
+    "max_open": 9,
+    "over4_pct": 14.1,
+    "pf_1": {
+     "ret_pct": 9.9,
+     "cagr_pct": 3.3,
+     "mdd_pct": -11.5,
+     "taken": 38,
+     "skipped": 11,
+     "avg_invested_pct": 28
+    },
+    "pf_2": {
+     "ret_pct": 10.2,
+     "cagr_pct": 3.4,
+     "mdd_pct": -20.0,
+     "taken": 38,
+     "skipped": 11,
+     "avg_invested_pct": 49
+    },
+    "pf_15": {
+     "ret_pct": 12.6,
+     "cagr_pct": 4.2,
+     "mdd_pct": -16.4,
+     "taken": 38,
+     "skipped": 11,
+     "avg_invested_pct": 41
+    },
+    "pf_conv": {
+     "ret_pct": 15.8,
+     "cagr_pct": 5.3,
+     "mdd_pct": -19.7,
+     "taken": 38,
+     "skipped": 11,
+     "avg_invested_pct": 45
+    },
+    "strong_share_pct": 83.7,
+    "strong_exp_r": 0.369,
+    "normal_exp_r": -0.04
+   },
+   "vix_mid": {
+    "trades": 4,
+    "win_rate": 75.0,
+    "avg_win_r": 1.37,
+    "avg_loss_r": -1.01,
+    "expectancy_r": 0.773,
+    "profit_factor": 4.06,
+    "avg_days": 22.2,
+    "total_r": 3.1,
+    "equity_ret_pct": 3.1,
+    "mdd_pct": -1.0,
+    "best_r": 2.51,
+    "worst_r": -1.01,
+    "per_year": {
+     "2024": 1,
+     "2025": 3
+    },
+    "max_open": 1,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": 3.1,
+     "cagr_pct": 2.8,
+     "mdd_pct": -1.0,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 14
+    },
+    "pf_2": {
+     "ret_pct": 6.2,
+     "cagr_pct": 5.5,
+     "mdd_pct": -2.0,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 28
+    },
+    "pf_15": {
+     "ret_pct": 4.6,
+     "cagr_pct": 4.1,
+     "mdd_pct": -1.5,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 21
+    },
+    "pf_conv": {
+     "ret_pct": 6.2,
+     "cagr_pct": 5.5,
+     "mdd_pct": -2.0,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 28
+    },
+    "strong_share_pct": 100.0,
+    "strong_exp_r": 0.773,
+    "normal_exp_r": 0.0
+   },
+   "vix_hi": {
+    "trades": 0
+   },
+   "idx_dn": {
+    "trades": 0
    },
    "hot": {
     "trades": 47,
@@ -28103,7 +31372,9 @@
      "stop_pct": 7.78,
      "strong": true,
      "market": "us",
-     "group": "faded"
+     "group": "faded",
+     "vix": 15.210000038146973,
+     "idx_up": true
     },
     {
      "sym": "NVDA",
@@ -28116,7 +31387,9 @@
      "stop_pct": 6.42,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.430000305175781,
+     "idx_up": true
     },
     {
      "sym": "AVGO",
@@ -28129,7 +31402,9 @@
      "stop_pct": 7.01,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 16.049999237060547,
+     "idx_up": true
     },
     {
      "sym": "에코프로비엠",
@@ -28142,7 +31417,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "faded"
+     "group": "faded",
+     "vix": 17.079999923706055,
+     "idx_up": true
     },
     {
      "sym": "에코프로비엠",
@@ -28155,7 +31432,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "faded"
+     "group": "faded",
+     "vix": 18.920000076293945,
+     "idx_up": true
     },
     {
      "sym": "SK하이닉스",
@@ -28168,7 +31447,9 @@
      "stop_pct": 7.76,
      "strong": true,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 16.350000381469727,
+     "idx_up": true
     },
     {
      "sym": "NVDA",
@@ -28181,7 +31462,9 @@
      "stop_pct": 6.05,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 18.6299991607666,
+     "idx_up": true
     },
     {
      "sym": "PLTR",
@@ -28194,7 +31477,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.079999923706055,
+     "idx_up": true
     }
    ]
   },
@@ -28369,6 +31654,176 @@
     "strong_share_pct": 93.8,
     "strong_exp_r": 1.066,
     "normal_exp_r": -1.012
+   },
+   "vix_lo": {
+    "trades": 63,
+    "win_rate": 34.9,
+    "avg_win_r": 2.71,
+    "avg_loss_r": -0.92,
+    "expectancy_r": 0.346,
+    "profit_factor": 1.58,
+    "avg_days": 15.1,
+    "total_r": 21.8,
+    "equity_ret_pct": 22.3,
+    "mdd_pct": -8.7,
+    "best_r": 8.51,
+    "worst_r": -1.88,
+    "per_year": {
+     "2023": 6,
+     "2024": 31,
+     "2025": 23,
+     "2026": 3
+    },
+    "max_open": 10,
+    "over4_pct": 23.2,
+    "pf_1": {
+     "ret_pct": 26.5,
+     "cagr_pct": 8.9,
+     "mdd_pct": -6.4,
+     "taken": 47,
+     "skipped": 16,
+     "avg_invested_pct": 39
+    },
+    "pf_2": {
+     "ret_pct": 43.0,
+     "cagr_pct": 13.8,
+     "mdd_pct": -11.8,
+     "taken": 47,
+     "skipped": 16,
+     "avg_invested_pct": 68
+    },
+    "pf_15": {
+     "ret_pct": 38.7,
+     "cagr_pct": 12.6,
+     "mdd_pct": -9.5,
+     "taken": 47,
+     "skipped": 16,
+     "avg_invested_pct": 57
+    },
+    "pf_conv": {
+     "ret_pct": 40.2,
+     "cagr_pct": 13.0,
+     "mdd_pct": -12.9,
+     "taken": 47,
+     "skipped": 16,
+     "avg_invested_pct": 65
+    },
+    "strong_share_pct": 88.9,
+    "strong_exp_r": 0.356,
+    "normal_exp_r": 0.266
+   },
+   "vix_mid": {
+    "trades": 4,
+    "win_rate": 75.0,
+    "avg_win_r": 0.2,
+    "avg_loss_r": -1.01,
+    "expectancy_r": -0.106,
+    "profit_factor": 0.58,
+    "avg_days": 12.2,
+    "total_r": -0.4,
+    "equity_ret_pct": -0.4,
+    "mdd_pct": -1.0,
+    "best_r": 0.41,
+    "worst_r": -1.01,
+    "per_year": {
+     "2024": 2,
+     "2025": 2
+    },
+    "max_open": 1,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -0.4,
+     "cagr_pct": -0.4,
+     "mdd_pct": -1.0,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 14
+    },
+    "pf_2": {
+     "ret_pct": -0.9,
+     "cagr_pct": -0.9,
+     "mdd_pct": -2.0,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 27
+    },
+    "pf_15": {
+     "ret_pct": -0.6,
+     "cagr_pct": -0.6,
+     "mdd_pct": -1.5,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 21
+    },
+    "pf_conv": {
+     "ret_pct": -1.0,
+     "cagr_pct": -1.0,
+     "mdd_pct": -2.0,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 24
+    },
+    "strong_share_pct": 75.0,
+    "strong_exp_r": -0.189,
+    "normal_exp_r": 0.143
+   },
+   "vix_hi": {
+    "trades": 0
+   },
+   "idx_dn": {
+    "trades": 4,
+    "win_rate": 50.0,
+    "avg_win_r": 1.0,
+    "avg_loss_r": -1.01,
+    "expectancy_r": -0.006,
+    "profit_factor": 0.99,
+    "avg_days": 14.0,
+    "total_r": -0.0,
+    "equity_ret_pct": -0.0,
+    "mdd_pct": -2.0,
+    "best_r": 1.59,
+    "worst_r": -1.01,
+    "per_year": {
+     "2024": 3,
+     "2025": 1
+    },
+    "max_open": 2,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -0.1,
+     "cagr_pct": -0.1,
+     "mdd_pct": -2.0,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 16
+    },
+    "pf_2": {
+     "ret_pct": -0.2,
+     "cagr_pct": -0.4,
+     "mdd_pct": -4.0,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 32
+    },
+    "pf_15": {
+     "ret_pct": -0.1,
+     "cagr_pct": -0.2,
+     "mdd_pct": -3.0,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 24
+    },
+    "pf_conv": {
+     "ret_pct": -0.2,
+     "cagr_pct": -0.4,
+     "mdd_pct": -4.0,
+     "taken": 4,
+     "skipped": 0,
+     "avg_invested_pct": 32
+    },
+    "strong_share_pct": 100.0,
+    "strong_exp_r": -0.006,
+    "normal_exp_r": 0.0
    },
    "hot": {
     "trades": 63,
@@ -29705,7 +33160,9 @@
      "stop_pct": 6.42,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.430000305175781,
+     "idx_up": true
     },
     {
      "sym": "ANET",
@@ -29718,7 +33175,9 @@
      "stop_pct": 8.0,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.8100004196167,
+     "idx_up": true
     },
     {
      "sym": "AVGO",
@@ -29731,7 +33190,9 @@
      "stop_pct": 7.01,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 16.049999237060547,
+     "idx_up": true
     },
     {
      "sym": "AVGO",
@@ -29744,7 +33205,9 @@
      "stop_pct": 7.43,
      "strong": true,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.850000381469727,
+     "idx_up": true
     },
     {
      "sym": "SK하이닉스",
@@ -29757,7 +33220,9 @@
      "stop_pct": 6.21,
      "strong": true,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.710000038146973,
+     "idx_up": true
     },
     {
      "sym": "HD현대일렉트릭",
@@ -29770,7 +33235,9 @@
      "stop_pct": 6.62,
      "strong": true,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.710000038146973,
+     "idx_up": true
     },
     {
      "sym": "알테오젠",
@@ -29783,7 +33250,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 18.010000228881836,
+     "idx_up": true
     },
     {
      "sym": "AMD",
@@ -29796,7 +33265,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.239999771118164,
+     "idx_up": true
     }
    ]
   },
@@ -29972,6 +33443,229 @@
     "strong_share_pct": 0.0,
     "strong_exp_r": 0.0,
     "normal_exp_r": 0.081
+   },
+   "vix_lo": {
+    "trades": 96,
+    "win_rate": 36.5,
+    "avg_win_r": 1.99,
+    "avg_loss_r": -0.66,
+    "expectancy_r": 0.303,
+    "profit_factor": 1.72,
+    "avg_days": 11.9,
+    "total_r": 29.1,
+    "equity_ret_pct": 31.5,
+    "mdd_pct": -7.0,
+    "best_r": 12.62,
+    "worst_r": -1.58,
+    "per_year": {
+     "2023": 3,
+     "2024": 32,
+     "2025": 25,
+     "2026": 36
+    },
+    "max_open": 8,
+    "over4_pct": 5.1,
+    "pf_1": {
+     "ret_pct": 31.8,
+     "cagr_pct": 9.9,
+     "mdd_pct": -5.5,
+     "taken": 89,
+     "skipped": 7,
+     "avg_invested_pct": 29
+    },
+    "pf_2": {
+     "ret_pct": 68.0,
+     "cagr_pct": 19.4,
+     "mdd_pct": -10.5,
+     "taken": 89,
+     "skipped": 7,
+     "avg_invested_pct": 58
+    },
+    "pf_15": {
+     "ret_pct": 48.9,
+     "cagr_pct": 14.6,
+     "mdd_pct": -8.2,
+     "taken": 89,
+     "skipped": 7,
+     "avg_invested_pct": 44
+    },
+    "pf_conv": {
+     "ret_pct": 31.8,
+     "cagr_pct": 9.9,
+     "mdd_pct": -5.5,
+     "taken": 89,
+     "skipped": 7,
+     "avg_invested_pct": 29
+    },
+    "strong_share_pct": 0.0,
+    "strong_exp_r": 0.0,
+    "normal_exp_r": 0.303
+   },
+   "vix_mid": {
+    "trades": 10,
+    "win_rate": 30.0,
+    "avg_win_r": 1.6,
+    "avg_loss_r": -0.76,
+    "expectancy_r": -0.054,
+    "profit_factor": 0.9,
+    "avg_days": 9.2,
+    "total_r": -0.5,
+    "equity_ret_pct": -0.6,
+    "mdd_pct": -3.4,
+    "best_r": 3.78,
+    "worst_r": -1.07,
+    "per_year": {
+     "2024": 2,
+     "2025": 3,
+     "2026": 5
+    },
+    "max_open": 2,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -0.6,
+     "cagr_pct": -0.4,
+     "mdd_pct": -3.4,
+     "taken": 10,
+     "skipped": 0,
+     "avg_invested_pct": 14
+    },
+    "pf_2": {
+     "ret_pct": -1.9,
+     "cagr_pct": -1.1,
+     "mdd_pct": -6.8,
+     "taken": 10,
+     "skipped": 0,
+     "avg_invested_pct": 28
+    },
+    "pf_15": {
+     "ret_pct": -1.0,
+     "cagr_pct": -0.6,
+     "mdd_pct": -5.1,
+     "taken": 10,
+     "skipped": 0,
+     "avg_invested_pct": 22
+    },
+    "pf_conv": {
+     "ret_pct": -0.6,
+     "cagr_pct": -0.4,
+     "mdd_pct": -3.4,
+     "taken": 10,
+     "skipped": 0,
+     "avg_invested_pct": 14
+    },
+    "strong_share_pct": 0.0,
+    "strong_exp_r": 0.0,
+    "normal_exp_r": -0.054
+   },
+   "vix_hi": {
+    "trades": 2,
+    "win_rate": 0.0,
+    "avg_win_r": 0,
+    "avg_loss_r": -1.01,
+    "expectancy_r": -1.012,
+    "profit_factor": 0.0,
+    "avg_days": 1.5,
+    "total_r": -2.0,
+    "equity_ret_pct": -2.0,
+    "mdd_pct": -2.0,
+    "best_r": -1.01,
+    "worst_r": -1.01,
+    "per_year": {
+     "2026": 2
+    },
+    "max_open": 1,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -2.0,
+     "cagr_pct": -18.4,
+     "mdd_pct": -2.0,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 12
+    },
+    "pf_2": {
+     "ret_pct": -4.0,
+     "cagr_pct": -33.6,
+     "mdd_pct": -4.0,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 25
+    },
+    "pf_15": {
+     "ret_pct": -3.0,
+     "cagr_pct": -26.4,
+     "mdd_pct": -3.0,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 19
+    },
+    "pf_conv": {
+     "ret_pct": -2.0,
+     "cagr_pct": -18.4,
+     "mdd_pct": -2.0,
+     "taken": 2,
+     "skipped": 0,
+     "avg_invested_pct": 12
+    },
+    "strong_share_pct": 0.0,
+    "strong_exp_r": 0.0,
+    "normal_exp_r": -1.012
+   },
+   "idx_dn": {
+    "trades": 9,
+    "win_rate": 11.1,
+    "avg_win_r": 1.2,
+    "avg_loss_r": -0.7,
+    "expectancy_r": -0.486,
+    "profit_factor": 0.21,
+    "avg_days": 7.9,
+    "total_r": -4.4,
+    "equity_ret_pct": -4.3,
+    "mdd_pct": -4.3,
+    "best_r": 1.2,
+    "worst_r": -1.01,
+    "per_year": {
+     "2024": 4,
+     "2025": 4,
+     "2026": 1
+    },
+    "max_open": 3,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -4.3,
+     "cagr_pct": -3.1,
+     "mdd_pct": -4.3,
+     "taken": 9,
+     "skipped": 0,
+     "avg_invested_pct": 20
+    },
+    "pf_2": {
+     "ret_pct": -8.5,
+     "cagr_pct": -6.1,
+     "mdd_pct": -8.5,
+     "taken": 9,
+     "skipped": 0,
+     "avg_invested_pct": 39
+    },
+    "pf_15": {
+     "ret_pct": -6.4,
+     "cagr_pct": -4.6,
+     "mdd_pct": -6.4,
+     "taken": 9,
+     "skipped": 0,
+     "avg_invested_pct": 29
+    },
+    "pf_conv": {
+     "ret_pct": -4.3,
+     "cagr_pct": -3.1,
+     "mdd_pct": -4.3,
+     "taken": 9,
+     "skipped": 0,
+     "avg_invested_pct": 20
+    },
+    "strong_share_pct": 0.0,
+    "strong_exp_r": 0.0,
+    "normal_exp_r": -0.486
    },
    "hot": {
     "trades": 92,
@@ -31651,7 +35345,9 @@
      "stop_pct": 6.64,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 19.030000686645508,
+     "idx_up": true
     },
     {
      "sym": "PLTR",
@@ -31664,7 +35360,9 @@
      "stop_pct": 7.92,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.869999885559082,
+     "idx_up": true
     },
     {
      "sym": "TSLA",
@@ -31677,7 +35375,9 @@
      "stop_pct": 6.74,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.520000457763672,
+     "idx_up": true
     },
     {
      "sym": "NET",
@@ -31690,7 +35390,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.84000015258789,
+     "idx_up": true
     },
     {
      "sym": "NVDA",
@@ -31703,7 +35405,9 @@
      "stop_pct": 5.75,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.869999885559082,
+     "idx_up": true
     },
     {
      "sym": "SMCI",
@@ -31716,7 +35420,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "faded"
+     "group": "faded",
+     "vix": 14.8100004196167,
+     "idx_up": true
     },
     {
      "sym": "MU",
@@ -31729,7 +35435,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.869999885559082,
+     "idx_up": true
     },
     {
      "sym": "HOOD",
@@ -31742,66 +35450,68 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.869999885559082,
+     "idx_up": true
     }
    ]
   },
   {
-   "trades": 123,
-   "win_rate": 30.9,
+   "trades": 125,
+   "win_rate": 30.4,
    "avg_win_r": 2.14,
-   "avg_loss_r": -0.66,
-   "expectancy_r": 0.208,
-   "profit_factor": 1.46,
-   "avg_days": 10.3,
-   "total_r": 25.6,
-   "equity_ret_pct": 26.6,
-   "mdd_pct": -13.0,
+   "avg_loss_r": -0.65,
+   "expectancy_r": 0.199,
+   "profit_factor": 1.44,
+   "avg_days": 10.2,
+   "total_r": 24.9,
+   "equity_ret_pct": 25.6,
+   "mdd_pct": -13.6,
    "best_r": 11.3,
    "worst_r": -1.63,
    "per_year": {
     "2023": 4,
-    "2024": 66,
+    "2024": 68,
     "2025": 35,
     "2026": 18
    },
    "max_open": 11,
-   "over4_pct": 13.4,
+   "over4_pct": 13.1,
    "pf_1": {
-    "ret_pct": 8.3,
-    "cagr_pct": 2.7,
-    "mdd_pct": -14.2,
-    "taken": 109,
-    "skipped": 14,
-    "avg_invested_pct": 33
-   },
-   "pf_2": {
-    "ret_pct": 7.6,
-    "cagr_pct": 2.5,
-    "mdd_pct": -30.0,
-    "taken": 109,
-    "skipped": 14,
-    "avg_invested_pct": 63
-   },
-   "pf_15": {
-    "ret_pct": 9.4,
-    "cagr_pct": 3.0,
-    "mdd_pct": -22.1,
-    "taken": 109,
-    "skipped": 14,
-    "avg_invested_pct": 49
-   },
-   "pf_conv": {
-    "ret_pct": 4.3,
-    "cagr_pct": 1.4,
-    "mdd_pct": -16.2,
-    "taken": 109,
+    "ret_pct": 7.4,
+    "cagr_pct": 2.4,
+    "mdd_pct": -14.8,
+    "taken": 111,
     "skipped": 14,
     "avg_invested_pct": 34
    },
-   "strong_share_pct": 6.5,
+   "pf_2": {
+    "ret_pct": 6.0,
+    "cagr_pct": 2.0,
+    "mdd_pct": -30.9,
+    "taken": 111,
+    "skipped": 14,
+    "avg_invested_pct": 64
+   },
+   "pf_15": {
+    "ret_pct": 8.1,
+    "cagr_pct": 2.6,
+    "mdd_pct": -22.9,
+    "taken": 111,
+    "skipped": 14,
+    "avg_invested_pct": 50
+   },
+   "pf_conv": {
+    "ret_pct": 3.5,
+    "cagr_pct": 1.2,
+    "mdd_pct": -16.7,
+    "taken": 111,
+    "skipped": 14,
+    "avg_invested_pct": 34
+   },
+   "strong_share_pct": 6.4,
    "strong_exp_r": 0.905,
-   "normal_exp_r": 0.16,
+   "normal_exp_r": 0.151,
    "key": "raschke",
    "name": "라쉬키 Holy Grail",
    "desc": "강한 추세 20 EMA 눌림목",
@@ -31863,118 +35573,343 @@
     "normal_exp_r": 0.149
    },
    "kr": {
-    "trades": 50,
-    "win_rate": 32.0,
+    "trades": 52,
+    "win_rate": 30.8,
     "avg_win_r": 1.75,
-    "avg_loss_r": -0.64,
-    "expectancy_r": 0.123,
-    "profit_factor": 1.28,
-    "avg_days": 8.9,
-    "total_r": 6.2,
-    "equity_ret_pct": 5.6,
-    "mdd_pct": -4.8,
+    "avg_loss_r": -0.63,
+    "expectancy_r": 0.104,
+    "profit_factor": 1.24,
+    "avg_days": 8.6,
+    "total_r": 5.4,
+    "equity_ret_pct": 4.8,
+    "mdd_pct": -5.3,
     "best_r": 9.45,
     "worst_r": -1.63,
     "per_year": {
      "2023": 3,
-     "2024": 21,
+     "2024": 23,
      "2025": 17,
      "2026": 9
     },
     "max_open": 4,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": 5.8,
-     "cagr_pct": 2.2,
-     "mdd_pct": -4.8,
-     "taken": 50,
-     "skipped": 0,
-     "avg_invested_pct": 20
-    },
-    "pf_2": {
-     "ret_pct": 10.7,
-     "cagr_pct": 4.0,
-     "mdd_pct": -9.4,
-     "taken": 50,
-     "skipped": 0,
-     "avg_invested_pct": 41
-    },
-    "pf_15": {
-     "ret_pct": 8.3,
-     "cagr_pct": 3.1,
-     "mdd_pct": -7.1,
-     "taken": 50,
-     "skipped": 0,
-     "avg_invested_pct": 30
-    },
-    "pf_conv": {
-     "ret_pct": 3.6,
-     "cagr_pct": 1.4,
-     "mdd_pct": -6.0,
-     "taken": 50,
+     "ret_pct": 5.0,
+     "cagr_pct": 1.9,
+     "mdd_pct": -5.3,
+     "taken": 52,
      "skipped": 0,
      "avg_invested_pct": 21
     },
-    "strong_share_pct": 6.0,
+    "pf_2": {
+     "ret_pct": 9.1,
+     "cagr_pct": 3.4,
+     "mdd_pct": -10.3,
+     "taken": 52,
+     "skipped": 0,
+     "avg_invested_pct": 42
+    },
+    "pf_15": {
+     "ret_pct": 7.1,
+     "cagr_pct": 2.7,
+     "mdd_pct": -7.8,
+     "taken": 52,
+     "skipped": 0,
+     "avg_invested_pct": 31
+    },
+    "pf_conv": {
+     "ret_pct": 2.8,
+     "cagr_pct": 1.1,
+     "mdd_pct": -6.7,
+     "taken": 52,
+     "skipped": 0,
+     "avg_invested_pct": 22
+    },
+    "strong_share_pct": 5.8,
     "strong_exp_r": -0.694,
-    "normal_exp_r": 0.176
+    "normal_exp_r": 0.153
+   },
+   "vix_lo": {
+    "trades": 109,
+    "win_rate": 32.1,
+    "avg_win_r": 2.1,
+    "avg_loss_r": -0.63,
+    "expectancy_r": 0.249,
+    "profit_factor": 1.58,
+    "avg_days": 10.7,
+    "total_r": 27.1,
+    "equity_ret_pct": 28.8,
+    "mdd_pct": -14.1,
+    "best_r": 11.3,
+    "worst_r": -1.62,
+    "per_year": {
+     "2023": 4,
+     "2024": 63,
+     "2025": 30,
+     "2026": 12
+    },
+    "max_open": 11,
+    "over4_pct": 15.2,
+    "pf_1": {
+     "ret_pct": 10.0,
+     "cagr_pct": 3.4,
+     "mdd_pct": -15.4,
+     "taken": 95,
+     "skipped": 14,
+     "avg_invested_pct": 33
+    },
+    "pf_2": {
+     "ret_pct": 16.8,
+     "cagr_pct": 5.5,
+     "mdd_pct": -28.5,
+     "taken": 95,
+     "skipped": 14,
+     "avg_invested_pct": 65
+    },
+    "pf_15": {
+     "ret_pct": 14.2,
+     "cagr_pct": 4.7,
+     "mdd_pct": -22.3,
+     "taken": 95,
+     "skipped": 14,
+     "avg_invested_pct": 50
+    },
+    "pf_conv": {
+     "ret_pct": 6.0,
+     "cagr_pct": 2.0,
+     "mdd_pct": -17.3,
+     "taken": 95,
+     "skipped": 14,
+     "avg_invested_pct": 34
+    },
+    "strong_share_pct": 7.3,
+    "strong_exp_r": 0.905,
+    "normal_exp_r": 0.197
+   },
+   "vix_mid": {
+    "trades": 10,
+    "win_rate": 20.0,
+    "avg_win_r": 3.58,
+    "avg_loss_r": -0.61,
+    "expectancy_r": 0.226,
+    "profit_factor": 1.46,
+    "avg_days": 8.1,
+    "total_r": 2.3,
+    "equity_ret_pct": 2.1,
+    "mdd_pct": -3.2,
+    "best_r": 6.08,
+    "worst_r": -1.01,
+    "per_year": {
+     "2024": 5,
+     "2025": 2,
+     "2026": 3
+    },
+    "max_open": 2,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": 2.1,
+     "cagr_pct": 1.3,
+     "mdd_pct": -3.2,
+     "taken": 10,
+     "skipped": 0,
+     "avg_invested_pct": 17
+    },
+    "pf_2": {
+     "ret_pct": -0.8,
+     "cagr_pct": -0.5,
+     "mdd_pct": -6.4,
+     "taken": 10,
+     "skipped": 0,
+     "avg_invested_pct": 31
+    },
+    "pf_15": {
+     "ret_pct": 1.2,
+     "cagr_pct": 0.7,
+     "mdd_pct": -4.8,
+     "taken": 10,
+     "skipped": 0,
+     "avg_invested_pct": 24
+    },
+    "pf_conv": {
+     "ret_pct": 2.1,
+     "cagr_pct": 1.3,
+     "mdd_pct": -3.2,
+     "taken": 10,
+     "skipped": 0,
+     "avg_invested_pct": 17
+    },
+    "strong_share_pct": 0.0,
+    "strong_exp_r": 0.0,
+    "normal_exp_r": 0.226
+   },
+   "vix_hi": {
+    "trades": 6,
+    "win_rate": 16.7,
+    "avg_win_r": 0.65,
+    "avg_loss_r": -1.03,
+    "expectancy_r": -0.755,
+    "profit_factor": 0.12,
+    "avg_days": 3.2,
+    "total_r": -4.5,
+    "equity_ret_pct": -4.5,
+    "mdd_pct": -5.1,
+    "best_r": 0.65,
+    "worst_r": -1.63,
+    "per_year": {
+     "2025": 3,
+     "2026": 3
+    },
+    "max_open": 1,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -4.5,
+     "cagr_pct": -2.8,
+     "mdd_pct": -5.1,
+     "taken": 6,
+     "skipped": 0,
+     "avg_invested_pct": 12
+    },
+    "pf_2": {
+     "ret_pct": -8.8,
+     "cagr_pct": -5.5,
+     "mdd_pct": -9.9,
+     "taken": 6,
+     "skipped": 0,
+     "avg_invested_pct": 25
+    },
+    "pf_15": {
+     "ret_pct": -6.6,
+     "cagr_pct": -4.1,
+     "mdd_pct": -7.5,
+     "taken": 6,
+     "skipped": 0,
+     "avg_invested_pct": 19
+    },
+    "pf_conv": {
+     "ret_pct": -4.5,
+     "cagr_pct": -2.8,
+     "mdd_pct": -5.1,
+     "taken": 6,
+     "skipped": 0,
+     "avg_invested_pct": 12
+    },
+    "strong_share_pct": 0.0,
+    "strong_exp_r": 0.0,
+    "normal_exp_r": -0.755
+   },
+   "idx_dn": {
+    "trades": 12,
+    "win_rate": 16.7,
+    "avg_win_r": 0.82,
+    "avg_loss_r": -0.53,
+    "expectancy_r": -0.309,
+    "profit_factor": 0.31,
+    "avg_days": 5.8,
+    "total_r": -3.7,
+    "equity_ret_pct": -3.7,
+    "mdd_pct": -4.3,
+    "best_r": 0.99,
+    "worst_r": -1.01,
+    "per_year": {
+     "2023": 1,
+     "2024": 5,
+     "2025": 5,
+     "2026": 1
+    },
+    "max_open": 2,
+    "over4_pct": 0.0,
+    "pf_1": {
+     "ret_pct": -3.7,
+     "cagr_pct": -1.2,
+     "mdd_pct": -4.3,
+     "taken": 12,
+     "skipped": 0,
+     "avg_invested_pct": 14
+    },
+    "pf_2": {
+     "ret_pct": -7.2,
+     "cagr_pct": -2.5,
+     "mdd_pct": -8.4,
+     "taken": 12,
+     "skipped": 0,
+     "avg_invested_pct": 27
+    },
+    "pf_15": {
+     "ret_pct": -5.5,
+     "cagr_pct": -1.9,
+     "mdd_pct": -6.4,
+     "taken": 12,
+     "skipped": 0,
+     "avg_invested_pct": 20
+    },
+    "pf_conv": {
+     "ret_pct": -4.1,
+     "cagr_pct": -1.4,
+     "mdd_pct": -4.7,
+     "taken": 12,
+     "skipped": 0,
+     "avg_invested_pct": 16
+    },
+    "strong_share_pct": 8.3,
+    "strong_exp_r": -0.456,
+    "normal_exp_r": -0.296
    },
    "hot": {
-    "trades": 103,
-    "win_rate": 31.1,
+    "trades": 105,
+    "win_rate": 30.5,
     "avg_win_r": 2.19,
-    "avg_loss_r": -0.65,
-    "expectancy_r": 0.234,
-    "profit_factor": 1.52,
-    "avg_days": 10.6,
-    "total_r": 24.1,
-    "equity_ret_pct": 24.9,
+    "avg_loss_r": -0.64,
+    "expectancy_r": 0.222,
+    "profit_factor": 1.5,
+    "avg_days": 10.4,
+    "total_r": 23.3,
+    "equity_ret_pct": 23.9,
     "mdd_pct": -10.0,
     "best_r": 11.3,
     "worst_r": -1.63,
     "per_year": {
      "2023": 4,
-     "2024": 60,
+     "2024": 62,
      "2025": 27,
      "2026": 12
     },
     "max_open": 10,
-    "over4_pct": 12.9,
+    "over4_pct": 12.6,
     "pf_1": {
-     "ret_pct": 5.6,
-     "cagr_pct": 1.8,
+     "ret_pct": 4.8,
+     "cagr_pct": 1.6,
      "mdd_pct": -10.8,
-     "taken": 93,
+     "taken": 95,
      "skipped": 10,
      "avg_invested_pct": 33
     },
     "pf_2": {
-     "ret_pct": 3.2,
-     "cagr_pct": 1.1,
-     "mdd_pct": -22.8,
-     "taken": 93,
+     "ret_pct": 1.7,
+     "cagr_pct": 0.6,
+     "mdd_pct": -23.9,
+     "taken": 95,
      "skipped": 10,
-     "avg_invested_pct": 62
+     "avg_invested_pct": 63
     },
     "pf_15": {
-     "ret_pct": 5.7,
-     "cagr_pct": 1.9,
-     "mdd_pct": -16.2,
-     "taken": 93,
+     "ret_pct": 4.5,
+     "cagr_pct": 1.5,
+     "mdd_pct": -17.1,
+     "taken": 95,
      "skipped": 10,
      "avg_invested_pct": 49
     },
     "pf_conv": {
-     "ret_pct": 1.7,
-     "cagr_pct": 0.6,
-     "mdd_pct": -12.0,
-     "taken": 93,
+     "ret_pct": 0.9,
+     "cagr_pct": 0.3,
+     "mdd_pct": -12.6,
+     "taken": 95,
      "skipped": 10,
      "avg_invested_pct": 34
     },
-    "strong_share_pct": 7.8,
+    "strong_share_pct": 7.6,
     "strong_exp_r": 0.905,
-    "normal_exp_r": 0.177
+    "normal_exp_r": 0.166
    },
    "faded": {
     "trades": 20,
@@ -33247,60 +37182,60 @@
      "normal_exp_r": 0.523
     },
     "삼양식품": {
-     "trades": 9,
-     "win_rate": 11.1,
+     "trades": 10,
+     "win_rate": 10.0,
      "avg_win_r": 0.16,
-     "avg_loss_r": -0.32,
-     "expectancy_r": -0.266,
-     "profit_factor": 0.06,
-     "avg_days": 6.7,
-     "total_r": -2.4,
-     "equity_ret_pct": -2.4,
-     "mdd_pct": -2.5,
+     "avg_loss_r": -0.36,
+     "expectancy_r": -0.309,
+     "profit_factor": 0.05,
+     "avg_days": 6.2,
+     "total_r": -3.1,
+     "equity_ret_pct": -3.1,
+     "mdd_pct": -3.2,
      "best_r": 0.16,
-     "worst_r": -0.62,
+     "worst_r": -0.7,
      "per_year": {
       "2023": 2,
-      "2024": 3,
+      "2024": 4,
       "2025": 4
      },
      "max_open": 1,
      "over4_pct": 0.0,
      "pf_1": {
-      "ret_pct": -2.4,
-      "cagr_pct": -1.5,
-      "mdd_pct": -2.5,
-      "taken": 9,
+      "ret_pct": -3.1,
+      "cagr_pct": -1.9,
+      "mdd_pct": -3.2,
+      "taken": 10,
       "skipped": 0,
       "avg_invested_pct": 12
      },
      "pf_2": {
-      "ret_pct": -4.7,
-      "cagr_pct": -2.9,
-      "mdd_pct": -5.0,
-      "taken": 9,
+      "ret_pct": -6.0,
+      "cagr_pct": -3.7,
+      "mdd_pct": -6.3,
+      "taken": 10,
       "skipped": 0,
       "avg_invested_pct": 25
      },
      "pf_15": {
-      "ret_pct": -3.5,
-      "cagr_pct": -2.2,
-      "mdd_pct": -3.8,
-      "taken": 9,
+      "ret_pct": -4.5,
+      "cagr_pct": -2.8,
+      "mdd_pct": -4.8,
+      "taken": 10,
       "skipped": 0,
       "avg_invested_pct": 19
      },
      "pf_conv": {
-      "ret_pct": -2.4,
-      "cagr_pct": -1.5,
-      "mdd_pct": -2.5,
-      "taken": 9,
+      "ret_pct": -3.1,
+      "cagr_pct": -1.9,
+      "mdd_pct": -3.2,
+      "taken": 10,
       "skipped": 0,
       "avg_invested_pct": 12
      },
      "strong_share_pct": 0.0,
      "strong_exp_r": 0.0,
-     "normal_exp_r": -0.266
+     "normal_exp_r": -0.309
     },
     "알테오젠": {
      "trades": 6,
@@ -33524,20 +37459,20 @@
      "normal_exp_r": 0.819
     },
     "한화에어로스페이스": {
-     "trades": 8,
-     "win_rate": 25.0,
+     "trades": 9,
+     "win_rate": 22.2,
      "avg_win_r": 1.44,
-     "avg_loss_r": -0.61,
-     "expectancy_r": -0.093,
-     "profit_factor": 0.79,
-     "avg_days": 8.6,
-     "total_r": -0.7,
+     "avg_loss_r": -0.53,
+     "expectancy_r": -0.091,
+     "profit_factor": 0.78,
+     "avg_days": 7.9,
+     "total_r": -0.8,
      "equity_ret_pct": -0.8,
      "mdd_pct": -3.0,
      "best_r": 1.9,
      "worst_r": -0.86,
      "per_year": {
-      "2024": 6,
+      "2024": 7,
       "2026": 2
      },
      "max_open": 1,
@@ -33546,37 +37481,37 @@
       "ret_pct": -0.8,
       "cagr_pct": -0.4,
       "mdd_pct": -3.0,
-      "taken": 8,
+      "taken": 9,
       "skipped": 0,
       "avg_invested_pct": 13
      },
      "pf_2": {
-      "ret_pct": -1.6,
+      "ret_pct": -1.8,
       "cagr_pct": -0.8,
       "mdd_pct": -6.0,
-      "taken": 8,
+      "taken": 9,
       "skipped": 0,
       "avg_invested_pct": 25
      },
      "pf_15": {
-      "ret_pct": -1.2,
+      "ret_pct": -1.3,
       "cagr_pct": -0.6,
       "mdd_pct": -4.5,
-      "taken": 8,
+      "taken": 9,
       "skipped": 0,
       "avg_invested_pct": 19
      },
      "pf_conv": {
-      "ret_pct": -1.2,
+      "ret_pct": -1.3,
       "cagr_pct": -0.6,
       "mdd_pct": -3.5,
-      "taken": 8,
+      "taken": 9,
       "skipped": 0,
       "avg_invested_pct": 14
      },
-     "strong_share_pct": 12.5,
+     "strong_share_pct": 11.1,
      "strong_exp_r": -0.456,
-     "normal_exp_r": -0.041
+     "normal_exp_r": -0.045
     }
    },
    "recent": [
@@ -33591,7 +37526,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 26.6200008392334,
+     "idx_up": false
     },
     {
      "sym": "PLTR",
@@ -33604,7 +37541,9 @@
      "stop_pct": 6.82,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 19.989999771118164,
+     "idx_up": true
     },
     {
      "sym": "PLTR",
@@ -33617,7 +37556,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 14.319999694824219,
+     "idx_up": true
     },
     {
      "sym": "SNOW",
@@ -33630,7 +37571,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "faded"
+     "group": "faded",
+     "vix": 17.280000686645508,
+     "idx_up": true
     },
     {
      "sym": "CRWD",
@@ -33643,7 +37586,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 19.440000534057617,
+     "idx_up": true
     },
     {
      "sym": "AXON",
@@ -33656,7 +37601,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "us",
-     "group": "hot"
+     "group": "hot",
+     "vix": 15.670000076293945,
+     "idx_up": true
     },
     {
      "sym": "SK하이닉스",
@@ -33669,7 +37616,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.68000030517578,
+     "idx_up": true
     },
     {
      "sym": "HD현대일렉트릭",
@@ -33682,7 +37631,9 @@
      "stop_pct": 8.0,
      "strong": false,
      "market": "kr",
-     "group": "hot"
+     "group": "hot",
+     "vix": 17.260000228881836,
+     "idx_up": true
     }
    ]
   }
