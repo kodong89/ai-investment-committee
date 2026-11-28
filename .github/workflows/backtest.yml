@@ -21,5 +21,5 @@ jobs:
         run: |
           git config user.name "backtest-bot"
           git config user.email "backtest-bot@users.noreply.github.com"
-          git add backtest.json backtest_vol.json volcurve.json
+          git add backtest.json backtest_vol.json backtest_stress_vol.json backtest_stress_big.json volcurve.json
           git diff --cached --quiet || (git commit -m "백테스트 결과 갱신" && git pull --rebase -q && git push)

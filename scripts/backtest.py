@@ -25,8 +25,18 @@ COST = 0.001  # 왕복 수수료·슬리피지
 
 
 # ── 데이터 ─────────────────────────────────────────────
-def load(t):
-    df = yf.download(t, period=f"{YEARS + 2}y", interval="1d", progress=False, auto_adjust=True)
+_CACHE = {}
+
+
+def load(t, years=None):
+    key = (t, years)
+    if key not in _CACHE:
+        _CACHE[key] = _load(t, years)
+    return _CACHE[key]
+
+
+def _load(t, years=None):
+    df = yf.download(t, period=f"{years or YEARS + 2}y", interval="1d", progress=False, auto_adjust=True)
     if df is None or df.empty:
         return None
     def col(c):
@@ -353,17 +363,18 @@ def concurrency(tr):
     return {"max_open": mx, "over4_pct": round(sum(1 for x in held if x > 4) / len(held) * 100, 1) if held else 0}
 
 
-def main(which="bigtech"):
+def main(which="bigtech", start=None, end=None, outfile=None, label=None):
     U = UNIVERSES[which]
+    yrs = 10 if start else None
     data, grp = {}, {}
     for t, nm, m, g in U["list"]:
-        b = load(t)
+        b = load(t, yrs)
         if not b or len(b) < 300:
             print("skip", t); continue
         data[t] = (nm, m, b, indicators(b)); grp[nm] = g
     idx = {}
     for m, it in (("us", "QQQ"), ("kr", "^KS11")):  # 시장 지수: 200일선 위 여부, 3개월 수익률
-        bb = load(it)
+        bb = load(it, yrs)
         if not bb:
             continue
         cc = [x[4] for x in bb]; s200 = sma(cc, 200)
@@ -374,7 +385,14 @@ def main(which="bigtech"):
         for x in b:
             last = D.get(x[0], last); up.append(last[0]); r63.append(last[1])
         I["idx_up"], I["idx_r63"] = up, r63
-    first_day = (dt.date.today() - dt.timedelta(days=365 * YEARS)).isoformat()
+    first_day = start or (dt.date.today() - dt.timedelta(days=365 * YEARS)).isoformat()
+    last_day = end or "9999-12-31"
+    vb = load("^VIX", yrs) or []
+    vix = {x[0]: x[4] for x in vb}
+    def vix_at(d):
+        while d not in vix and d > (vb[0][0] if vb else d):
+            d = (dt.date.fromisoformat(d) - dt.timedelta(days=1)).isoformat()
+        return vix.get(d)
     out = {"updated": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "period": None, "rules": {
         "진입": "신호가 난 다음 날 시가 (라쉬키는 신호 봉 고가 돌파 시)",
         "손절": "진입가 − 2 ATR, 단 최대 -8%",
@@ -388,35 +406,45 @@ def main(which="bigtech"):
         for t, (nm, m, b, I) in data.items():
             st = next((i for i, x in enumerate(b) if x[0] >= first_day), len(b))
             st = max(st, 260)
-            tr = simulate(nm, b, I, sig, key, st)
+            tr = [x for x in simulate(nm, b, I, sig, key, st) if x["in"] <= last_day]
             for x in tr:
-                x["market"] = m; x["group"] = grp[nm]
+                x["market"] = m; x["group"] = grp[nm]; x["vix"] = vix_at(x["in"])
+                k = next((q for q, y in enumerate(b) if y[0] >= x["in"]), None)
+                x["idx_up"] = I["idx_up"][k - 1] if k else None
             tr_all += tr
-            all_days.append(b[st][0]); all_days.append(b[-1][0])
+            all_days.append(b[st][0]); all_days.append(min(b[-1][0], last_day))
         s = stats(tr_all)
         s.update({"key": key, "name": name, "desc": desc,
                   "us": stats([x for x in tr_all if x["market"] == "us"]), "kr": stats([x for x in tr_all if x["market"] == "kr"]),
+                  "vix_lo": stats([x for x in tr_all if x["vix"] is not None and x["vix"] < 20]),
+                  "vix_mid": stats([x for x in tr_all if x["vix"] is not None and 20 <= x["vix"] < 25]),
+                  "vix_hi": stats([x for x in tr_all if x["vix"] is not None and x["vix"] >= 25]),
+                  "idx_dn": stats([x for x in tr_all if x["idx_up"] is False]),
                   "hot": stats([x for x in tr_all if x["group"] == "hot"]), "faded": stats([x for x in tr_all if x["group"] == "faded"]),
                   "by_symbol": {nm: stats([x for x in tr_all if x["sym"] == nm]) for nm in sorted({x["sym"] for x in tr_all})},
                   "recent": sorted(tr_all, key=lambda x: x["out"], reverse=True)[:8]})
         out["strategies"].append(s)
     for t, (nm, m, b, I) in data.items():
         st = next((i for i, x in enumerate(b) if x[0] >= first_day), 0)
-        a = [I["atr"][i] / b[i][4] * 100 for i in range(st, len(b)) if I["atr"][i]]
-        out["buyhold"].append({"name": nm, "market": m, "group": grp[nm], "ret_pct": round((b[-1][4] / b[st][4] - 1) * 100, 1),
+        en = max((i for i, x in enumerate(b) if x[0] <= last_day), default=len(b) - 1)
+        a = [I["atr"][i] / b[i][4] * 100 for i in range(st, en + 1) if I["atr"][i]]
+        out["buyhold"].append({"name": nm, "market": m, "group": grp[nm], "ret_pct": round((b[en][4] / b[st][4] - 1) * 100, 1),
                                "atr_pct": round(sum(a) / len(a), 2) if a else None})
     out["bench"] = []
     for t, nm in [("QQQ", "나스닥100 (QQQ)"), ("^KS11", "코스피")]:
-        bb = load(t)
+        bb = load(t, yrs)
         if bb:
             st = next((i for i, x in enumerate(bb) if x[0] >= first_day), 0)
-            out["bench"].append({"name": nm, "ret_pct": round((bb[-1][4] / bb[st][4] - 1) * 100, 1)})
+            en = max((i for i, x in enumerate(bb) if x[0] <= last_day), default=len(bb) - 1)
+            out["bench"].append({"name": nm, "ret_pct": round((bb[en][4] / bb[st][4] - 1) * 100, 1)})
     ew = [x["ret_pct"] for x in out["buyhold"]]
     if ew:
         out["bench"].append({"name": "대상 종목 똑같이 나눠 보유", "ret_pct": round(sum(ew) / len(ew), 1)})
     out["period"] = f"{min(all_days)} ~ {max(all_days)}" if all_days else None
     out["strategies"].sort(key=lambda s: s.get("expectancy_r", -9), reverse=True)
-    with open(U["file"], "w", encoding="utf-8") as f:
+    if label:
+        out["title"] = label
+    with open(outfile or U["file"], "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     for s in out["strategies"]:
         print(s["name"], {k: s.get(k) for k in ("trades", "win_rate", "avg_win_r", "avg_loss_r", "expectancy_r", "profit_factor", "equity_ret_pct", "mdd_pct")})
@@ -425,3 +453,6 @@ def main(which="bigtech"):
 if __name__ == "__main__":
     for w in (sys.argv[1:] or ["bigtech", "vol"]):
         main(w)
+    if not sys.argv[1:]:  # 하락·고변동 구간 스트레스 테스트: 2022년 (나스닥 −33%, 코스피 −25%)
+        main("vol", "2022-01-01", "2022-12-31", "backtest_stress_vol.json", "2022 하락장 · 고변동 모멘텀주")
+        main("bigtech", "2022-01-01", "2022-12-31", "backtest_stress_big.json", "2022 하락장 · 빅테크")
