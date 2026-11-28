@@ -212,6 +212,21 @@ def sig_mine_plus(I, i):
     return sig_mine(I, i) or sig_minervini(I, i) or sig_oneil(I, i)
 
 
+NOHALF = {"dr_nohalf", "dr_all"}
+
+
+def strong(I, i):
+    """확신도 높은 신호: 52주 고점 5% 이내 + 3개월 수익률이 지수보다 강함"""
+    c, h, ir = I["c"], I["h"], I.get("idx_r63")
+    if i < 260 or not ir or ir[i] is None:
+        return False
+    return c[i] >= 0.95 * max(h[i - 251:i + 1]) and (c[i] / c[i - 63] - 1) > ir[i]
+
+
+def sig_dr_regime(I, i):
+    return sig_mine_combo(I, i) and bool(I.get("idx_up") and I["idx_up"][i])
+
+
 STRATS = [("mine", "내 매매법", "EMA 리본 + CCI 반등·돌파 + 거래량", sig_mine),
           ("mine_brk", "내 매매법 + 돌파 확인", "[비교] 내 신호 중 신고가 5% 이내·20일 고가 돌파가 겹친 것만", sig_mine_brk),
           ("mine_nobrk", "내 매매법 − 돌파 없음", "[비교] 내 신호 중 돌파 조건이 없던 것만", sig_mine_nobrk),
@@ -222,6 +237,9 @@ STRATS = [("mine", "내 매매법", "EMA 리본 + CCI 반등·돌파 + 거래량
           ("vol_0", "조합 · 거래량 조건 없음", "[거래량 비교] 200일선 위 + 돌파, 거래량 무관", combo_vol(0)),
           ("vol_15", "조합 · 거래량 1.5배", "[거래량 비교] 200일선 위 + 돌파 + 20일 평균의 1.5배 이상", combo_vol(1.5)),
           ("vol_20", "조합 · 거래량 2배", "[거래량 비교] 200일선 위 + 돌파 + 20일 평균의 2배 이상", combo_vol(2.0)),
+          ("dr_regime", "드러켄밀러 ① 지수 200일선 아래면 쉬기", "[드러켄밀러] 조합 + 해당 시장 지수(나스닥100·코스피)가 200일선 위일 때만", sig_dr_regime),
+          ("dr_nohalf", "드러켄밀러 ② 2R 절반 익절 없이 추세 끝까지", "[드러켄밀러] 조합 + 익절 없이 EMA20 이탈 때만 전량 청산(최대 120일)", sig_mine_combo),
+          ("dr_all", "드러켄밀러 ①+②", "[드러켄밀러] 지수 필터 + 추세 끝까지 보유", sig_dr_regime),
           ("mine_plus", "내 매매법 + 미너비니·오닐 신호 추가", "[비교] 셋 중 하나라도 신호가 나면 진입", sig_mine_plus),
           ("minervini", "미너비니", "추세 템플릿 + 변동성 축소 돌파", sig_minervini),
           ("qulla", "쿨라매기", "주도주 박스권 돌파", sig_qulla),
@@ -247,24 +265,25 @@ def simulate(sym, b, I, sig, key, start_idx):
         risk = entry - stop
         if risk <= 0:
             i += 1; continue
+        half_on = key not in NOHALF
         half, r_total, k = False, 0.0, j
         exit_day, reason = None, None
-        while k < n and k - j < 60:
+        while k < n and k - j < (60 if half_on else 120):
             if l[k] <= stop:  # 손절 (갭 하락이면 시가)
                 px = min(o[k], stop) if k > j else stop
                 r_total += (0.5 if half else 1.0) * (px - entry) / risk; exit_day, reason = k, "손절"; break
-            if not half and h[k] >= entry + 2 * risk:  # 2R 절반 익절, 손절은 본전으로
+            if half_on and not half and h[k] >= entry + 2 * risk:  # 2R 절반 익절, 손절은 본전으로
                 r_total += 0.5 * 2.0; half = True; stop = max(stop, entry)
             if ok(e20[k]) and c[k] < e20[k] and k > j:  # EMA20 종가 이탈 청산
                 r_total += (0.5 if half else 1.0) * (c[k] - entry) / risk; exit_day, reason = k, "EMA20 이탈"; break
             k += 1
         if exit_day is None:
-            reason = "보유 중(평가)" if k >= n else "60일 만료"
+            reason = "보유 중(평가)" if k >= n else ("60일 만료" if half_on else "120일 만료")
             k = min(k, n - 1)
             r_total += (0.5 if half else 1.0) * (c[k] - entry) / risk; exit_day = k
         r_total -= COST * entry / risk
         trades.append({"sym": sym, "in": b[j][0], "out": b[exit_day][0], "r": round(r_total, 3), "days": exit_day - j + 1, "why": reason,
-                       "ret": round((r_total * risk) / entry * 100, 2), "stop_pct": round(risk / entry * 100, 2)})
+                       "ret": round((r_total * risk) / entry * 100, 2), "stop_pct": round(risk / entry * 100, 2), "strong": strong(I, i)})
         i = exit_day + 1
     return trades
 
@@ -284,10 +303,13 @@ def stats(tr):
             "total_r": round(sum(rs), 1), "equity_ret_pct": round((eq - 1) * 100, 1), "mdd_pct": round(mdd * 100, 1),
             "best_r": round(max(rs), 2), "worst_r": round(min(rs), 2),
             "per_year": per_year(tr), **concurrency(tr),
-            "pf_1": portfolio(tr, 4, 0.01), "pf_2": portfolio(tr, 4, 0.02)}
+            "pf_1": portfolio(tr, 4, 0.01), "pf_2": portfolio(tr, 4, 0.02), "pf_15": portfolio(tr, 4, 0.015),
+            "pf_conv": portfolio(tr, 4, 0.01, conv=0.02), "strong_share_pct": round(sum(1 for t in tr if t.get("strong")) / len(tr) * 100, 1),
+            "strong_exp_r": round(sum(t["r"] for t in tr if t.get("strong")) / max(1, sum(1 for t in tr if t.get("strong"))), 3),
+            "normal_exp_r": round(sum(t["r"] for t in tr if not t.get("strong")) / max(1, sum(1 for t in tr if not t.get("strong"))), 3)}
 
 
-def portfolio(tr, slots=4, risk=0.01, cap=0.30):
+def portfolio(tr, slots=4, risk=0.01, cap=0.30, conv=None):
     """실제 계좌처럼: 동시에 최대 slots종목, 종목당 비중 = 위험% ÷ 손절폭(최대 cap), 복리"""
     if not tr:
         return None
@@ -301,7 +323,8 @@ def portfolio(tr, slots=4, risk=0.01, cap=0.30):
         close_until(t["in"])
         if len(opn) >= slots:
             skip += 1; continue
-        w = min(risk / max(t["stop_pct"] / 100, 1e-4), cap)
+        rk = conv if (conv and t.get("strong")) else risk  # 확신도 비중: 강한 신호는 conv, 나머지는 risk
+        w = min(rk / max(t["stop_pct"] / 100, 1e-4), cap)
         opn.append((t["out"], eq * w, t["ret"])); taken += 1
         expo.append(sum(x[1] for x in opn) / eq)
     close_until("9999")
@@ -338,6 +361,19 @@ def main(which="bigtech"):
         if not b or len(b) < 300:
             print("skip", t); continue
         data[t] = (nm, m, b, indicators(b)); grp[nm] = g
+    idx = {}
+    for m, it in (("us", "QQQ"), ("kr", "^KS11")):  # 시장 지수: 200일선 위 여부, 3개월 수익률
+        bb = load(it)
+        if not bb:
+            continue
+        cc = [x[4] for x in bb]; s200 = sma(cc, 200)
+        idx[m] = {x[0]: (cc[k] > s200[k] if s200[k] else None, cc[k] / cc[k - 63] - 1 if k >= 63 else None) for k, x in enumerate(bb)}
+    for t, (nm, m, b, I) in data.items():
+        D, last = idx.get(m, {}), (None, None)
+        up, r63 = [], []
+        for x in b:
+            last = D.get(x[0], last); up.append(last[0]); r63.append(last[1])
+        I["idx_up"], I["idx_r63"] = up, r63
     first_day = (dt.date.today() - dt.timedelta(days=365 * YEARS)).isoformat()
     out = {"updated": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "period": None, "rules": {
         "진입": "신호가 난 다음 날 시가 (라쉬키는 신호 봉 고가 돌파 시)",
