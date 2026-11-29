@@ -93,6 +93,9 @@ def indicators(b):
         w = tp[i - 19:i + 1]; m = sum(w) / 20; d = sum(abs(x - m) for x in w) / 20
         cci[i] = (tp[i] - m) / (0.015 * d) if d else 0
     I["cci"] = cci
+    g = [0] + [max(c[i] - c[i - 1], 0) for i in range(1, n)]; ls = [0] + [max(c[i - 1] - c[i], 0) for i in range(1, n)]
+    ag, al = rma(g, 2), rma(ls, 2)
+    I["rsi2"] = [None if ag[i] is None or al[i] is None else (100 if al[i] == 0 else 100 - 100 / (1 + ag[i] / al[i])) for i in range(n)]
     tr = [h[0] - l[0]] + [max(h[i] - l[i], abs(h[i] - c[i - 1]), abs(l[i] - c[i - 1])) for i in range(1, n)]
     pdm = [0] + [(h[i] - h[i - 1]) if (h[i] - h[i - 1]) > (l[i - 1] - l[i]) and (h[i] - h[i - 1]) > 0 else 0 for i in range(1, n)]
     ndm = [0] + [(l[i - 1] - l[i]) if (l[i - 1] - l[i]) > (h[i] - h[i - 1]) and (l[i - 1] - l[i]) > 0 else 0 for i in range(1, n)]
@@ -223,6 +226,25 @@ def sig_mine_plus(I, i):
 
 
 NOHALF = {"dr_nohalf", "dr_all"}
+SHORT = {"st_pull", "st_cci", "st_rsi2"}  # 단타형 스윙: 저항(직전 20일 고점)에서 익절, 1.5 ATR 손절, 최대 10일
+
+
+def sig_st_pull(I, i):
+    """얕은 눌림: 50일선 위, 오늘 저가가 EMA20에 닿았지만 종가는 지키고 양봉"""
+    c, l, o, e20, e50 = I["c"], I["l"], I["o"], I["e20"], I["e50"]
+    return ok(e20[i], e50[i]) and c[i] > e50[i] and l[i] <= e20[i] * 1.01 and c[i] >= e20[i] and c[i] > o[i]
+
+
+def sig_st_cci(I, i):
+    """눌림 반등: CCI가 -100 아래에서 위로 (추세 조건 없음)"""
+    cc = I["cci"]
+    return ok(cc[i], cc[i - 1]) and cc[i - 1] < -100 <= cc[i]
+
+
+def sig_st_rsi2(I, i):
+    """단기 과매도: RSI(2) 10 미만, 200일선 위 (래리 코너스 방식)"""
+    r, c, s2 = I["rsi2"], I["c"], I["s200"]
+    return ok(r[i], s2[i]) and r[i] < 10 and c[i] > s2[i]
 
 
 def strong(I, i):
@@ -250,6 +272,9 @@ STRATS = [("mine", "내 매매법", "EMA 리본 + CCI 반등·돌파 + 거래량
           ("dr_regime", "드러켄밀러 ① 지수 200일선 아래면 쉬기", "[드러켄밀러] 조합 + 해당 시장 지수(나스닥100·코스피)가 200일선 위일 때만", sig_dr_regime),
           ("dr_nohalf", "드러켄밀러 ② 2R 절반 익절 없이 추세 끝까지", "[드러켄밀러] 조합 + 익절 없이 EMA20 이탈 때만 전량 청산(최대 120일)", sig_mine_combo),
           ("dr_all", "드러켄밀러 ①+②", "[드러켄밀러] 지수 필터 + 추세 끝까지 보유", sig_dr_regime),
+          ("st_pull", "단타 ① 얕은 눌림 → 저항 익절", "[단타] 50일선 위에서 EMA20 터치 후 양봉, 직전 20일 고점에서 익절, 1.5 ATR 손절, 최대 10일", sig_st_pull),
+          ("st_cci", "단타 ② CCI -100 반등 → 저항 익절", "[단타] 추세 조건 없이 CCI -100 상향 반등, 같은 청산", sig_st_cci),
+          ("st_rsi2", "단타 ③ RSI(2) 과매도 → 저항 익절", "[단타] 200일선 위에서 RSI(2) 10 미만, 같은 청산", sig_st_rsi2),
           ("mine_plus", "내 매매법 + 미너비니·오닐 신호 추가", "[비교] 셋 중 하나라도 신호가 나면 진입", sig_mine_plus),
           ("minervini", "미너비니", "추세 템플릿 + 변동성 축소 돌파", sig_minervini),
           ("qulla", "쿨라매기", "주도주 박스권 돌파", sig_qulla),
@@ -271,6 +296,24 @@ def simulate(sym, b, I, sig, key, start_idx):
             entry = max(o[j], h[i])
         else:
             entry = o[j]
+        if key in SHORT:  # 단타형: 직전 20일 고점(저항)까지, 손익비 1 미만이면 패스
+            stop, target = entry - 1.5 * atr[i], max(h[i - 19:i + 1])
+            risk = entry - stop
+            if risk <= 0 or target < entry + risk:
+                i += 1; continue
+            r_total, k, exit_day, reason = 0.0, j, None, None
+            while k < n and k - j < 10:
+                if l[k] <= stop:  # 같은 날 손절·익절 둘 다 닿으면 손절로 (보수적)
+                    px = min(o[k], stop) if k > j else stop; r_total = (px - entry) / risk; exit_day, reason = k, "손절"; break
+                if h[k] >= target:
+                    px = max(o[k], target) if k > j else target; r_total = (px - entry) / risk; exit_day, reason = k, "저항 익절"; break
+                k += 1
+            if exit_day is None:
+                k = min(k, n - 1); r_total = (c[k] - entry) / risk; exit_day, reason = k, ("보유 중(평가)" if k >= n - 1 else "10일 만료")
+            r_total -= COST * entry / risk
+            trades.append({"sym": sym, "in": b[j][0], "out": b[exit_day][0], "r": round(r_total, 3), "days": exit_day - j + 1, "why": reason,
+                           "ret": round(r_total * risk / entry * 100, 2), "stop_pct": round(risk / entry * 100, 2), "strong": False})
+            i = exit_day + 1; continue
         stop = max(entry - 2 * atr[i], entry * 0.92)
         risk = entry - stop
         if risk <= 0:
@@ -419,6 +462,8 @@ def main(which="bigtech", start=None, end=None, outfile=None, label=None):
                   "vix_lo": stats([x for x in tr_all if x["vix"] is not None and x["vix"] < 20]),
                   "vix_mid": stats([x for x in tr_all if x["vix"] is not None and 20 <= x["vix"] < 25]),
                   "vix_hi": stats([x for x in tr_all if x["vix"] is not None and x["vix"] >= 25]),
+                  "rough": stats([x for x in tr_all if (x["vix"] is not None and x["vix"] >= 20) or x["idx_up"] is False]),
+                  "calm": stats([x for x in tr_all if not ((x["vix"] is not None and x["vix"] >= 20) or x["idx_up"] is False)]),
                   "idx_dn": stats([x for x in tr_all if x["idx_up"] is False]),
                   "hot": stats([x for x in tr_all if x["group"] == "hot"]), "faded": stats([x for x in tr_all if x["group"] == "faded"]),
                   "by_symbol": {nm: stats([x for x in tr_all if x["sym"] == nm]) for nm in sorted({x["sym"] for x in tr_all})},
