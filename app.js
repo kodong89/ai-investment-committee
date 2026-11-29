@@ -25,6 +25,15 @@ function sessionInfo(F, T) {
   if (!T?.date || T.date !== `${p.year}-${p.month}-${p.day}` || m < 0 || m >= 390) return null; // 장 마감 후·휴장이면 확정치
   return { m, kr };
 }
+// 뉴스 분석 시각 + 다음 자동 갱신(한국시간 08:30·15:40·22:40을 지나면 페이지를 열 때 새로 분석)
+function newsAt() {
+  const t = store.get("aic-mtext2", null)?.t; if (!t) return "";
+  const k = ms => new Date(ms + 9 * 3600e3), f = ms => { const d = k(ms); return `${d.getUTCMonth() + 1}/${d.getUTCDate()} ${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`; };
+  const d = k(Date.now()), day = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - 9 * 3600e3;
+  const next = [0, 1].flatMap(n => [[8, 30], [15, 40], [22, 40]].map(([h, m]) => day + n * 864e5 + (h * 60 + m) * 6e4)).find(x => x > Math.max(t, Date.now()));
+  const ago = Math.round((Date.now() - t) / 6e4);
+  return `${f(t)} 분석 (${ago < 60 ? `${ago}분 전` : `${Math.floor(ago / 60)}시간 전`})${next ? ` · 다음 자동 ${f(next)}` : ""}`;
+}
 // 거래량 읽는 법: 20일 평균 대비 배수 → 적음·보통·많음
 function volLabel(x) { return x == null ? "" : x < 0.7 ? "적음" : x < 1.2 ? "보통" : x < 2 ? "많음" : "매우 많음(급증)"; }
 // 미국 조기 폐장일(반일장): 추수감사절 다음 금요일, 12/24, 7/3 → 거래량이 원래 적은 날
@@ -661,7 +670,7 @@ function renderMarketCard() {
     <div class="msum">${esc(M.summary || "")}</div>
     <div class="mgrid">${mk("us", "미국", M.regime_us, ["나스닥", "S&P500"])}${mk("kr", "한국", M.regime_kr, ["코스피", "코스닥"])}</div>
     ${M.evidence ? `<div style="font-size:12px;color:var(--lime);opacity:.65;margin-top:8px">지표 근거는 일봉 데이터로 코드가 계산했고, 뉴스 근거는 AI가 최근 7일 뉴스를 검색해 정리했어요(● 영향 크기). 종합은 둘을 합친 방향일 뿐 확정 예측이 아니에요.</div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px">${(M.news_sources || []).length ? `<details class="evd" style="flex:1"><summary>뉴스 출처 ${M.news_sources.length}개</summary>${M.news_sources.map(x => `<div><a href="${esc(x.uri)}" target="_blank" rel="noopener">${esc(x.title || "링크")}</a></div>`).join("")}</details>` : ""}<button type="button" id="newsRefresh" class="mini">뉴스 새로 분석</button></div>` : ""}
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px">${(M.news_sources || []).length ? `<details class="evd" style="flex:1"><summary>뉴스 출처 ${M.news_sources.length}개</summary>${M.news_sources.map(x => `<div><a href="${esc(x.uri)}" target="_blank" rel="noopener">${esc(x.title || "링크")}</a></div>`).join("")}</details>` : ""}<span class="newsAt">${newsAt()}</span><button type="button" id="newsRefresh" class="mini">뉴스 새로 분석</button></div>` : ""}
     <div class="mmac">VIX <b>${esc(fmt(num(M.vix)))}</b> ${vixTag(num(M.vix))} · 달러 <b>${esc(M.dxy || "—")}</b> · 미 10년물 <b>${esc(fmt(num(M.us10y), "%"))}</b> · 원달러 <b>${esc(fmt(num(M.usdkrw)))}</b></div>`;
 }
 const renderAll = () => { renderHero(); renderMarketCard(); renderWeek(); paint(); renderExtra(); document.dispatchEvent(new Event("aic:render")); };
