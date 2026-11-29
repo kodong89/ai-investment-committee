@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T04:19:09Z",
+ "updated": "2026-11-29T04:48:21Z",
  "markets": {
   "us": {
    "regime": "조정장",
@@ -34,6 +34,8 @@
      "earn_days": null,
      "upside": 3.8,
      "cycle_name": "Information Technology",
+     "ind": "Technology Distributors",
+     "sec": "Information Technology",
      "cycle": {
       "n": 76,
       "breadth": 43,
@@ -96,6 +98,8 @@
      "earn_days": -5,
      "upside": 2.6,
      "cycle_name": "Consumer Staples Merchandise Retail",
+     "ind": "Consumer Staples Merchandise Retail",
+     "sec": "Consumer Staples",
      "cycle": {
       "n": 5,
       "breadth": 100,
@@ -157,6 +161,8 @@
      "earn_days": -5,
      "upside": -4.9,
      "cycle_name": "Consumer Discretionary",
+     "ind": "Computer & Electronics Retail",
+     "sec": "Consumer Discretionary",
      "cycle": {
       "n": 47,
       "breadth": 62,
@@ -218,6 +224,8 @@
      "earn_days": null,
      "upside": 0.2,
      "cycle_name": "Biotechnology",
+     "ind": "Biotechnology",
+     "sec": "Health Care",
      "cycle": {
       "n": 8,
       "breadth": 100,
@@ -280,6 +288,8 @@
      "earn_days": null,
      "upside": 10.7,
      "cycle_name": "Life Sciences Tools & Services",
+     "ind": "Life Sciences Tools & Services",
+     "sec": "Health Care",
      "cycle": {
       "n": 9,
       "breadth": 100,
@@ -342,6 +352,8 @@
      "earn_days": null,
      "upside": 7.6,
      "cycle_name": "Health Care Equipment",
+     "ind": "Health Care Equipment",
+     "sec": "Health Care",
      "cycle": {
       "n": 16,
       "breadth": 88,
@@ -404,6 +416,8 @@
      "earn_days": null,
      "upside": -0.3,
      "cycle_name": "Health Care Equipment",
+     "ind": "Health Care Equipment",
+     "sec": "Health Care",
      "cycle": {
       "n": 16,
       "breadth": 88,
@@ -465,6 +479,8 @@
      "earn_days": null,
      "upside": -7.0,
      "cycle_name": "Biotechnology",
+     "ind": "Biotechnology",
+     "sec": "Health Care",
      "cycle": {
       "n": 8,
       "breadth": 100,
@@ -526,6 +542,8 @@
      "earn_days": 19,
      "upside": -3.2,
      "cycle_name": "Restaurants",
+     "ind": "Restaurants",
+     "sec": "Consumer Discretionary",
      "cycle": {
       "n": 6,
       "breadth": 100,
@@ -589,6 +607,8 @@
      "earn_days": null,
      "upside": 13.4,
      "cycle_name": "Consumer Discretionary",
+     "ind": "Leisure Products",
+     "sec": "Consumer Discretionary",
      "cycle": {
       "n": 47,
       "breadth": 62,
@@ -651,6 +671,8 @@
      "earn_days": null,
      "upside": 5.1,
      "cycle_name": "Insurance Brokers",
+     "ind": "Insurance Brokers",
+     "sec": "Financials",
      "cycle": {
       "n": 6,
       "breadth": 100,
@@ -713,6 +735,8 @@
      "earn_days": null,
      "upside": 3.1,
      "cycle_name": "Insurance Brokers",
+     "ind": "Insurance Brokers",
+     "sec": "Financials",
      "cycle": {
       "n": 6,
       "breadth": 100,
@@ -774,6 +798,8 @@
      "earn_days": null,
      "upside": 9.7,
      "cycle_name": "Industrial Conglomerates",
+     "ind": "Industrial Conglomerates",
+     "sec": "Industrials",
      "cycle": {
       "n": 3,
       "breadth": 100,
@@ -836,6 +862,8 @@
      "earn_days": null,
      "upside": 6.1,
      "cycle_name": "Internet Services & Infrastructure",
+     "ind": "Internet Services & Infrastructure",
+     "sec": "Information Technology",
      "cycle": {
       "n": 3,
       "breadth": 67,
@@ -898,6 +926,8 @@
      "earn_days": null,
      "upside": 1.9,
      "cycle_name": "Biotechnology",
+     "ind": "Biotechnology",
+     "sec": "Health Care",
      "cycle": {
       "n": 8,
       "breadth": 100,
@@ -962,6 +992,8 @@
      "earn_days": null,
      "upside": 8.4,
      "cycle_name": "Transaction & Payment Processing Services",
+     "ind": "Transaction & Payment Processing Services",
+     "sec": "Financials",
      "cycle": {
       "n": 9,
       "breadth": 89,
@@ -1022,6 +1054,8 @@
      "earn_days": null,
      "upside": 7.8,
      "cycle_name": "Multi-line Insurance",
+     "ind": "Multi-line Insurance",
+     "sec": "Financials",
      "cycle": {
       "n": 3,
       "breadth": 100,
@@ -1081,6 +1115,8 @@
      "earn_days": null,
      "upside": 9.5,
      "cycle_name": "IT Consulting & Other Services",
+     "ind": "IT Consulting & Other Services",
+     "sec": "Information Technology",
      "cycle": {
       "n": 4,
       "breadth": 100,
@@ -1140,6 +1176,8 @@
      "earn_days": null,
      "upside": 9.4,
      "cycle_name": "Soft Drinks & Non-alcoholic Beverages",
+     "ind": "Soft Drinks & Non-alcoholic Beverages",
+     "sec": "Consumer Staples",
      "cycle": {
       "n": 4,
       "breadth": 75,
@@ -1200,6 +1238,8 @@
      "earn_days": null,
      "upside": 4.2,
      "cycle_name": "Property & Casualty Insurance",
+     "ind": "Property & Casualty Insurance",
+     "sec": "Financials",
      "cycle": {
       "n": 8,
       "breadth": 100,
@@ -1259,6 +1299,8 @@
      "earn_days": null,
      "upside": 3.1,
      "cycle_name": "Insurance Brokers",
+     "ind": "Insurance Brokers",
+     "sec": "Financials",
      "cycle": {
       "n": 6,
       "breadth": 100,
@@ -1318,6 +1360,8 @@
      "earn_days": null,
      "upside": 8.2,
      "cycle_name": "Multi-line Insurance",
+     "ind": "Multi-line Insurance",
+     "sec": "Financials",
      "cycle": {
       "n": 3,
       "breadth": 100,
@@ -1378,6 +1422,8 @@
      "earn_days": null,
      "upside": 13.4,
      "cycle_name": "Consumer Discretionary",
+     "ind": "Leisure Products",
+     "sec": "Consumer Discretionary",
      "cycle": {
       "n": 47,
       "breadth": 62,
@@ -1438,6 +1484,8 @@
      "earn_days": null,
      "upside": -12.2,
      "cycle_name": "Household Products",
+     "ind": "Household Products",
+     "sec": "Consumer Staples",
      "cycle": {
       "n": 4,
       "breadth": 100,
@@ -1497,6 +1545,8 @@
      "earn_days": -5,
      "upside": 2.6,
      "cycle_name": "Consumer Staples Merchandise Retail",
+     "ind": "Consumer Staples Merchandise Retail",
+     "sec": "Consumer Staples",
      "cycle": {
       "n": 5,
       "breadth": 100,
@@ -1556,6 +1606,8 @@
      "earn_days": null,
      "upside": 8.0,
      "cycle_name": "IT Consulting & Other Services",
+     "ind": "IT Consulting & Other Services",
+     "sec": "Information Technology",
      "cycle": {
       "n": 4,
       "breadth": 100,
@@ -1615,6 +1667,8 @@
      "earn_days": null,
      "upside": 24.1,
      "cycle_name": "Electronic Equipment & Instruments",
+     "ind": "Electronic Equipment & Instruments",
+     "sec": "Information Technology",
      "cycle": {
       "n": 4,
       "breadth": 75,
@@ -1674,6 +1728,8 @@
      "earn_days": 18,
      "upside": -1.9,
      "cycle_name": "IT Consulting & Other Services",
+     "ind": "IT Consulting & Other Services",
+     "sec": "Information Technology",
      "cycle": {
       "n": 4,
       "breadth": 100,
@@ -1734,6 +1790,8 @@
      "earn_days": -5,
      "upside": -4.9,
      "cycle_name": "Consumer Discretionary",
+     "ind": "Computer & Electronics Retail",
+     "sec": "Consumer Discretionary",
      "cycle": {
       "n": 47,
       "breadth": 62,
@@ -1793,6 +1851,8 @@
      "earn_days": null,
      "upside": 8.5,
      "cycle_name": "Health Care Distributors",
+     "ind": "Health Care Distributors",
+     "sec": "Health Care",
      "cycle": {
       "n": 4,
       "breadth": 100,
@@ -1976,6 +2036,8 @@
      "earn_days": null,
      "upside": 2.4,
      "cycle_name": "핸드셋",
+     "ind": "핸드셋",
+     "sec": "핸드셋",
      "cycle": null,
      "catalysts": [
       "목표가 +2%",
@@ -2031,6 +2093,8 @@
      "earn_days": null,
      "upside": 24.2,
      "cycle_name": "포장재",
+     "ind": "포장재",
+     "sec": "포장재",
      "cycle": null,
      "catalysts": [
       "목표가 +24%",
@@ -2086,6 +2150,8 @@
      "earn_days": null,
      "upside": null,
      "cycle_name": "소프트웨어",
+     "ind": "소프트웨어",
+     "sec": "소프트웨어",
      "cycle": null,
      "catalysts": [],
      "parts": {
@@ -2138,6 +2204,8 @@
      "earn_days": null,
      "upside": 21.3,
      "cycle_name": "제약",
+     "ind": "제약",
+     "sec": "제약",
      "cycle": {
       "n": 21,
       "breadth": 33,
@@ -2200,6 +2268,8 @@
      "earn_days": null,
      "upside": null,
      "cycle_name": "항공사",
+     "ind": "항공사",
+     "sec": "항공사",
      "cycle": {
       "n": 3,
       "breadth": 100,
@@ -2259,6 +2329,8 @@
      "earn_days": null,
      "upside": 23.9,
      "cycle_name": "화장품",
+     "ind": "화장품",
+     "sec": "화장품",
      "cycle": {
       "n": 9,
       "breadth": 56,
@@ -2321,6 +2393,8 @@
      "earn_days": null,
      "upside": 34.6,
      "cycle_name": "제약",
+     "ind": "제약",
+     "sec": "제약",
      "cycle": {
       "n": 21,
       "breadth": 33,
@@ -2383,6 +2457,8 @@
      "earn_days": 73,
      "upside": 16.8,
      "cycle_name": "해운사",
+     "ind": "해운사",
+     "sec": "해운사",
      "cycle": null,
      "catalysts": [
       "목표가 +17%",
@@ -2438,6 +2514,8 @@
      "earn_days": null,
      "upside": 29.4,
      "cycle_name": "화장품",
+     "ind": "화장품",
+     "sec": "화장품",
      "cycle": {
       "n": 9,
       "breadth": 56,
@@ -2500,6 +2578,8 @@
      "earn_days": null,
      "upside": 41.9,
      "cycle_name": "식품",
+     "ind": "식품",
+     "sec": "식품",
      "cycle": {
       "n": 11,
       "breadth": 18,
@@ -2562,6 +2642,8 @@
      "earn_days": null,
      "upside": 32.7,
      "cycle_name": "항공사",
+     "ind": "항공사",
+     "sec": "항공사",
      "cycle": {
       "n": 3,
       "breadth": 100,
@@ -2624,6 +2706,8 @@
      "earn_days": null,
      "upside": null,
      "cycle_name": "제약",
+     "ind": "제약",
+     "sec": "제약",
      "cycle": {
       "n": 21,
       "breadth": 33,
@@ -2683,6 +2767,8 @@
      "earn_days": null,
      "upside": 17.5,
      "cycle_name": "화장품",
+     "ind": "화장품",
+     "sec": "화장품",
      "cycle": {
       "n": 9,
       "breadth": 56,
@@ -2745,6 +2831,8 @@
      "earn_days": null,
      "upside": 40.7,
      "cycle_name": "건설",
+     "ind": "건설",
+     "sec": "건설",
      "cycle": {
       "n": 8,
       "breadth": 25,
@@ -2807,6 +2895,8 @@
      "earn_days": null,
      "upside": 23.4,
      "cycle_name": "증권",
+     "ind": "증권",
+     "sec": "증권",
      "cycle": {
       "n": 9,
       "breadth": 11,
@@ -2871,6 +2961,8 @@
      "earn_days": 73,
      "upside": 16.8,
      "cycle_name": "해운사",
+     "ind": "해운사",
+     "sec": "해운사",
      "cycle": null,
      "catalysts": [
       "목표가 +17%",
@@ -2924,6 +3016,8 @@
      "earn_days": null,
      "upside": 2.3,
      "cycle_name": "방송과엔터테인먼트",
+     "ind": "방송과엔터테인먼트",
+     "sec": "방송과엔터테인먼트",
      "cycle": {
       "n": 6,
       "breadth": 67,
@@ -2984,6 +3078,8 @@
      "earn_days": null,
      "upside": 32.7,
      "cycle_name": "항공사",
+     "ind": "항공사",
+     "sec": "항공사",
      "cycle": {
       "n": 3,
       "breadth": 100,
@@ -3044,6 +3140,8 @@
      "earn_days": null,
      "upside": 12.1,
      "cycle_name": "방송과엔터테인먼트",
+     "ind": "방송과엔터테인먼트",
+     "sec": "방송과엔터테인먼트",
      "cycle": {
       "n": 6,
       "breadth": 67,
@@ -3104,6 +3202,8 @@
      "earn_days": null,
      "upside": 48.4,
      "cycle_name": "제약",
+     "ind": "제약",
+     "sec": "제약",
      "cycle": {
       "n": 21,
       "breadth": 33,
@@ -3164,6 +3264,8 @@
      "earn_days": null,
      "upside": 38.5,
      "cycle_name": "제약",
+     "ind": "제약",
+     "sec": "제약",
      "cycle": {
       "n": 21,
       "breadth": 33,
@@ -3224,6 +3326,8 @@
      "earn_days": null,
      "upside": 21.3,
      "cycle_name": "제약",
+     "ind": "제약",
+     "sec": "제약",
      "cycle": {
       "n": 21,
       "breadth": 33,
@@ -3284,6 +3388,8 @@
      "earn_days": null,
      "upside": 42.7,
      "cycle_name": "가정용기기와용품",
+     "ind": "가정용기기와용품",
+     "sec": "가정용기기와용품",
      "cycle": null,
      "catalysts": [
       "목표가 +43%",
@@ -3337,6 +3443,8 @@
      "earn_days": null,
      "upside": 58.4,
      "cycle_name": "IT서비스",
+     "ind": "IT서비스",
+     "sec": "IT서비스",
      "cycle": {
       "n": 8,
       "breadth": 50,
@@ -3397,6 +3505,8 @@
      "earn_days": null,
      "upside": 34.6,
      "cycle_name": "제약",
+     "ind": "제약",
+     "sec": "제약",
      "cycle": {
       "n": 21,
       "breadth": 33,
@@ -3457,6 +3567,8 @@
      "earn_days": null,
      "upside": 41.9,
      "cycle_name": "식품",
+     "ind": "식품",
+     "sec": "식품",
      "cycle": {
       "n": 11,
       "breadth": 18,
@@ -3517,6 +3629,8 @@
      "earn_days": null,
      "upside": 18.7,
      "cycle_name": "방송과엔터테인먼트",
+     "ind": "방송과엔터테인먼트",
+     "sec": "방송과엔터테인먼트",
      "cycle": {
       "n": 6,
       "breadth": 67,
@@ -3577,6 +3691,8 @@
      "earn_days": null,
      "upside": 39.6,
      "cycle_name": "백화점과일반상점",
+     "ind": "백화점과일반상점",
+     "sec": "백화점과일반상점",
      "cycle": {
       "n": 7,
       "breadth": 14,
@@ -3637,6 +3753,8 @@
      "earn_days": null,
      "upside": 2.4,
      "cycle_name": "핸드셋",
+     "ind": "핸드셋",
+     "sec": "핸드셋",
      "cycle": null,
      "catalysts": [
       "목표가 +2%",
@@ -3690,6 +3808,8 @@
      "earn_days": null,
      "upside": 24.2,
      "cycle_name": "포장재",
+     "ind": "포장재",
+     "sec": "포장재",
      "cycle": null,
      "catalysts": [
       "목표가 +24%",
