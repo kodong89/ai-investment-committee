@@ -328,7 +328,7 @@ try { localStorage.removeItem("aic-pf"); localStorage.removeItem("aic-pfopt"); }
 renderPF();
 setCur("USD");
 
-// ── 트레이딩뷰 차트 (공식 위젯, 눌렀을 때만 불러옴) ─────────────
+// ── 트레이딩뷰 차트 (공식 위젯: 자세히 볼 때) ─────────────
 const tvSymbol = F => { const t = String(F?.ticker || "").replace(/\.(KS|KQ)$/i, "").trim(); if (!t) return null;
   if (/^(KRX|NASDAQ|NYSE|AMEX):/i.test(t)) return t.toUpperCase();
   return /^\d{4}[0-9A-Z]{2}$/i.test(t) || /KRW|원/.test(F.currency || "") ? `KRX:${t.toUpperCase()}` : t.toUpperCase(); };
@@ -346,10 +346,53 @@ async function openTV() {
         { id: "CCI@tv-basicstudies", inputs: { length: 20 } }, { id: "ATR@tv-basicstudies", inputs: { length: 14 } } ] });
   } catch (e) { box.innerHTML = `<div style="padding:16px;color:#ffd6cf">트레이딩뷰 차트를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</div>`; }
 }
-$("tvOpen").addEventListener("click", openTV);
-document.addEventListener("aic:render", () => {
-  const ok = !!(A.R?.S?.F?.ticker); $("tvw").style.display = ok ? "block" : "none";
-  const sym = ok ? tvSymbol(A.R.S.F) : null;
-  if ($("tvw").dataset.sym !== sym) { $("tvw").dataset.sym = sym || ""; $("tvBox").classList.remove("on"); $("tvBox").innerHTML = ""; $("tvOpen").textContent = "차트 열기"; }
+// ── 페이지 안 차트 (계산 서버 일봉으로 직접 그림: 위원회 숫자와 동일) ─────────────
+const LWC = "https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js";
+function loadLWC() { return window.LightweightCharts ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = LWC; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+let NC = null;
+async function drawNative(T, P, F) {
+  const S = T.series; if (!S?.t?.length) return false;
+  const box = $("ncBox"); box.style.display = "block";
+  try { await loadLWC(); } catch (e) { box.style.display = "none"; return false; }
+  if (NC) { try { NC.a.remove(); NC.b.remove(); } catch (e) {} NC = null; }
+  $("ncPrice").innerHTML = ""; $("ncCci").innerHTML = "";
+  const L = window.LightweightCharts, base = { autoSize: true, layout: { background: { type: "solid", color: "transparent" }, textColor: "#cfe3da", fontSize: 11 },
+    grid: { vertLines: { visible: false }, horzLines: { color: "rgba(255,255,255,.06)" } }, rightPriceScale: { borderVisible: false },
+    timeScale: { borderVisible: false }, crosshair: { mode: 0 }, handleScroll: true, handleScale: true };
+  const a = L.createChart($("ncPrice"), { ...base, timeScale: { ...base.timeScale, visible: false } });
+  const b = L.createChart($("ncCci"), { ...base, layout: { ...base.layout, attributionLogo: false }, rightPriceScale: { borderVisible: false, scaleMargins: { top: .1, bottom: .1 } } }); // 출처 로고는 위 차트에 한 번만
+  const kr = /KRW|원/.test(F?.currency || "");
+  const fmtp = kr ? { type: "price", precision: 0, minMove: 1 } : { type: "price", precision: 2, minMove: 0.01 };
+  const cs = a.addCandlestickSeries({ upColor: "#1d9a64", downColor: "#d9472f", borderVisible: false, wickUpColor: "#1d9a64", wickDownColor: "#d9472f", priceFormat: fmtp });
+  cs.setData(S.t.map((t, i) => ({ time: t, open: S.o[i], high: S.h[i], low: S.l[i], close: S.c[i] })));
+  const line = (key, color, w) => { const ls = a.addLineSeries({ color, lineWidth: w, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, priceFormat: fmtp });
+    ls.setData(S.t.map((t, i) => S[key][i] == null ? null : { time: t, value: S[key][i] }).filter(Boolean)); };
+  line("e20", "#f5c542", 2); line("e50", "#4aa3ff", 2); line("e200", "#c77dff", 2);
+  if (P) {
+    const pl = (price, color, title, style = 0) => price && cs.createPriceLine({ price, color, lineWidth: 1, lineStyle: style, axisLabelVisible: true, title });
+    pl(P.entry, "#cfe3da", "진입", 2); pl(P.stop, "#ff6b57", "손절"); pl(P.target ?? P.target2R, "#4fd08f", "목표"); if (P.breakout) pl(P.breakout, "#f5a524", "돌파", 2);
+  }
+  const cc = b.addLineSeries({ color: "#e6f5c8", lineWidth: 2, priceLineVisible: false, lastValueVisible: true });
+  cc.setData(S.t.map((t, i) => S.cci[i] == null ? null : { time: t, value: S.cci[i] }).filter(Boolean));
+  for (const [v, c] of [[100, "rgba(79,208,143,.6)"], [0, "rgba(255,255,255,.25)"], [-100, "rgba(255,107,87,.6)"]]) cc.createPriceLine({ price: v, color: c, lineWidth: 1, lineStyle: 2, axisLabelVisible: false, title: "" });
+  a.timeScale().fitContent(); b.timeScale().fitContent();
+  let sync = false; const link = (x, y) => x.timeScale().subscribeVisibleLogicalRangeChange(r => { if (sync || !r) return; sync = true; y.timeScale().setVisibleLogicalRange(r); sync = false; });
+  link(a, b); link(b, a);
+  NC = { a, b };
+  const atr = num(T.atr14), px = num(F?.price);
+  $("ncInfo").innerHTML = `<span style="color:#f5c542">━ EMA20 ${f2(T.ema20)}</span> <span style="color:#4aa3ff">━ EMA50 ${f2(T.ema50)}</span> <span style="color:#c77dff">━ EMA200 ${f2(T.ema200)}</span><br>`
+    + `CCI(20) <b>${f2(T.cci20)}</b> · ATR(14) <b>${f2(atr)}</b>${atr && px ? ` (하루 ${(atr / px * 100).toFixed(1)}%)` : ""}${P ? ` · 손절 −${(P.riskPct * 100).toFixed(1)}%` : ""}`;
+  return true;
+}
+$("tvOpen").addEventListener("click", () => { const box = $("tvBox"); if (box.classList.contains("on")) { box.classList.remove("on"); box.innerHTML = ""; $("tvOpen").textContent = "트레이딩뷰로 크게 보기"; } else { openTV(); $("tvOpen").textContent = "트레이딩뷰 닫기"; } });
+document.addEventListener("aic:render", async () => {
+  const F = A.R?.S?.F, T = A.R?.S?.T, ok = !!(F?.ticker); $("tvw").style.display = ok ? "block" : "none";
+  if (!ok) return;
+  const sym = tvSymbol(F), key = `${sym}|${T?.date || ""}|${A.R?.P?.stop || ""}`;
+  if ($("tvw").dataset.key === key) return;
+  $("tvw").dataset.key = key; $("tvBox").classList.remove("on"); $("tvBox").innerHTML = "";
+  const drawn = T?.series ? await drawNative(T, A.R.P, F) : false;
+  if (!drawn) { $("ncBox").style.display = "none"; openTV(); $("tvOpen").textContent = "트레이딩뷰 닫기"; } // 계산 서버가 일봉을 안 주면(구버전) 트레이딩뷰를 바로 펼침
+  else $("tvOpen").textContent = "트레이딩뷰로 크게 보기";
 });
 }

@@ -291,7 +291,10 @@ details.x .in{padding-bottom:14px;font-size:15px}
       <div class="hero" id="hero"></div>
       <div class="mkt" id="mkt"></div>
       <div class="board" id="board"><div class="bh"><span>7인 위원 의견</span><span>눌러서 채점표 보기</span></div><div id="rows"></div></div>
-      <div class="tvw" id="tvw"><div class="tvh"><b>트레이딩뷰 차트</b><small>EMA 10·20·50·200 · CCI(20) · ATR(14)</small><button type="button" id="tvOpen" class="mini">차트 열기</button></div><div id="tvBox"></div></div>
+      <div class="tvw" id="tvw"><div class="tvh"><b>차트</b><small>최근 6개월 · EMA 20·50·200 · CCI(20)</small></div>
+        <div id="ncBox" style="display:none"><div id="ncPrice" style="height:250px;margin-top:8px"></div><div id="ncCci" style="height:90px"></div>
+          <div id="ncInfo" style="font-size:12.5px;line-height:1.7;color:#cfe3da;margin-top:6px"></div></div>
+        <button type="button" id="tvOpen" class="mini" style="margin-top:10px">트레이딩뷰로 크게 보기</button><div id="tvBox"></div></div>
       <div class="tools" id="tools">
         <div class="tool">
           <div class="tt">내 매수 근거 검증 <small>무조건 동의하지 않는 리스크 분석가</small></div>
