@@ -76,7 +76,7 @@ function card(x, i, m, mode) {
   lines.push(`<b>재무</b> ${[f.rev_growth != null ? `매출${m === "kr" ? "(올해 추정)" : ""} ${sg(f.rev_growth)}` : "", f.eps_growth != null ? `${m === "kr" ? "영업이익" : "이익"} ${sg(f.eps_growth)}` : "", f.roe != null ? `ROE ${f.roe}%` : "", f.margin != null ? `순이익률 ${f.margin}%` : ""].filter(Boolean).join(" · ") || "—"}`);
   const warn = (x.catalysts || []).some(c => c.includes("⚠"));
   const cat = CAT[`${m}:${x.ticker}`];
-  return `<button type="button" class="fc" data-t="${esc(m === "kr" ? x.code : x.ticker)}">
+  return `<button type="button" class="fc" data-t="${esc(m === "kr" ? x.code : x.ticker)}" data-m="${m}">
     <div class="hd"><span class="rk">${i + 1}</span><span class="nm">${esc(x.name)}${kind(x) ? ` <span class="kd">(${esc(kind(x))})</span>` : ""} <small>${esc(m === "kr" ? x.code : x.ticker)} · ${money(x.price, m)}</small></span><span class="sc">${x.score}<small>점</small></span></div>
     <div class="chips">${mode === "swing" ? `<span class="stt">${esc(x.state)}</span>` : x.cycle ? `<span class="stt">업황 ${esc(x.cycle.label)}</span>` : ""}${warn ? `<span class="wrn">실적 임박</span>` : ""}${chips}</div>
     ${lines.map(l => `<div class="ln">${l}</div>`).join("")}
@@ -110,7 +110,7 @@ $("fGo").addEventListener("click", () => show(true));
 $("fOut").addEventListener("click", async e => {
   if (e.target.closest("#fCat")) { e.stopPropagation(); return catalysts(); }
   const b = e.target.closest(".fc"); if (!b || A.busy) return;
-  document.querySelector('#tabs button[data-t="ana"]').click(); window.scrollTo({ top: 0, behavior: "smooth" }); A.convene(b.dataset.t);
+  document.querySelector('#tabs button[data-t="ana"]').click(); window.scrollTo({ top: 0, behavior: "smooth" }); A.convene(b.dataset.t, b.dataset.m);
 });
 
 async function catalysts() {

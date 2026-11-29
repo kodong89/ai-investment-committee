@@ -69,7 +69,7 @@ function renderNews(d) {
       <h4>시장 영향</h4><div>${esc(d.impact)}</div>
       <h4>수혜 분야</h4><div>${(d.sectors || []).map(x => `<span class="tag2" style="margin:2px 4px 2px 0">${esc(x)}</span>`).join("")}</div>
       ${(d.signals || []).length ? `<h4>숨은 신호 <small style="opacity:.7;font-weight:400">공개됐지만 잘 안 보는 정보</small></h4>${d.signals.slice(0, 6).map(g => `<div class="hsig"><span class="tag2 ${g.direction === "긍정" ? "g" : g.direction === "부정" ? "r" : ""}">${esc(g.type)}</span> ${esc(g.what)}<br><small>${esc(g.related || "")}${g.related ? " · " : ""}${esc(g.date || "")} · ${esc(g.source || "")}</small></div>`).join("")}` : (d.signals ? `<h4>숨은 신호</h4><div><small>최근 확인된 공개 신호가 없어요.</small></div>` : "")}</div>
-    ${(d.picks || []).slice(0, 5).map((p, i) => `<button type="button" class="np" data-t="${esc(p.ticker || p.name)}">
+    ${(d.picks || []).slice(0, 5).map((p, i) => `<button type="button" class="np" data-t="${esc(p.ticker || p.name)}" data-m="${p.market === "미국" ? "us" : p.market === "한국" ? "kr" : ""}">
       <span class="rk">${i + 1}</span>
       <span><b>${esc(p.name)}</b> <small>${esc(p.ticker || "")} · ${esc(p.market || "")}</small><br><small>${esc(p.reason)}</small><br>
         <span class="tag2 ${tagCls(p.priced_in || "")}">${esc(p.priced_in)}</span> <span class="tag2">수혜 ${esc(p.size)}</span> <span class="tag2">${esc(p.fact_or_view)}</span>${p.signal ? `<br><small>📌 ${esc(p.signal)}</small>` : ""}</span>
@@ -101,7 +101,7 @@ ${scan ? "" : `이슈: "${q.replace(/"/g, "'")}"`}
 }
 $("nf").addEventListener("submit", e => { e.preventDefault(); lock($("nGo"), async () => { const q = $("nText").value.trim(); if (q) await runNews(q, false); }); });
 $("nSig").addEventListener("click", () => lock($("nSig"), () => runNews("", true)));
-$("nOut").addEventListener("click", e => { const b = e.target.closest(".np"); if (!b || A.busy) return; tab("ana"); window.scrollTo({ top: 0, behavior: "smooth" }); A.convene(b.dataset.t); });
+$("nOut").addEventListener("click", e => { const b = e.target.closest(".np"); if (!b || A.busy) return; tab("ana"); window.scrollTo({ top: 0, behavior: "smooth" }); A.convene(b.dataset.t, b.dataset.m || undefined); });
 { const n = store.get("aic-news", null); if (n) { $("nText").value = n.q; renderNews(n.d); $("nStatus").textContent = `지난 검색 · ${new Date(n.at).toLocaleString("ko-KR")}`; } }
 
 // ── 4. 내 포트폴리오 (보유 주수 → 시세로 비중 자동 계산) ──────

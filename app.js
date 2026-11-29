@@ -326,25 +326,31 @@ const KEYF = ["price", "per", "pbr", "roe_pct", "revenue_growth_pct", "eps_growt
 const KEYT = ["ema10", "ema20", "ema50", "ema200", "cci20", "cci20_prev", "adx14", "atr14", "support", "avg_volume_20", "return_3m_pct", "return_1m_pct"];
 const isEmpty = v => v === null || v === undefined || v === "" || v === "null";
 
-async function getComputedTech(F) {
+async function getComputedTech(F, mkt) {
   const base = String(cfg.worker || "").trim().replace(/\/+$/, ""); if (!base || !F?.ticker) return null;
   const code = String(F.ticker).replace(/^(KRX|KOSDAQ|KOSPI|NASDAQ|NYSE|AMEX):/i, "").replace(/\.(KS|KQ)$/i, "").trim();
-  const kr = isKR(F) || /^\d{4}[0-9A-Z]{2}$/i.test(code);
+  const kr = mkt ? mkt === "kr" : (isKR(F) || /^\d{4}[0-9A-Z]{2}$/i.test(code));
   try {
     const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
     const r = await fetch(`${base}/?s=${encodeURIComponent(code)}${kr ? "&m=kr" : ""}`, { signal: ctl.signal }); clearTimeout(to);
     const j = await r.json(); return j && j.computed ? j : null;
   } catch (e) { return null; }
 }
-async function getStock(tk) {
+async function getStock(tk, mkt) {
   const src = `한국 종목은 네이버 금융·FnGuide·한국거래소, 미국 종목은 Yahoo Finance·stockanalysis.com·finviz·회사 IR 참고.`;
-  const f = await gemini(`오늘은 ${today()}. 종목 "${tk}"의 최신 펀더멘털을 구글 검색으로 찾아라. ${src}
+  // 같은 이름 충돌 방지 (예: 미국 STX=씨게이트 vs 한국 STX 011810): 시장이 정해져 있으면 그 시장으로, 아니면 영문 대문자 1~5자는 미국 티커 우선
+  const where = mkt === "us" ? ` — 반드시 미국 상장 티커 ${tk}로 해석(같은 이름의 한국 회사와 혼동 금지)` : mkt === "kr" ? ` — 반드시 한국 상장 종목으로 해석` :
+    /^[A-Z]{1,5}(\.[A-Z])?$/.test(tk) ? ` — 영문 대문자 티커이므로 미국 상장 종목을 우선 해석(같은 이름의 한국 회사가 있어도 미국 우선)` : /^\d{6}$/.test(tk) ? ` — 6자리 숫자는 한국 종목 코드` : "";
+  const f = await gemini(`오늘은 ${today()}. 종목 "${tk}"${where}의 최신 펀더멘털을 구글 검색으로 찾아라. ${src}
 가격은 최근 종가, 재무는 최근 4분기(TTM) 기준. 퍼센트는 숫자만. 찾은 값만 넣고 못 찾으면 null.
 설명 없이 JSON 하나만:
 ${FUND}`, { search: true, label: "펀더멘털 수집" });
   setStatus("2/5 · 차트 지표 계산 중…");
   let t = { data: {}, sources: [] };
-  const CT = await getComputedTech(f.data);
+  // 시장이 정해져 넘어온 경우(수혜주·종목 찾기) AI가 다른 시장으로 착각해도 그 시장으로 고정
+  if (mkt === "us" && isKR(f.data)) { f.data.market = "미국"; f.data.currency = "USD"; }
+  if (mkt === "kr" && !isKR(f.data)) { f.data.market = "KRX"; f.data.currency = "KRW"; }
+  const CT = await getComputedTech(f.data, mkt);
   if (CT) {
     t = { data: { ...CT, pattern: null }, sources: [], computed: true };
     // 가격도 계산 서버의 최근 종가로 맞춤 (AI 검색 가격보다 정확)
@@ -378,6 +384,7 @@ function makePlan(F, T) {
   if (!entry) return null;
   let atr = num(T.atr14), atrEst = false;
   if (!atr) { const h = num(T.high_52w), l = num(T.low_52w); atr = (h && l) ? (h - l) / 16 : entry * 0.03; atrEst = true; }
+  if (!(atr > 0) || atr > entry * 0.2) { atr = entry * 0.03; atrEst = true; } // 거래정지·자료 오류로 ATR이 비정상이면 추정치로
   const atrStop = entry - 2 * atr;
   const base = [num(T.support), num(T.swing_low)].filter(v => v && v < entry).sort((a, b) => b - a)[0];
   const supStop = base ? base - 0.5 * atr : null;
@@ -658,13 +665,13 @@ JSON 하나만:
 // ── 전체 흐름 ────────────────────────────────────────────
 let busy = false;
 function resetUI() { renderAll(); }
-async function convene(tk, force) {
+async function convene(tk, force, mkt) {
   if (busy) return;
-  if (!force) { const x = findToday(tk); if (x) { showSaved(x, "오늘 이미 분석한 결과예요"); return; } }
+  if (!force) { const x = findToday(tk, mkt); if (x) { showSaved(x, "오늘 이미 분석한 결과예요"); return; } }
   if (!cfg.key) { $("setup").style.display = "block"; showErr("먼저 Gemini API 키를 저장해 주세요."); return; }
   busy = true; $("go").disabled = true; showErr("");
   let lock = null; try { lock = await navigator.wakeLock?.request("screen"); } catch (e) {} resetUI();
-  R = { tk, at: new Date().toISOString(), agents: {}, scores: {}, state: {} }; renderAll();
+  R = { tk, mkt, at: new Date().toISOString(), agents: {}, scores: {}, state: {} }; renderAll();
   try {
     setStatus("1/5 · 장 흐름 확인 중…");
     let M = null; try { M = await getMarket(); } catch (e) { if (e.status === 404) throw e; if (/한도를 다 썼/.test(e.message)) throw e; }
@@ -673,11 +680,11 @@ async function convene(tk, force) {
 
     setStatus("2/5 · 펀더멘털 수집 중…");
     let S;
-    try { S = await getStock(tk); }
+    try { S = await getStock(tk, mkt); }
     catch (e) {
       if (e.status !== 404) throw e;
       const list = await loadModels(); if (!list?.length) throw e;
-      cfg.model = list.find(n => /flash/.test(n) && !/lite/.test(n)) || list[0]; saveCfg(); S = await getStock(tk);
+      cfg.model = list.find(n => /flash/.test(n) && !/lite/.test(n)) || list[0]; saveCfg(); S = await getStock(tk, mkt);
     }
     if (!S.F || (!S.F.name && !num(S.F.price))) throw new Error(`"${tk}" 종목 데이터를 찾지 못했어요. 정확한 티커(예: IREN)나 회사명으로 다시 검색해 보세요.`);
     R.S = S;
@@ -723,14 +730,15 @@ function saveHistory() {
   const h = store.get(HKEY, []).filter(x => !(keyOf(x.tk) === k || (tick && keyOf(x.S?.F?.ticker) === tick)));
   h.unshift(R); store.set(HKEY, h.slice(0, 20)); drawHist();
 }
-function findToday(tk) {
+function findToday(tk, mkt) {
   const k = keyOf(tk), d = kstDay(new Date().toISOString());
-  return store.get(HKEY, []).find(x => kstDay(x.at) === d && [x.tk, x.S?.F?.ticker, x.S?.F?.name].some(v => keyOf(v) === k));
+  const sameMkt = x => !mkt || (x.S?.F ? (mkt === "kr") === isKR(x.S.F) : x.mkt === mkt); // 같은 티커라도 시장이 다르면 다른 종목
+  return store.get(HKEY, []).find(x => kstDay(x.at) === d && sameMkt(x) && [x.tk, x.S?.F?.ticker, x.S?.F?.name].some(v => keyOf(v) === k));
 }
 function showSaved(x, note) {
   R = x; $("tk").value = x.tk; showErr(""); renderAll();
   $("status").innerHTML = `${esc(note)} · ${esc(new Date(x.at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }))} <button type="button" id="redo" class="mini">새로 분석</button>`;
-  $("redo").addEventListener("click", () => convene(x.tk, true));
+  $("redo").addEventListener("click", () => convene(x.tk, true, x.mkt));
 }
 function drawHist() {
   const h = store.get(HKEY, []);
@@ -756,5 +764,5 @@ if (cfg.key) loadModels();
 // ── 추가 기능(features.js)에 필요한 것만 공개 ──
 window.AIC = { gemini, store, esc, num, clamp, fmt, getMarket, regimeFor, isKR, STRAT, setStatus, showErr, cfg, today,
   get R() { return R; }, get busy() { return busy; }, set busy(v) { busy = v; },
-  convene: t => { $("tk").value = t; return convene(t); }, hist: () => store.get(HKEY, []) };
+  convene: (t, m) => { $("tk").value = t; return convene(t, false, m); }, hist: () => store.get(HKEY, []) };
 }
