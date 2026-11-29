@@ -77,18 +77,35 @@ def kr_universe():
     for sosok, pages, suf in ((0, 4, ".KS"), (1, 3, ".KQ")):
         for p in range(1, pages + 1):
             h = get(f"https://finance.naver.com/sise/sise_market_sum.naver?sosok={sosok}&page={p}", "euc-kr")
+            if p == 1:
+                print("네이버 시총 페이지", sosok, len(h), "tltle", h.count("tltle"))
             for row in h.split("<tr")[1:]:
-                m = re.search(r'code=(\d{6})"\s+class="tltle">([^<]+)</a>', row)
+                m = re.search(r'code=(\d{6})[^>]*>([^<]+)</a>', row) if "tltle" in row else None
                 if not m or NOT_STOCK.search(m.group(2).strip()):
                     continue
                 tds = re.findall(r'<td class="number">(.*?)</td>', row, re.S)
                 out[m.group(1) + suf] = {"name": m.group(2).strip(), "code": m.group(1),
                                          "per": num(tds[8]) if len(tds) > 9 else None, "roe": num(tds[9]) if len(tds) > 9 else None, "sector": ""}
             time.sleep(0.2)
+    if len(out) < 100:  # 모바일 API로 대체
+        for mk, suf, pages in (("KOSPI", ".KS", 2), ("KOSDAQ", ".KQ", 2)):
+            for p in range(1, pages + 1):
+                try:
+                    j = requests.get(f"https://m.stock.naver.com/api/stocks/marketValue/{mk}?page={p}&pageSize=100", headers=UA, timeout=20).json()
+                except Exception as e:
+                    print("모바일 API 실패", mk, e); continue
+                for it in j.get("stocks", []):
+                    code, name = it.get("itemCode"), it.get("stockName", "")
+                    if not code or NOT_STOCK.search(name) or it.get("stockEndType") not in (None, "stock"):
+                        continue
+                    out.setdefault(code + suf, {"name": name, "code": code, "per": None, "roe": None, "sector": ""})
+        out = dict(list(out.items())[:350])
+        print("모바일 API로", len(out), "종목")
     # 업종 (네이버 업종 분류)
     try:
         h = get("https://finance.naver.com/sise/sise_group.naver?type=upjong", "euc-kr")
-        groups = re.findall(r'sise_group_detail\.naver\?type=upjong&no=(\d+)">([^<]+)</a>', h)
+        groups = re.findall(r'sise_group_detail\.naver\?type=upjong&(?:amp;)?no=(\d+)"[^>]*>([^<]+)</a>', h)
+        print("업종 페이지", len(h))
         code2t = {v["code"]: k for k, v in out.items()}
         for no, gname in groups:
             d = get(f"https://finance.naver.com/sise/sise_group_detail.naver?type=upjong&no={no}", "euc-kr")

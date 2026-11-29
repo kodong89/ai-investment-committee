@@ -26,8 +26,9 @@ function ctx(R) {
 // ── 탭 ─────────────────────────────────────────────────
 function tab(t) {
   for (const b of document.querySelectorAll("#tabs button")) b.classList.toggle("on", b.dataset.t === t);
-  for (const k of ["ana", "news", "pf"]) $("tab-" + k).hidden = k !== t;
+  for (const k of ["ana", "find", "news", "pf"]) $("tab-" + k).hidden = k !== t;
   if (t === "pf") renderPF();
+  if (t === "find" && window.AIC_FIND) window.AIC_FIND.show();
 }
 $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) tab(b.dataset.t); });
 
