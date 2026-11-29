@@ -4,7 +4,7 @@ const A = window.AIC; if (!A) throw new Error("app.js가 먼저 필요해요");
 const $ = id => document.getElementById(id);
 const { esc, num, clamp, store } = A;
 const f2 = v => v == null ? "—" : Number(v).toLocaleString("ko-KR", { maximumFractionDigits: 2 });
-const RULES = () => `사용자 매매규칙: 수일~수개월 스윙, 최대 4종목, 1회 손실은 계좌의 ${A.cfg.riskPct ?? 1}% 이내, 종목당 최대 ${A.cfg.maxPos ?? 30}%, 손절은 기계적으로, 근거 없는 물타기 금지, 2R에서 절반 익절 후 EMA20 종가 이탈 시 청산.`;
+const RULES = () => `사용자 매매규칙: 수일~수개월 스윙, 최대 4종목, 1회 손실은 계좌의 ${A.cfg.riskPct ?? 1.5}% 이내, 종목당 최대 ${A.cfg.maxPos ?? 30}%, 손절은 기계적으로, 근거 없는 물타기 금지, 익절 없이 보유하다 EMA20 종가 이탈 시 전량 청산, 상승장(지수 200일선 위)에서만 신규 매수.`;
 const lock = async (btn, fn) => {
   if (A.busy) return; if (!A.cfg.key) { alertBox("먼저 설정에서 Gemini API 키를 저장해 주세요."); return; }
   A.busy = true; btn.disabled = true;
