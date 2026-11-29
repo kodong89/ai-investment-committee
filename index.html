@@ -191,6 +191,8 @@ details.x .in{padding-bottom:14px;font-size:15px}
 .dec{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .dec b{font:900 24px "Noto Sans KR"}
 .tag2{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#e8eeeb;color:#0f1a17}
+.ghost2{width:100%;margin:10px 0 4px;min-height:44px;border-radius:12px;border:1px dashed currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.9}
+.hsig{padding:6px 0;border-top:1px solid rgba(127,127,127,.2);font-size:14px}.hsig small{opacity:.75}
 .tag2.g{background:#d6f3e4;color:#14633f}.tag2.r{background:#fde1db;color:#8a2412}.tag2.y{background:#fff1c7;color:#7a5200}
 .blunt{background:#0f1a17;color:#fff;border-radius:10px;padding:10px 12px;margin-top:10px;font-weight:700}
 .alert{background:#fde1db;color:#8a2412;border-radius:10px;padding:10px 12px;margin-bottom:8px;font-weight:700}
@@ -299,6 +301,7 @@ details.x .in{padding-bottom:14px;font-size:15px}
       <input id="nText" placeholder="뉴스나 이슈 (예: 미국 전력망 투자 확대, 엔비디아 실적 서프라이즈)" autocomplete="off" required>
       <button id="nGo" type="submit">수혜주 찾기</button>
     </form>
+    <button id="nSig" type="button" class="ghost2">🔎 이슈 없이 최근 숨은 신호만 보기</button>
     <div class="status" id="nStatus"></div>
     <div id="nOut"></div>
   </div>

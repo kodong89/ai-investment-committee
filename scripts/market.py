@@ -75,12 +75,15 @@ def index_row(name, ticker):
 
 
 def regime(rows):
+    """대표 지수(미국 나스닥, 한국 코스피) 기준 — 10년 백테스트와 같은 정의
+    상승장: 200일선 위 / 조정장: 200일선 아래지만 200일선 상승 중 + 50일선 > 200일선 / 하락장: 그 외"""
     ok = [r for r in rows if "error" not in r]
     if not ok:
         return None
-    up = sum(r["above50"] and r["above200"] for r in ok)
-    dn = sum((not r["above50"]) and (not r["above200"]) for r in ok)
-    return "상승장" if up == len(ok) else "하락장" if dn == len(ok) else "횡보장"
+    r = ok[0]
+    if r["above200"]:
+        return "상승장"
+    return "조정장" if r["ma200_rising"] and r["ma50_over_200"] else "하락장"
 
 
 def ratio_chg(a, b, days=20):

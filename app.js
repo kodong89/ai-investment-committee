@@ -258,10 +258,9 @@ investing.com 기술분석·이동평균 페이지, 증권사 리포트, 네이�
     x.above50 = c && a ? c > a : null; x.above200 = c && b ? c > b : null;
     x.gap200 = c && b ? (c / b - 1) * 100 : null;
   }
-  // 국면은 코드로 판정: 50일·200일선 모두 위 = 상승장, 모두 아래 = 하락장, 그 외 횡보장
-  const reg = names => { const xs = (v.indices || []).filter(x => names.includes(x.name) && x.above50 != null && x.above200 != null); if (!xs.length) return null;
-    const up = xs.filter(x => x.above50 === true && x.above200 === true).length, dn = xs.filter(x => x.above50 === false && x.above200 === false).length;
-    return up === xs.length ? "상승장" : dn === xs.length ? "하락장" : "횡보장"; };
+  // 국면은 대표 지수(나스닥·코스피)로 코드 판정: 200일선 위 = 상승장, 아래지만 50일선 > 200일선 = 조정장, 그 외 하락장
+  const reg = names => { const x = (v.indices || []).find(x => x.name === names[0] && x.above200 != null); if (!x) return null;
+    if (x.above200) return "상승장"; const a = num(x.ma50), b = num(x.ma200); return a && b && a > b ? "조정장" : "하락장"; };
   v.regime_us = reg(["나스닥", "S&P500"]); v.regime_kr = reg(["코스피", "코스닥"]);
   v.regime = v.regime_us || v.regime_kr;
   store.set("aic-market3", { t: Date.now(), v });
@@ -269,7 +268,9 @@ investing.com 기술분석·이동평균 페이지, 증권사 리포트, 네이�
 }
 const isKR = F => /KRW|원/.test(F?.currency || "") || /KRX|KOSPI|KOSDAQ|코스피|코스닥/i.test(F?.market || "");
 const regimeFor = (F, M) => M ? (isKR(F) ? (M.regime_kr || M.regime) : (M.regime_us || M.regime)) : null;
-const STRAT = { "상승장": ["정상 매매", "최대 4종목 · 돌파와 눌림목 모두"], "횡보장": ["비중 절반", "최대 2종목 · 눌림목 위주, 돌파 추격 자제"], "하락장": ["신규 매수 중지", "현금 확보 · 보유 종목은 손절 기준 엄수"] };
+// 10년 백테스트: 상승장에서만 매매하고 나머지는 쉬었을 때 수익↑·최대 낙폭 −27%→−11%. 조정장·하락장 단타는 계좌 기준 효과 없음
+const STRAT = { "상승장": ["정상 매매", "최대 4종목 · 200일선 위 돌파 종목, 추세 끝까지 보유"], "조정장": ["신규 매수 쉬기", "보유 종목만 관리 · 지수가 200일선을 회복하면 재개"], "하락장": ["신규 매수 중지", "현금은 단기채·MMF로 · 보유 종목은 손절 기준 엄수"] };
+STRAT["횡보장"] = STRAT["조정장"]; // 예전 저장값 호환
 const vixTag = v => v == null ? "—" : v < 20 ? "안정" : v < 25 ? "주의" : v < 30 ? "경계" : "공포";
 
 // ── 이번 주 주요 일정 (하루 1회 검색, 캐시) ─────────────────
@@ -487,7 +488,7 @@ function finalVerdict(scores, S, M, P, ptjRes) {
   const veto = [];
   if (P?.rr != null && P.rr < 1.5) veto.push(`손익비 ${P.rr.toFixed(2)}:1로 1.5 미만`);
   const d = daysTo(S.F.next_earnings_date); if (d != null && d >= 0 && d <= 3) veto.push(`실적 발표 ${d}일 전 · 갭 위험`);
-  const bear = regimeFor(S.F, M) === "하락장"; // 하락장은 상한 79점(관심까지만): 매수 검토는 막고 강한 종목은 관심으로 남김
+  const rg = regimeFor(S.F, M), bear = !!rg && rg !== "상승장"; // 상승장이 아니면 상한 79점(관심까지만): 매수 검토는 막고 강한 종목은 관심으로 남김
   if (num(M?.vix) > 30) veto.push(`VIX ${num(M.vix)} · 시장 급락 위험`);
   if (ptjRes?.veto && ptjRes.veto_reason) veto.push(ptjRes.veto_reason);
   let capped = veto.length ? Math.min(total, 64) : total;
@@ -496,10 +497,10 @@ function finalVerdict(scores, S, M, P, ptjRes) {
   const mi = scores.mine?.items || [], fail = id => mi.find(x => x.id === id)?.r === "fail";
   const setup = fail("e200") ? "200일선 아래 · 200일선 회복 후 재검토" : fail("brk") ? "돌파 대기 · 직전 20일 고점을 종가로 넘으면 재검토" : null;
   if (setup) capped = Math.min(capped, 79);
-  const market = bear ? `${isKR(S.F) ? "한국" : "미국"} 시장 하락장 · 신규 매수 중지` : null;
+  const market = bear ? `${isKR(S.F) ? "한국" : "미국"} 시장 ${rg === "하락장" ? "하락장 · 신규 매수 중지" : "조정장 · 신규 매수 쉬기 (지수 200일선 회복 시 재개)"}` : null;
   const warn = [];
   for (const a of AG) if (a.warnOnly && scores[a.id] && scores[a.id].score < 45) warn.push(`${a.n.split(" ").pop()} 경고 · ${R.agents?.[a.id]?.cons?.[0] || "큰 손실 위험 요인 있음"}`);
-  const band = capped >= 80 ? ["매수 검토", "buy"] : capped >= 65 ? [bear ? "관심 · 시장 회복 대기" : setup && total >= 80 ? (fail("e200") ? "관심 · 200일선 회복 대기" : "관심 · 돌파 대기") : "관심 종목", "watch"] : ["매수 제외", "out"];
+  const band = capped >= 80 ? ["매수 검토", "buy"] : capped >= 65 ? [bear ? (rg === "하락장" ? "관심 · 시장 회복 대기" : "관심 · 지수 200일선 회복 대기") : setup && total >= 80 ? (fail("e200") ? "관심 · 200일선 회복 대기" : "관심 · 돌파 대기") : "관심 종목", "watch"] : ["매수 제외", "out"];
   return { raw: total, score: capped, veto, band, warn, market, setup };
 }
 
@@ -567,7 +568,7 @@ function renderExtra() {
   if (D) sec.push(["찬반 토론", `<div class="case pro"><h4>상승 논리의 약점</h4>${esc(D.bull_rebuttal)}</div><div class="case con"><h4>하락 시나리오</h4>${esc(D.bear_scenario)}</div>
     <dl class="kv"><dt>매수 실행 조건</dt><dd>${esc(D.entry_trigger)}</dd><dt>계획 폐기 조건</dt><dd>${esc(D.invalidation)}</dd><dt>확인할 일정</dt><dd>${esc(D.watch)}</dd></dl>`]);
   if (V) sec.push(["점수 계산", `<table><tbody>${AG.map(a => { const sc = R.scores[a.id]?.score ?? 50; return a.warnOnly ? `<tr><td>${a.n}</td><td class="r">${sc}점 · 경고 전용</td><td class="r">—</td></tr>` : `<tr><td>${a.n}</td><td class="r">${sc}점 × ${a.w}%</td><td class="r">${(sc * a.w / 100).toFixed(1)}</td></tr>`; }).join("")}
-    <tr class="pick"><td>합계</td><td></td><td class="r">${V.raw}${V.raw !== V.score ? ` → ${V.score} (${V.veto.length ? "거부권" : V.market ? "하락장 상한" : "돌파 전 상한"})` : ""}</td></tr></tbody></table>`]);
+    <tr class="pick"><td>합계</td><td></td><td class="r">${V.raw}${V.raw !== V.score ? ` → ${V.score} (${V.veto.length ? "거부권" : V.market ? "시장 국면 상한" : "돌파 전 상한"})` : ""}</td></tr></tbody></table>`]);
   if (P) sec.push(["손절 방식 비교", `<table><tbody>
     <tr class="${P.useSup ? "" : "pick"}"><td>2 ATR${P.atrEst ? " (추정)" : ""}</td><td class="r">${f(P.atrStop)}</td><td class="r">-${pct((P.entry - P.atrStop) / P.entry)}</td></tr>
     <tr class="${P.useSup ? "pick" : ""}"><td>지지선${P.base ? " " + f(P.base) : ""} − 0.5 ATR</td><td class="r">${f(P.supStop)}</td><td class="r">${P.supStop ? "-" + pct((P.entry - P.supStop) / P.entry) : "—"}</td></tr></tbody></table>

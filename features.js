@@ -66,28 +66,40 @@ function renderNews(d) {
   if (!d) { $("nOut").innerHTML = ""; return; }
   $("nOut").innerHTML = `<div class="rc"><h4>이슈 핵심</h4><div>${esc(d.summary)}</div>
       <h4>시장 영향</h4><div>${esc(d.impact)}</div>
-      <h4>수혜 분야</h4><div>${(d.sectors || []).map(x => `<span class="tag2" style="margin:2px 4px 2px 0">${esc(x)}</span>`).join("")}</div></div>
+      <h4>수혜 분야</h4><div>${(d.sectors || []).map(x => `<span class="tag2" style="margin:2px 4px 2px 0">${esc(x)}</span>`).join("")}</div>
+      ${(d.signals || []).length ? `<h4>숨은 신호 <small style="opacity:.7;font-weight:400">공개됐지만 잘 안 보는 정보</small></h4>${d.signals.slice(0, 6).map(g => `<div class="hsig"><span class="tag2 ${g.direction === "긍정" ? "g" : g.direction === "부정" ? "r" : ""}">${esc(g.type)}</span> ${esc(g.what)}<br><small>${esc(g.related || "")}${g.related ? " · " : ""}${esc(g.date || "")} · ${esc(g.source || "")}</small></div>`).join("")}` : (d.signals ? `<h4>숨은 신호</h4><div><small>최근 확인된 공개 신호가 없어요.</small></div>` : "")}</div>
     ${(d.picks || []).slice(0, 5).map((p, i) => `<button type="button" class="np" data-t="${esc(p.ticker || p.name)}">
       <span class="rk">${i + 1}</span>
       <span><b>${esc(p.name)}</b> <small>${esc(p.ticker || "")} · ${esc(p.market || "")}</small><br><small>${esc(p.reason)}</small><br>
-        <span class="tag2 ${tagCls(p.priced_in || "")}">${esc(p.priced_in)}</span> <span class="tag2">수혜 ${esc(p.size)}</span> <span class="tag2">${esc(p.fact_or_view)}</span></span>
+        <span class="tag2 ${tagCls(p.priced_in || "")}">${esc(p.priced_in)}</span> <span class="tag2">수혜 ${esc(p.size)}</span> <span class="tag2">${esc(p.fact_or_view)}</span>${p.signal ? `<br><small>📌 ${esc(p.signal)}</small>` : ""}</span>
       <span class="st">${"★".repeat(clamp(num(p.stars) || 1, 1, 3))}<br><small>분석 ›</small></span></button>`).join("")}
     <p style="font-size:12px;color:var(--lime);opacity:.7;margin-top:10px">종목을 누르면 위원회 분석으로 넘어가요. 관련 있다는 이유만으로 사지 말고, 이미 반영 여부를 꼭 확인하세요.</p>`;
 }
-$("nf").addEventListener("submit", e => { e.preventDefault(); lock($("nGo"), async () => {
-  const q = $("nText").value.trim(); if (!q) return;
-  $("nStatus").textContent = "최신 뉴스와 공시를 검색해 수혜주를 찾는 중…"; $("nOut").innerHTML = "";
+const SIGNAL_GUIDE = `[숨은 신호] 아래처럼 "공개됐지만 일반 투자자가 잘 안 보는 정보"를 구글 검색으로 찾아라. 반드시 공식 발표·공시·공개 자료만, 날짜와 출처가 확인되는 것만. 찾지 못하면 signals는 빈 배열. 지어내지 말 것. 미공개·유출 정보는 절대 다루지 말 것(불법).
+- 수출 잠정치: 관세청 1~10일·1~20일 수출(반도체·자동차 등 품목별)
+- 내부자 매수: 미국 SEC Form 4(임원 여러 명의 장내 매수), 한국 DART 임원·주요주주 소유상황 보고(장내 매수)
+- 공급계약 공시: DART 단일판매·공급계약 체결(매출 대비 비율), 미국 대형 수주 발표
+- 기관 보유(13F): 유명 펀드(드러켄밀러 듀케인, 버크셔 등)의 최근 분기 신규·확대 매수
+- 의원 거래: 미국 의회 의원 주식거래 공시
+- 빅테크 투자계획: MS·구글·메타·아마존 설비투자(capex) 전망 변화
+- 업황 지표: TSMC 월매출, D램·낸드 현물가, 해운 운임, 구리 가격 등
+- 정부 예산·입찰: 국방·원전·전력망·AI 예산, 조달청·미 국방부 대형 계약`;
+async function runNews(q, scan) {
+  $("nStatus").textContent = scan ? "최근 공개 신호를 모으는 중…" : "최신 뉴스와 공시, 숨은 신호를 검색해 수혜주를 찾는 중…"; $("nOut").innerHTML = "";
   try {
     const d = (await A.gemini(`오늘은 ${A.today()}. 너는 글로벌 IB의 주식 애널리스트이자 산업 분석 전문가다.
-다음 뉴스·이슈를 구글 검색으로 최신 뉴스와 기업 공시를 확인해 분석하고, 수혜 가능성이 높은 국내외 종목 TOP 5를 매력도 순으로 골라라.
+${scan ? "특정 이슈 없이, 최근 2주 안에 나온 숨은 신호를 섹터 구분 없이 모아 가장 의미 있는 것부터 정리하고, 신호가 몰린 섹터와 수혜 종목 TOP 5를 골라라." : "다음 뉴스·이슈를 구글 검색으로 최신 뉴스와 기업 공시를 확인해 분석하고, 수혜 가능성이 높은 국내외 종목 TOP 5를 매력도 순으로 골라라. 이 이슈와 관련된 숨은 신호도 함께 찾아라."}
 관련 있다는 이유만으로 추천하지 말고 실제 매출·이익 개선 가능성 중심으로. 확인된 사실과 전망을 구분하라. 이미 주가에 반영됐는지 판단하라(최근 1~3개월 주가 흐름 참고). 스윙(수일~수개월) 관점. 한국어.
-이슈: "${q.replace(/"/g, "'")}"
+${SIGNAL_GUIDE}
+${scan ? "" : `이슈: "${q.replace(/"/g, "'")}"`}
 설명 없이 JSON 하나만:
-{"summary":"뉴스 핵심 2문장","impact":"시장 영향 한 줄","sectors":["수혜 분야1","2","3"],"picks":[{"name":"회사명","ticker":"티커(한국은 6자리 코드)","market":"미국|한국","reason":"수혜 근거(40자)","size":"크다|중간|작다","priced_in":"미반영|일부 반영|이미 반영","stars":1|2|3,"fact_or_view":"확인된 사실|전망"}]}`, { search: true, label: "수혜주 찾기" })).data;
-    store.set("aic-news", { q, d, at: Date.now() }); renderNews(d);
-    $("nStatus").textContent = `완료 · ${new Date().toLocaleString("ko-KR")}`;
+{"summary":"핵심 2문장","impact":"시장 영향 한 줄","sectors":["수혜 분야1","2","3"],"signals":[{"type":"수출 잠정치|내부자 매수|공급계약 공시|기관 보유(13F)|의원 거래|빅테크 투자계획|업황 지표|정부 예산·입찰","what":"무슨 내용인지(45자)","date":"YYYY-MM-DD","source":"출처(기관·공시명)","direction":"긍정|부정|중립","related":"관련 종목·섹터(20자)"}],"picks":[{"name":"회사명","ticker":"티커(한국은 6자리 코드)","market":"미국|한국","reason":"수혜 근거(40자)","signal":"이 종목과 관련된 숨은 신호 한 줄(없으면 빈 문자열)","size":"크다|중간|작다","priced_in":"미반영|일부 반영|이미 반영","stars":1|2|3,"fact_or_view":"확인된 사실|전망"}]}`, { search: true, label: scan ? "숨은 신호" : "수혜주 찾기" })).data;
+    store.set("aic-news", { q: scan ? "" : q, d, at: Date.now() }); renderNews(d);
+    $("nStatus").textContent = `${scan ? "숨은 신호 점검" : "완료"} · ${new Date().toLocaleString("ko-KR")}`;
   } catch (e) { $("nStatus").textContent = ""; $("nOut").innerHTML = errHTML(e); }
-}); });
+}
+$("nf").addEventListener("submit", e => { e.preventDefault(); lock($("nGo"), async () => { const q = $("nText").value.trim(); if (q) await runNews(q, false); }); });
+$("nSig").addEventListener("click", () => lock($("nSig"), () => runNews("", true)));
 $("nOut").addEventListener("click", e => { const b = e.target.closest(".np"); if (!b || A.busy) return; tab("ana"); window.scrollTo({ top: 0, behavior: "smooth" }); A.convene(b.dataset.t); });
 { const n = store.get("aic-news", null); if (n) { $("nText").value = n.q; renderNews(n.d); $("nStatus").textContent = `지난 검색 · ${new Date(n.at).toLocaleString("ko-KR")}`; } }
 
@@ -267,7 +279,7 @@ function renderPFOut(o) {
     <h4>리밸런싱 전략</h4><div>${esc(o.strategy)}</div>
     <details style="margin-top:10px"><summary style="font-weight:700;min-height:36px">정리 기준 보기</summary><ol class="crit">
       <li><b>매매규칙</b> · 최대 ${RULE_N}종목, 종목당 ${num(A.cfg.maxPos) ?? 30}% 이하, 1회 손실 ${num(A.cfg.riskPct) ?? 1}%, 물타기 금지</li>
-      <li><b>장 흐름</b> · 상승장 정상 매매 / 횡보장 주식 50% 이하·2종목 / 하락장 현금 확대${o.regime ? ` (점검 당시 ${esc(o.regime)})` : ""}</li>
+      <li><b>장 흐름</b> · 상승장 정상 매매 / 조정장 신규 매수 쉬기 / 하락장 신규 매수 중지·현금 확대${o.regime ? ` (점검 당시 ${esc(o.regime)})` : ""}</li>
       <li><b>정리 우선순위</b> · 추세가 꺾이거나 매수 근거가 약한 종목 → 업종이 겹치는 종목 → 손실 위험이 큰 종목 순으로 줄이고, 추세·실적이 가장 강한 종목을 남김</li>
       <li><b>분산</b> · 업종 쏠림과 종목 간 상관관계, 예상 변동성</li>
       <li><b>위원회 점수</b> · 종목 분석 탭에서 분석한 종목은 그 점수를 참고</li>
@@ -292,7 +304,7 @@ $("pfGo").addEventListener("click", () => lock($("pfGo"), async () => {
     const d = (await A.gemini(`오늘은 ${A.today()}. 너는 글로벌 자산운용사의 포트폴리오 매니저이자 투자 전략가다. 사용자의 주식 포트폴리오를 수익성과 위험을 함께 고려해 점검하고 최적 비중을 제안하라.
 구글 검색으로 각 종목의 최신 주가 흐름·실적·뉴스를 확인하라. 수익률뿐 아니라 손실 위험과 분산 효과를 함께 고려하라. 한국어, 짧게.
 ${RULES()}
-장 흐름: 미국 ${M?.regime_us || "미상"}, 한국 ${M?.regime_kr || "미상"} (상승장: 정상 매매 최대 4종목 / 횡보장: 주식 합계 50% 이하·최대 2종목 / 하락장: 신규 매수 중지·현금 확대). VIX ${M?.vix ?? "미상"}.
+장 흐름: 미국 ${M?.regime_us || "미상"}, 한국 ${M?.regime_kr || "미상"} (상승장: 정상 매매 최대 4종목 / 조정장: 신규 매수 쉬기, 보유 종목만 관리 / 하락장: 신규 매수 중지·현금 확대). VIX ${M?.vix ?? "미상"}.
 현재 보유(시세 기준 비중·손익): ${C0.rows.map(r => `${r.t} ${r.q}주 ${r.now == null ? "비중 미상" : r.now.toFixed(1) + "%"}${r.pnlPct != null ? ` 손익 ${r.pnlPct.toFixed(1)}%` : ""}`).join(", ")}, 현금 ${C0.cashPct.toFixed(1)}%
 주의: 매수가와 현재 손익은 참고만 하고 판단 기준으로 삼지 마라(본전 심리 배제). 손실 중이어도 추세가 꺾였으면 줄이고, 수익 중이어도 근거가 약하면 줄여라.
 ${past.length ? "위원회 최근 분석: " + past.join(" / ") : ""}
