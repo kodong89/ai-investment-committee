@@ -98,11 +98,15 @@ def kr_universe():
     code2t = {v["code"]: k for k, v in out.items()}
     groups = jget(f"{NM}/stocks/industry?page=1&pageSize=100").get("groups", [])
     for g in groups:
-        for it in jget(f"{NM}/stocks/industry/{g['no']}?page=1&pageSize=300").get("stocks", []):
-            t = code2t.get(it.get("itemCode"))
-            if t:
-                out[t]["sector"] = g["name"]
-        time.sleep(0.1)
+        for p in range(1, 5):
+            L = jget(f"{NM}/stocks/industry/{g['no']}?page={p}&pageSize=100").get("stocks", [])
+            for it in L:
+                t = code2t.get(it.get("itemCode"))
+                if t:
+                    out[t]["sector"] = g["name"]
+            if len(L) < 100:
+                break
+            time.sleep(0.1)
     print("한국 종목", len(out), "업종", len(groups), "업종 매칭", sum(1 for v in out.values() if v["sector"]))
     if len(out) < 50:
         for t, nm, m, g in B.UNIVERSES["vol"]["list"] + B.UNIVERSES["bigtech"]["list"]:
