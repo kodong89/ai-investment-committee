@@ -20,6 +20,34 @@ const MAX = { swing: { "모멘텀": 15, "추세·신고가": 10, "수급": 20, "
 const WHY = { swing: "수급 20 · 손익비 20 · 촉매 15 · 모멘텀 15 · 재무 15 · 추세 10 · 변동성 5",
               long: "밸류에이션 25 · 업황 사이클 25 · 재무 25 · 추세 15 · 수급 10" };
 
+// 종목 옆 간단 분류: 세부 업종 → 짧은 이름, 없으면 큰 섹터
+const KIND = [
+  [/retail|merchandise|백화점|판매업체|유통/i, "유통"], [/household|가정용/i, "생활용품"], [/핸드셋/, "휴대폰 부품"], [/포장/, "포장재"],
+  [/semiconductor|반도체/i, "반도체"], [/aerospace|defense|우주항공|국방/i, "방산·우주"], [/조선|shipbuild/i, "조선"],
+  [/디스플레이/, "디스플레이"], [/2차전지|battery/i, "2차전지"], [/heavy electrical|electrical comp|전기장비|전기제품/i, "전력기기"],
+  [/electric util|independent power|renewable electricity|전기유틸|가스유틸/i, "전력·유틸리티"], [/oil|gas|석유|에너지/i, "에너지"],
+  [/biotech|생물공학|생명과학/i, "바이오"], [/pharma|제약/i, "제약"], [/health care equip|health care supplies|건강관리장비|의료/i, "의료기기"],
+  [/health care|managed health|life sciences/i, "헬스케어"], [/application software|systems software|소프트웨어/i, "소프트웨어"],
+  [/it consulting|data processing|it서비스/i, "IT서비스"], [/interactive media|internet|양방향미디어/i, "인터넷"],
+  [/communications equip|통신장비/i, "통신장비"], [/technology hardware|electronic|전자장비|전자제품|컴퓨터/i, "전자부품"],
+  [/movies|entertainment|방송|엔터테인먼트/i, "엔터·미디어"], [/게임/, "게임"], [/cosmetic|personal care|화장품|생활용품/i, "화장품"],
+  [/food|beverage|soft drink|식품|음료/i, "식음료"], [/restaurant|hotel|leisure|casino|호텔|레저/i, "레저·외식"],
+  [/automobile manuf|^자동차$/i, "자동차"], [/auto parts|자동차부품/i, "자동차부품"], [/marine|해운/i, "해운"], [/airline|항공사/i, "항공"],
+  [/bank|은행/i, "은행"], [/insurance|보험/i, "보험"], [/brokerage|capital markets|asset management|증권|창업투자/i, "증권·투자"],
+  [/payment|transaction|consumer finance|카드|핀테크/i, "결제·핀테크"], [/construction|engineering|건설/i, "건설"],
+  [/machinery|기계/i, "기계"], [/steel|metal|mining|철강|비철/i, "철강·소재"], [/chemical|화학/i, "화학"],
+  [/apparel|textile|섬유|의류/i, "의류"], [/real estate|reit|부동산/i, "부동산"],
+  [/telecom|통신서비스|무선통신/i, "통신"], [/transport|logistics|trucking|railroad|운송|물류/i, "운송·물류"],
+];
+const SEC = { "Information Technology": "기술주", "Health Care": "헬스케어", "Financials": "금융주", "Consumer Discretionary": "소비재",
+  "Consumer Staples": "필수소비재", "Energy": "에너지", "Industrials": "산업재", "Materials": "소재", "Utilities": "유틸리티",
+  "Real Estate": "부동산", "Communication Services": "커뮤니케이션" };
+const kind = x => {
+  for (const s of [x.ind, x.cycle_name, x.sec]) { if (!s) continue; const k = KIND.find(([re]) => re.test(s)); if (k) return k[1]; }
+  for (const s of [x.sec, x.cycle_name]) if (SEC[s]) return SEC[s];
+  const raw = x.ind || x.cycle_name || ""; return /[가-힣]/.test(raw) ? raw.slice(0, 10) : ""; // 한국 업종명은 그대로, 영어 미분류는 생략
+};
+
 async function load(force) {
   if (J && !force) return J;
   const r = await fetch("screener.json?t=" + Math.floor(Date.now() / 6e5));
@@ -49,7 +77,7 @@ function card(x, i, m, mode) {
   const warn = (x.catalysts || []).some(c => c.includes("⚠"));
   const cat = CAT[`${m}:${x.ticker}`];
   return `<button type="button" class="fc" data-t="${esc(m === "kr" ? x.code : x.ticker)}">
-    <div class="hd"><span class="rk">${i + 1}</span><span class="nm">${esc(x.name)} <small>${esc(m === "kr" ? x.code : x.ticker)} · ${money(x.price, m)}</small></span><span class="sc">${x.score}<small>점</small></span></div>
+    <div class="hd"><span class="rk">${i + 1}</span><span class="nm">${esc(x.name)}${kind(x) ? ` <span class="kd">(${esc(kind(x))})</span>` : ""} <small>${esc(m === "kr" ? x.code : x.ticker)} · ${money(x.price, m)}</small></span><span class="sc">${x.score}<small>점</small></span></div>
     <div class="chips">${mode === "swing" ? `<span class="stt">${esc(x.state)}</span>` : x.cycle ? `<span class="stt">업황 ${esc(x.cycle.label)}</span>` : ""}${warn ? `<span class="wrn">실적 임박</span>` : ""}${chips}</div>
     ${lines.map(l => `<div class="ln">${l}</div>`).join("")}
     ${cat ? `<div class="cat">📅 ${esc(cat.catalyst || "")}${cat.risk ? `<br>⚠ ${esc(cat.risk)}` : ""}${cat.date ? ` <small>(${esc(cat.date)})</small>` : ""}</div>` : ""}

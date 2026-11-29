@@ -404,7 +404,7 @@ def run_market(mkt, uni, idx_t, min_val):
                      "추세": 5 * x["above200"] + 5 * ((x["r126"] or 0) > 0) + 5 * ((x["rs63"] or 0) > 0), "수급": fl}
         keep = {k: x.get(k) for k in ("ticker", "code", "name", "price", "date", "atr_pct", "r63", "r126", "rs63", "from_high", "ud", "rv5",
                                       "flow20", "flow5_pos", "stop", "target", "rr", "blue_sky", "state", "state_rank", "ema20", "earn_days", "upside", "cycle_name")}
-        keep.update({"cycle": x["cycle"], "catalysts": notes, "parts": parts, "score": round(sum(parts.values())),
+        keep.update({"ind": x.get("sector"), "sec": x.get("sector_big"), "cycle": x["cycle"], "catalysts": notes, "parts": parts, "score": round(sum(parts.values())),
                      "fund": {k: (round(v * 100, 1) if k in ("rev_growth", "eps_growth", "margin", "roe") and v is not None else (round(v, 2) if isinstance(v, float) else v))
                               for k, v in fx.items() if k not in ("earn_ts",)}})
         return keep
