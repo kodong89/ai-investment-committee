@@ -391,7 +391,8 @@ function makePlan(F, T) {
   // 지지선 손절이 ATR 손절보다 가깝고(손실 작고) 진입가 아래면 지지선 방식 채택, 아니면 2ATR
   const useSup = supStop != null && supStop > atrStop && supStop < entry;
   const lev = F.is_leveraged_etf === true || /3x|2x|레버리지|leveraged|ultra|bull|bear/i.test(String(F.name || ""));
-  const stop = lev ? entry * 0.93 : (useSup ? supStop : atrStop);
+  // 백테스트와 같은 규칙: 손절은 최대 -8%까지 (변동성 큰 종목은 2ATR이 -20%까지 벌어져 스윙에 맞지 않음)
+  const stop = lev ? entry * 0.93 : Math.max(useSup ? supStop : atrStop, entry * 0.92);
   const risk = entry - stop;
   const poc = num(T.overhead_poc);
   const levels = [num(T.resistance), poc, num(T.high_52w)].filter(v => v && v > entry).sort((a, b) => a - b);
@@ -399,14 +400,16 @@ function makePlan(F, T) {
   const near = levels.filter(v => v - entry < atr);
   const breakout = near.length ? Math.max(...near) : null;
   const res = levels.find(v => v - entry >= atr && (!breakout || v > breakout + 0.5 * atr)) ?? null;
-  const target = res;
+  // 다음 저항이 3R보다 멀면(예: 반토막 난 종목의 52주 고점) 스윙 목표로 비현실적 → 3R을 목표로, 먼 저항은 참고로만
+  const far = res && res > entry + 3 * risk ? res : null;
+  const target = far ? entry + 3 * risk : res;
   const rr = target ? (target - entry) / risk : null;
   const target2R = entry + 2 * risk;
   const riskPct = risk / entry;
   const acct = clamp(num($("riskPct").value) ?? num(cfg.riskPct) ?? 1.5, 0.1, 5);
   const cap = clamp(num($("maxPos").value) ?? num(cfg.maxPos) ?? 30, 5, 100);
   const size = clamp(acct / 100 / riskPct * 100, 0, cap);
-  return { entry, atr, atrEst, atrPct: atr / entry, atrStop, supStop, useSup, stop, riskPct, target, rr, target2R, size, acct, cap, base, lev, breakout, exitEma: num(T.ema20) };
+  return { entry, atr, atrEst, atrPct: atr / entry, atrStop, supStop, useSup, stop, riskPct, target, far, rr, target2R, size, acct, cap, base, lev, breakout, exitEma: num(T.ema20) };
 }
 
 // ── 4. 위원 분석 ──────────────────────────────────────────
@@ -425,7 +428,7 @@ function ctxBlock(tk, S, M, P) {
 펀더멘털: ${JSON.stringify(S.F)}
 기술적 지표: ${JSON.stringify(S.T)}
 시장 국면: ${JSON.stringify({ ...M, sources: undefined })}
-코드가 계산한 매매 계획: ${P ? JSON.stringify({ 진입: r2(P.entry), 손절: r2(P.stop), 손절폭_pct: r2(P.riskPct * 100), 목표_저항선: r2(P.target), 손익비: r2(P.rr), ATR_pct: r2(P.atrPct * 100), 돌파_대기_저항: r2(P.breakout) }) : "계산 불가"}
+코드가 계산한 매매 계획: ${P ? JSON.stringify({ 진입: r2(P.entry), 손절: r2(P.stop), 손절폭_pct: r2(P.riskPct * 100), 목표_저항선: r2(P.target), 먼_저항: r2(P.far), 손익비: r2(P.rr), ATR_pct: r2(P.atrPct * 100), 돌파_대기_저항: r2(P.breakout) }) : "계산 불가"}
 ${userCtx()}`;
 }
 const r2 = v => v == null ? null : Math.round(v * 100) / 100;
@@ -535,10 +538,11 @@ function renderHero() {
         ${V?.market ? `<div class="veto" style="background:#eef2f0;color:#33433e">${esc(V.market)} · 최대 79점(관심)까지${V.raw !== V.score ? ` · 시장 반영 전 ${V.raw}점` : ""}</div>` : ""}
         ${V?.warn?.length ? `<div class="veto" style="background:#fff4d6;color:#7a5200">${esc(V.warn.join(" / "))}</div>` : ""}</div></div>
     ${P ? `<div class="pg"><div>진입<span>${fmt(r2(P.entry))}</span></div><div>손절<span>${fmt(r2(P.stop))}</span><em style="font-style:normal;font-size:12px;color:#d9472f">-${pct(P.riskPct)}</em></div>
-      <div>목표${P.target ? "" : " (2R)"}<span>${fmt(r2(P.target ?? P.target2R))}</span><em style="font-style:normal;font-size:12px;color:#1d9a64">+${pct(((P.target ?? P.target2R) - P.entry) / P.entry)}</em></div>
+      <div>목표${P.far ? " (3R)" : P.target ? "" : " (2R)"}<span>${fmt(r2(P.target ?? P.target2R))}</span><em style="font-style:normal;font-size:12px;color:#1d9a64">+${pct(((P.target ?? P.target2R) - P.entry) / P.entry)}</em></div>
       <div>손익비<span style="color:${P.rr == null ? "inherit" : P.rr >= 2 ? "#1d9a64" : "#d9472f"}">${P.rr == null ? "2.0R" : P.rr.toFixed(1) + " : 1"}</span></div>
       <div>권장 비중<span>${P.size.toFixed(1)}%</span></div></div>` : ""}
     ${P ? `<div class="mline" style="color:#0f1a17"><b>청산 규칙</b> · ${P.lev ? `레버리지 ETF: -7% 손절, 최대 2주 보유` : `익절 없이 보유 · EMA20${P.exitEma ? "(" + fmt(r2(P.exitEma)) + ")" : ""} 종가 이탈 시 전량 청산 · 목표가는 참고용`}</div>` : ""}
+    ${P?.far ? `<div class="mline">다음 저항 ${fmt(r2(P.far))}(+${pct((P.far - P.entry) / P.entry)})은 너무 멀어서 목표를 3R로 잡았어요</div>` : ""}
     ${F.next_earnings_date ? `<div class="mline">다음 실적 발표 ${esc(F.next_earnings_date)}</div>` : ""}`;
 }
 
