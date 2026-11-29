@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T01:28:37Z",
+ "updated": "2026-11-29T03:12:30Z",
  "period": "2023-11-30 ~ 2026-11-27",
  "rules": {
   "진입": "신호가 난 다음 날 시가 (라쉬키는 신호 봉 고가 돌파 시)",
@@ -2660,61 +2660,61 @@
    ]
   },
   {
-   "trades": 114,
-   "win_rate": 45.6,
+   "trades": 113,
+   "win_rate": 46.0,
    "avg_win_r": 2.23,
    "avg_loss_r": -0.68,
-   "expectancy_r": 0.644,
-   "profit_factor": 2.73,
-   "avg_days": 17.9,
-   "total_r": 73.5,
-   "equity_ret_pct": 102.2,
+   "expectancy_r": 0.659,
+   "profit_factor": 2.8,
+   "avg_days": 18.0,
+   "total_r": 74.5,
+   "equity_ret_pct": 104.3,
    "mdd_pct": -7.4,
    "best_r": 12.19,
    "worst_r": -1.32,
    "per_year": {
     "2023": 11,
-    "2024": 44,
+    "2024": 43,
     "2025": 39,
     "2026": 20
    },
    "max_open": 10,
-   "over4_pct": 31.5,
+   "over4_pct": 31.1,
    "pf_1": {
     "ret_pct": 85.5,
     "cagr_pct": 23.1,
     "mdd_pct": -7.5,
     "taken": 78,
-    "skipped": 36,
-    "avg_invested_pct": 46
+    "skipped": 35,
+    "avg_invested_pct": 47
    },
    "pf_2": {
-    "ret_pct": 166.9,
-    "cagr_pct": 39.2,
+    "ret_pct": 168.8,
+    "cagr_pct": 39.5,
     "mdd_pct": -12.7,
     "taken": 78,
-    "skipped": 36,
-    "avg_invested_pct": 72
+    "skipped": 35,
+    "avg_invested_pct": 73
    },
    "pf_15": {
-    "ret_pct": 134.6,
-    "cagr_pct": 33.3,
+    "ret_pct": 135.2,
+    "cagr_pct": 33.4,
     "mdd_pct": -10.6,
     "taken": 78,
-    "skipped": 36,
+    "skipped": 35,
     "avg_invested_pct": 64
    },
    "pf_conv": {
-    "ret_pct": 137.8,
-    "cagr_pct": 33.9,
+    "ret_pct": 137.2,
+    "cagr_pct": 33.8,
     "mdd_pct": -11.9,
     "taken": 78,
-    "skipped": 36,
+    "skipped": 35,
     "avg_invested_pct": 65
    },
-   "strong_share_pct": 65.8,
+   "strong_share_pct": 66.4,
    "strong_exp_r": 0.768,
-   "normal_exp_r": 0.407,
+   "normal_exp_r": 0.444,
    "key": "dr_nohalf",
    "name": "드러켄밀러 ② 2R 절반 익절 없이 추세 끝까지",
    "desc": "[드러켄밀러] 조합 + 익절 없이 EMA20 이탈 때만 전량 청산(최대 120일)",
@@ -2776,61 +2776,61 @@
     "normal_exp_r": 0.177
    },
    "kr": {
-    "trades": 23,
-    "win_rate": 60.9,
+    "trades": 22,
+    "win_rate": 63.6,
     "avg_win_r": 2.8,
-    "avg_loss_r": -0.6,
-    "expectancy_r": 1.47,
-    "profit_factor": 7.29,
-    "avg_days": 20.9,
-    "total_r": 33.8,
-    "equity_ret_pct": 38.7,
-    "mdd_pct": -1.4,
+    "avg_loss_r": -0.55,
+    "expectancy_r": 1.583,
+    "profit_factor": 8.97,
+    "avg_days": 21.6,
+    "total_r": 34.8,
+    "equity_ret_pct": 40.1,
+    "mdd_pct": -1.1,
     "best_r": 9.21,
     "worst_r": -1.02,
     "per_year": {
      "2023": 5,
-     "2024": 7,
+     "2024": 6,
      "2025": 8,
      "2026": 3
     },
     "max_open": 4,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": 38.0,
-     "cagr_pct": 13.4,
-     "mdd_pct": -1.4,
-     "taken": 23,
+     "ret_pct": 39.4,
+     "cagr_pct": 13.8,
+     "mdd_pct": -1.1,
+     "taken": 22,
      "skipped": 0,
      "avg_invested_pct": 32
     },
     "pf_2": {
-     "ret_pct": 67.9,
-     "cagr_pct": 22.4,
-     "mdd_pct": -2.5,
-     "taken": 23,
+     "ret_pct": 71.4,
+     "cagr_pct": 23.3,
+     "mdd_pct": -2.0,
+     "taken": 22,
      "skipped": 0,
-     "avg_invested_pct": 47
+     "avg_invested_pct": 48
     },
     "pf_15": {
-     "ret_pct": 55.0,
-     "cagr_pct": 18.6,
-     "mdd_pct": -2.0,
-     "taken": 23,
+     "ret_pct": 57.4,
+     "cagr_pct": 19.3,
+     "mdd_pct": -1.8,
+     "taken": 22,
      "skipped": 0,
-     "avg_invested_pct": 42
+     "avg_invested_pct": 43
     },
     "pf_conv": {
-     "ret_pct": 55.4,
-     "cagr_pct": 18.7,
+     "ret_pct": 56.9,
+     "cagr_pct": 19.2,
      "mdd_pct": -2.1,
-     "taken": 23,
+     "taken": 22,
      "skipped": 0,
-     "avg_invested_pct": 40
+     "avg_invested_pct": 41
     },
-    "strong_share_pct": 56.5,
+    "strong_share_pct": 59.1,
     "strong_exp_r": 1.776,
-    "normal_exp_r": 1.073
+    "normal_exp_r": 1.304
    },
    "vix_lo": {
     "trades": 99,
@@ -2890,59 +2890,59 @@
     "normal_exp_r": 0.425
    },
    "vix_mid": {
-    "trades": 12,
-    "win_rate": 33.3,
+    "trades": 11,
+    "win_rate": 36.4,
     "avg_win_r": 1.9,
-    "avg_loss_r": -0.79,
-    "expectancy_r": 0.11,
-    "profit_factor": 1.21,
-    "avg_days": 13.2,
-    "total_r": 1.3,
-    "equity_ret_pct": 1.2,
-    "mdd_pct": -5.1,
+    "avg_loss_r": -0.75,
+    "expectancy_r": 0.212,
+    "profit_factor": 1.44,
+    "avg_days": 13.9,
+    "total_r": 2.3,
+    "equity_ret_pct": 2.2,
+    "mdd_pct": -4.1,
     "best_r": 4.04,
     "worst_r": -1.03,
     "per_year": {
-     "2024": 6,
+     "2024": 5,
      "2025": 6
     },
     "max_open": 3,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": 1.2,
-     "cagr_pct": 1.0,
-     "mdd_pct": -4.8,
-     "taken": 12,
+     "ret_pct": 2.3,
+     "cagr_pct": 1.8,
+     "mdd_pct": -3.8,
+     "taken": 11,
      "skipped": 0,
      "avg_invested_pct": 24
     },
     "pf_2": {
-     "ret_pct": 4.1,
-     "cagr_pct": 3.2,
-     "mdd_pct": -7.9,
-     "taken": 12,
+     "ret_pct": 6.3,
+     "cagr_pct": 4.9,
+     "mdd_pct": -6.0,
+     "taken": 11,
      "skipped": 0,
-     "avg_invested_pct": 41
+     "avg_invested_pct": 40
     },
     "pf_15": {
-     "ret_pct": 2.6,
-     "cagr_pct": 2.0,
-     "mdd_pct": -6.5,
-     "taken": 12,
-     "skipped": 0,
-     "avg_invested_pct": 34
-    },
-    "pf_conv": {
-     "ret_pct": 3.4,
-     "cagr_pct": 2.6,
+     "ret_pct": 4.2,
+     "cagr_pct": 3.2,
      "mdd_pct": -5.0,
-     "taken": 12,
+     "taken": 11,
      "skipped": 0,
      "avg_invested_pct": 33
     },
-    "strong_share_pct": 66.7,
+    "pf_conv": {
+     "ret_pct": 4.4,
+     "cagr_pct": 3.4,
+     "mdd_pct": -4.0,
+     "taken": 11,
+     "skipped": 0,
+     "avg_invested_pct": 34
+    },
+    "strong_share_pct": 72.7,
     "strong_exp_r": 0.04,
-    "normal_exp_r": 0.25
+    "normal_exp_r": 0.671
    },
    "vix_hi": {
     "trades": 3,
@@ -3000,60 +3000,60 @@
     "normal_exp_r": 0.0
    },
    "rough": {
-    "trades": 17,
-    "win_rate": 35.3,
+    "trades": 16,
+    "win_rate": 37.5,
     "avg_win_r": 1.31,
-    "avg_loss_r": -0.82,
-    "expectancy_r": -0.068,
-    "profit_factor": 0.87,
-    "avg_days": 12.4,
-    "total_r": -1.1,
-    "equity_ret_pct": -1.3,
-    "mdd_pct": -5.5,
+    "avg_loss_r": -0.8,
+    "expectancy_r": -0.009,
+    "profit_factor": 0.98,
+    "avg_days": 12.8,
+    "total_r": -0.1,
+    "equity_ret_pct": -0.3,
+    "mdd_pct": -4.6,
     "best_r": 4.04,
     "worst_r": -1.03,
     "per_year": {
-     "2024": 7,
+     "2024": 6,
      "2025": 8,
      "2026": 2
     },
     "max_open": 3,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": -1.3,
-     "cagr_pct": -0.4,
-     "mdd_pct": -5.3,
-     "taken": 17,
+     "ret_pct": -0.2,
+     "cagr_pct": -0.1,
+     "mdd_pct": -4.3,
+     "taken": 16,
      "skipped": 0,
      "avg_invested_pct": 25
     },
     "pf_2": {
-     "ret_pct": 0.3,
-     "cagr_pct": 0.1,
-     "mdd_pct": -8.4,
-     "taken": 17,
+     "ret_pct": 2.4,
+     "cagr_pct": 0.8,
+     "mdd_pct": -6.5,
+     "taken": 16,
      "skipped": 0,
      "avg_invested_pct": 42
     },
     "pf_15": {
-     "ret_pct": -1.2,
-     "cagr_pct": -0.4,
-     "mdd_pct": -7.1,
-     "taken": 17,
+     "ret_pct": 0.4,
+     "cagr_pct": 0.1,
+     "mdd_pct": -5.7,
+     "taken": 16,
      "skipped": 0,
-     "avg_invested_pct": 36
+     "avg_invested_pct": 35
     },
     "pf_conv": {
-     "ret_pct": -0.6,
-     "cagr_pct": -0.2,
-     "mdd_pct": -5.6,
-     "taken": 17,
+     "ret_pct": 0.4,
+     "cagr_pct": 0.1,
+     "mdd_pct": -4.7,
+     "taken": 16,
      "skipped": 0,
-     "avg_invested_pct": 36
+     "avg_invested_pct": 37
     },
-    "strong_share_pct": 70.6,
+    "strong_share_pct": 75.0,
     "strong_exp_r": -0.194,
-    "normal_exp_r": 0.236
+    "normal_exp_r": 0.548
    },
    "calm": {
     "trades": 97,
@@ -3113,59 +3113,59 @@
     "normal_exp_r": 0.432
    },
    "idx_dn": {
-    "trades": 3,
-    "win_rate": 33.3,
+    "trades": 2,
+    "win_rate": 50.0,
     "avg_win_r": 0.18,
     "avg_loss_r": -1.02,
-    "expectancy_r": -0.617,
-    "profit_factor": 0.09,
-    "avg_days": 9.0,
-    "total_r": -1.8,
-    "equity_ret_pct": -1.8,
-    "mdd_pct": -2.0,
+    "expectancy_r": -0.419,
+    "profit_factor": 0.18,
+    "avg_days": 11.0,
+    "total_r": -0.8,
+    "equity_ret_pct": -0.8,
+    "mdd_pct": -1.0,
     "best_r": 0.18,
     "worst_r": -1.02,
     "per_year": {
-     "2024": 2,
+     "2024": 1,
      "2025": 1
     },
     "max_open": 1,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": -1.8,
-     "cagr_pct": -1.7,
-     "mdd_pct": -2.0,
-     "taken": 3,
+     "ret_pct": -0.8,
+     "cagr_pct": -0.8,
+     "mdd_pct": -1.0,
+     "taken": 2,
      "skipped": 0,
-     "avg_invested_pct": 16
+     "avg_invested_pct": 18
     },
     "pf_2": {
-     "ret_pct": -3.3,
-     "cagr_pct": -3.0,
-     "mdd_pct": -3.6,
-     "taken": 3,
+     "ret_pct": -1.3,
+     "cagr_pct": -1.1,
+     "mdd_pct": -1.6,
+     "taken": 2,
      "skipped": 0,
-     "avg_invested_pct": 28
+     "avg_invested_pct": 30
     },
     "pf_15": {
-     "ret_pct": -2.8,
-     "cagr_pct": -2.5,
-     "mdd_pct": -3.0,
-     "taken": 3,
+     "ret_pct": -1.3,
+     "cagr_pct": -1.1,
+     "mdd_pct": -1.5,
+     "taken": 2,
      "skipped": 0,
-     "avg_invested_pct": 24
+     "avg_invested_pct": 27
     },
     "pf_conv": {
-     "ret_pct": -2.4,
-     "cagr_pct": -2.2,
-     "mdd_pct": -2.6,
-     "taken": 3,
+     "ret_pct": -1.4,
+     "cagr_pct": -1.3,
+     "mdd_pct": -1.6,
+     "taken": 2,
      "skipped": 0,
-     "avg_invested_pct": 20
+     "avg_invested_pct": 23
     },
-    "strong_share_pct": 33.3,
+    "strong_share_pct": 50.0,
     "strong_exp_r": -1.019,
-    "normal_exp_r": -0.415
+    "normal_exp_r": 0.181
    },
    "hot": {
     "trades": 0
@@ -3794,61 +3794,61 @@
      "normal_exp_r": -0.861
     },
     "SK하이닉스": {
-     "trades": 11,
-     "win_rate": 54.5,
+     "trades": 10,
+     "win_rate": 60.0,
      "avg_win_r": 1.75,
-     "avg_loss_r": -0.83,
-     "expectancy_r": 0.579,
-     "profit_factor": 2.54,
-     "avg_days": 16.1,
-     "total_r": 6.4,
-     "equity_ret_pct": 6.4,
+     "avg_loss_r": -0.78,
+     "expectancy_r": 0.738,
+     "profit_factor": 3.37,
+     "avg_days": 17.2,
+     "total_r": 7.4,
+     "equity_ret_pct": 7.5,
      "mdd_pct": -2.1,
      "best_r": 3.06,
      "worst_r": -1.02,
      "per_year": {
       "2023": 2,
-      "2024": 5,
+      "2024": 4,
       "2025": 2,
       "2026": 2
      },
      "max_open": 1,
      "over4_pct": 0.0,
      "pf_1": {
-      "ret_pct": 6.4,
-      "cagr_pct": 2.5,
+      "ret_pct": 7.5,
+      "cagr_pct": 2.9,
       "mdd_pct": -2.1,
-      "taken": 11,
+      "taken": 10,
       "skipped": 0,
       "avg_invested_pct": 16
      },
      "pf_2": {
-      "ret_pct": 13.2,
-      "cagr_pct": 4.9,
+      "ret_pct": 15.5,
+      "cagr_pct": 5.8,
       "mdd_pct": -3.2,
-      "taken": 11,
+      "taken": 10,
       "skipped": 0,
       "avg_invested_pct": 28
      },
      "pf_15": {
-      "ret_pct": 9.7,
-      "cagr_pct": 3.7,
+      "ret_pct": 11.4,
+      "cagr_pct": 4.3,
       "mdd_pct": -3.1,
-      "taken": 11,
+      "taken": 10,
       "skipped": 0,
       "avg_invested_pct": 24
      },
      "pf_conv": {
-      "ret_pct": 11.3,
-      "cagr_pct": 4.3,
+      "ret_pct": 12.5,
+      "cagr_pct": 4.7,
       "mdd_pct": -3.2,
-      "taken": 11,
+      "taken": 10,
       "skipped": 0,
-      "avg_invested_pct": 26
+      "avg_invested_pct": 27
      },
-     "strong_share_pct": 81.8,
+     "strong_share_pct": 90.0,
      "strong_exp_r": 0.48,
-     "normal_exp_r": 1.024
+     "normal_exp_r": 3.059
     },
     "TSLA": {
      "trades": 6,
@@ -6931,61 +6931,61 @@
    ]
   },
   {
-   "trades": 114,
-   "win_rate": 45.6,
+   "trades": 113,
+   "win_rate": 46.0,
    "avg_win_r": 1.93,
    "avg_loss_r": -0.68,
-   "expectancy_r": 0.509,
-   "profit_factor": 2.37,
-   "avg_days": 17.9,
-   "total_r": 58.0,
-   "equity_ret_pct": 75.7,
+   "expectancy_r": 0.523,
+   "profit_factor": 2.43,
+   "avg_days": 18.0,
+   "total_r": 59.1,
+   "equity_ret_pct": 77.5,
    "mdd_pct": -7.4,
    "best_r": 7.08,
    "worst_r": -1.32,
    "per_year": {
     "2023": 11,
-    "2024": 44,
+    "2024": 43,
     "2025": 39,
     "2026": 20
    },
    "max_open": 10,
-   "over4_pct": 31.5,
+   "over4_pct": 31.1,
    "pf_1": {
     "ret_pct": 61.1,
     "cagr_pct": 17.4,
     "mdd_pct": -7.5,
     "taken": 78,
-    "skipped": 36,
+    "skipped": 35,
     "avg_invested_pct": 47
    },
    "pf_2": {
-    "ret_pct": 115.3,
-    "cagr_pct": 29.4,
+    "ret_pct": 116.8,
+    "cagr_pct": 29.8,
     "mdd_pct": -12.7,
     "taken": 78,
-    "skipped": 36,
+    "skipped": 35,
     "avg_invested_pct": 73
    },
    "pf_15": {
-    "ret_pct": 94.0,
-    "cagr_pct": 25.0,
+    "ret_pct": 94.4,
+    "cagr_pct": 25.1,
     "mdd_pct": -10.6,
     "taken": 78,
-    "skipped": 36,
-    "avg_invested_pct": 64
-   },
-   "pf_conv": {
-    "ret_pct": 97.5,
-    "cagr_pct": 25.7,
-    "mdd_pct": -11.9,
-    "taken": 78,
-    "skipped": 36,
+    "skipped": 35,
     "avg_invested_pct": 65
    },
-   "strong_share_pct": 65.8,
+   "pf_conv": {
+    "ret_pct": 97.0,
+    "cagr_pct": 25.6,
+    "mdd_pct": -11.9,
+    "taken": 78,
+    "skipped": 35,
+    "avg_invested_pct": 65
+   },
+   "strong_share_pct": 66.4,
    "strong_exp_r": 0.572,
-   "normal_exp_r": 0.389,
+   "normal_exp_r": 0.426,
    "key": "mine_combo",
    "name": "내 매매법 + 200일선 위 + 돌파 확인",
    "desc": "[비교] 200일선 위이면서 신고가 5% 이내·20일 고가 돌파가 겹친 것만",
@@ -7047,61 +7047,61 @@
     "normal_exp_r": 0.197
    },
    "kr": {
-    "trades": 23,
-    "win_rate": 60.9,
+    "trades": 22,
+    "win_rate": 63.6,
     "avg_win_r": 2.28,
-    "avg_loss_r": -0.6,
-    "expectancy_r": 1.156,
-    "profit_factor": 5.94,
-    "avg_days": 20.9,
-    "total_r": 26.6,
-    "equity_ret_pct": 29.7,
-    "mdd_pct": -1.4,
+    "avg_loss_r": -0.55,
+    "expectancy_r": 1.254,
+    "profit_factor": 7.32,
+    "avg_days": 21.6,
+    "total_r": 27.6,
+    "equity_ret_pct": 31.1,
+    "mdd_pct": -1.1,
     "best_r": 5.59,
     "worst_r": -1.02,
     "per_year": {
      "2023": 5,
-     "2024": 7,
+     "2024": 6,
      "2025": 8,
      "2026": 3
     },
     "max_open": 4,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": 29.1,
-     "cagr_pct": 10.5,
-     "mdd_pct": -1.4,
-     "taken": 23,
+     "ret_pct": 30.4,
+     "cagr_pct": 10.9,
+     "mdd_pct": -1.1,
+     "taken": 22,
      "skipped": 0,
      "avg_invested_pct": 32
     },
     "pf_2": {
-     "ret_pct": 51.1,
-     "cagr_pct": 17.4,
-     "mdd_pct": -2.5,
-     "taken": 23,
+     "ret_pct": 54.2,
+     "cagr_pct": 18.4,
+     "mdd_pct": -2.0,
+     "taken": 22,
      "skipped": 0,
-     "avg_invested_pct": 47
+     "avg_invested_pct": 48
     },
     "pf_15": {
-     "ret_pct": 41.7,
-     "cagr_pct": 14.5,
-     "mdd_pct": -1.9,
-     "taken": 23,
+     "ret_pct": 43.9,
+     "cagr_pct": 15.2,
+     "mdd_pct": -1.6,
+     "taken": 22,
      "skipped": 0,
-     "avg_invested_pct": 42
+     "avg_invested_pct": 43
     },
     "pf_conv": {
-     "ret_pct": 42.1,
-     "cagr_pct": 14.7,
+     "ret_pct": 43.6,
+     "cagr_pct": 15.1,
      "mdd_pct": -2.0,
-     "taken": 23,
+     "taken": 22,
      "skipped": 0,
-     "avg_invested_pct": 40
+     "avg_invested_pct": 41
     },
-    "strong_share_pct": 56.5,
+    "strong_share_pct": 59.1,
     "strong_exp_r": 1.316,
-    "normal_exp_r": 0.947
+    "normal_exp_r": 1.164
    },
    "vix_lo": {
     "trades": 99,
@@ -7161,59 +7161,59 @@
     "normal_exp_r": 0.434
    },
    "vix_mid": {
-    "trades": 12,
-    "win_rate": 33.3,
+    "trades": 11,
+    "win_rate": 36.4,
     "avg_win_r": 1.72,
-    "avg_loss_r": -0.79,
-    "expectancy_r": 0.048,
-    "profit_factor": 1.09,
-    "avg_days": 13.2,
-    "total_r": 0.6,
-    "equity_ret_pct": 0.5,
-    "mdd_pct": -4.3,
+    "avg_loss_r": -0.75,
+    "expectancy_r": 0.144,
+    "profit_factor": 1.3,
+    "avg_days": 13.9,
+    "total_r": 1.6,
+    "equity_ret_pct": 1.5,
+    "mdd_pct": -3.3,
     "best_r": 3.01,
     "worst_r": -1.03,
     "per_year": {
-     "2024": 6,
+     "2024": 5,
      "2025": 6
     },
     "max_open": 3,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": 0.5,
-     "cagr_pct": 0.4,
-     "mdd_pct": -4.1,
-     "taken": 12,
+     "ret_pct": 1.5,
+     "cagr_pct": 1.2,
+     "mdd_pct": -3.1,
+     "taken": 11,
      "skipped": 0,
      "avg_invested_pct": 24
     },
     "pf_2": {
-     "ret_pct": 2.3,
-     "cagr_pct": 1.8,
-     "mdd_pct": -7.2,
-     "taken": 12,
+     "ret_pct": 4.5,
+     "cagr_pct": 3.5,
+     "mdd_pct": -5.2,
+     "taken": 11,
      "skipped": 0,
-     "avg_invested_pct": 41
+     "avg_invested_pct": 40
     },
     "pf_15": {
-     "ret_pct": 1.5,
-     "cagr_pct": 1.1,
-     "mdd_pct": -5.7,
-     "taken": 12,
-     "skipped": 0,
-     "avg_invested_pct": 34
-    },
-    "pf_conv": {
-     "ret_pct": 2.5,
-     "cagr_pct": 1.9,
-     "mdd_pct": -4.3,
-     "taken": 12,
+     "ret_pct": 3.1,
+     "cagr_pct": 2.4,
+     "mdd_pct": -4.2,
+     "taken": 11,
      "skipped": 0,
      "avg_invested_pct": 33
     },
-    "strong_share_pct": 66.7,
+    "pf_conv": {
+     "ret_pct": 3.6,
+     "cagr_pct": 2.8,
+     "mdd_pct": -3.3,
+     "taken": 11,
+     "skipped": 0,
+     "avg_invested_pct": 34
+    },
+    "strong_share_pct": 72.7,
     "strong_exp_r": 0.075,
-    "normal_exp_r": -0.007
+    "normal_exp_r": 0.329
    },
    "vix_hi": {
     "trades": 3,
@@ -7271,60 +7271,60 @@
     "normal_exp_r": 0.0
    },
    "rough": {
-    "trades": 17,
-    "win_rate": 35.3,
+    "trades": 16,
+    "win_rate": 37.5,
     "avg_win_r": 1.18,
-    "avg_loss_r": -0.82,
-    "expectancy_r": -0.111,
-    "profit_factor": 0.79,
-    "avg_days": 12.4,
-    "total_r": -1.9,
-    "equity_ret_pct": -2.0,
-    "mdd_pct": -4.8,
+    "avg_loss_r": -0.8,
+    "expectancy_r": -0.055,
+    "profit_factor": 0.89,
+    "avg_days": 12.8,
+    "total_r": -0.9,
+    "equity_ret_pct": -1.0,
+    "mdd_pct": -3.8,
     "best_r": 3.01,
     "worst_r": -1.03,
     "per_year": {
-     "2024": 7,
+     "2024": 6,
      "2025": 8,
      "2026": 2
     },
     "max_open": 3,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": -2.0,
-     "cagr_pct": -0.7,
-     "mdd_pct": -4.6,
-     "taken": 17,
+     "ret_pct": -0.9,
+     "cagr_pct": -0.3,
+     "mdd_pct": -3.7,
+     "taken": 16,
      "skipped": 0,
      "avg_invested_pct": 25
     },
     "pf_2": {
-     "ret_pct": -1.5,
-     "cagr_pct": -0.5,
-     "mdd_pct": -8.0,
-     "taken": 17,
+     "ret_pct": 0.6,
+     "cagr_pct": 0.2,
+     "mdd_pct": -6.0,
+     "taken": 16,
      "skipped": 0,
      "avg_invested_pct": 42
     },
     "pf_15": {
-     "ret_pct": -2.2,
-     "cagr_pct": -0.8,
-     "mdd_pct": -6.7,
-     "taken": 17,
+     "ret_pct": -0.7,
+     "cagr_pct": -0.2,
+     "mdd_pct": -5.2,
+     "taken": 16,
      "skipped": 0,
-     "avg_invested_pct": 36
+     "avg_invested_pct": 35
     },
     "pf_conv": {
-     "ret_pct": -1.4,
-     "cagr_pct": -0.5,
-     "mdd_pct": -5.1,
-     "taken": 17,
+     "ret_pct": -0.4,
+     "cagr_pct": -0.2,
+     "mdd_pct": -4.1,
+     "taken": 16,
      "skipped": 0,
-     "avg_invested_pct": 36
+     "avg_invested_pct": 37
     },
-    "strong_share_pct": 70.6,
+    "strong_share_pct": 75.0,
     "strong_exp_r": -0.171,
-    "normal_exp_r": 0.031
+    "normal_exp_r": 0.292
    },
    "calm": {
     "trades": 97,
@@ -7384,59 +7384,59 @@
     "normal_exp_r": 0.442
    },
    "idx_dn": {
-    "trades": 3,
-    "win_rate": 33.3,
+    "trades": 2,
+    "win_rate": 50.0,
     "avg_win_r": 0.18,
     "avg_loss_r": -1.02,
-    "expectancy_r": -0.617,
-    "profit_factor": 0.09,
-    "avg_days": 9.0,
-    "total_r": -1.8,
-    "equity_ret_pct": -1.8,
-    "mdd_pct": -2.0,
+    "expectancy_r": -0.419,
+    "profit_factor": 0.18,
+    "avg_days": 11.0,
+    "total_r": -0.8,
+    "equity_ret_pct": -0.8,
+    "mdd_pct": -1.0,
     "best_r": 0.18,
     "worst_r": -1.02,
     "per_year": {
-     "2024": 2,
+     "2024": 1,
      "2025": 1
     },
     "max_open": 1,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": -1.8,
-     "cagr_pct": -1.7,
-     "mdd_pct": -2.0,
-     "taken": 3,
+     "ret_pct": -0.8,
+     "cagr_pct": -0.8,
+     "mdd_pct": -1.0,
+     "taken": 2,
      "skipped": 0,
-     "avg_invested_pct": 16
+     "avg_invested_pct": 18
     },
     "pf_2": {
-     "ret_pct": -3.3,
-     "cagr_pct": -3.0,
-     "mdd_pct": -3.6,
-     "taken": 3,
+     "ret_pct": -1.3,
+     "cagr_pct": -1.1,
+     "mdd_pct": -1.6,
+     "taken": 2,
      "skipped": 0,
-     "avg_invested_pct": 28
+     "avg_invested_pct": 30
     },
     "pf_15": {
-     "ret_pct": -2.8,
-     "cagr_pct": -2.5,
-     "mdd_pct": -3.0,
-     "taken": 3,
+     "ret_pct": -1.3,
+     "cagr_pct": -1.1,
+     "mdd_pct": -1.5,
+     "taken": 2,
      "skipped": 0,
-     "avg_invested_pct": 24
+     "avg_invested_pct": 27
     },
     "pf_conv": {
-     "ret_pct": -2.4,
-     "cagr_pct": -2.2,
-     "mdd_pct": -2.6,
-     "taken": 3,
+     "ret_pct": -1.4,
+     "cagr_pct": -1.3,
+     "mdd_pct": -1.6,
+     "taken": 2,
      "skipped": 0,
-     "avg_invested_pct": 20
+     "avg_invested_pct": 23
     },
-    "strong_share_pct": 33.3,
+    "strong_share_pct": 50.0,
     "strong_exp_r": -1.019,
-    "normal_exp_r": -0.415
+    "normal_exp_r": 0.181
    },
    "hot": {
     "trades": 0
@@ -8065,61 +8065,61 @@
      "normal_exp_r": -0.861
     },
     "SK하이닉스": {
-     "trades": 11,
-     "win_rate": 54.5,
+     "trades": 10,
+     "win_rate": 60.0,
      "avg_win_r": 1.77,
-     "avg_loss_r": -0.83,
-     "expectancy_r": 0.588,
-     "profit_factor": 2.57,
-     "avg_days": 16.1,
-     "total_r": 6.5,
-     "equity_ret_pct": 6.6,
+     "avg_loss_r": -0.78,
+     "expectancy_r": 0.748,
+     "profit_factor": 3.4,
+     "avg_days": 17.2,
+     "total_r": 7.5,
+     "equity_ret_pct": 7.6,
      "mdd_pct": -2.1,
      "best_r": 2.52,
      "worst_r": -1.02,
      "per_year": {
       "2023": 2,
-      "2024": 5,
+      "2024": 4,
       "2025": 2,
       "2026": 2
      },
      "max_open": 1,
      "over4_pct": 0.0,
      "pf_1": {
-      "ret_pct": 6.5,
-      "cagr_pct": 2.5,
+      "ret_pct": 7.6,
+      "cagr_pct": 2.9,
       "mdd_pct": -2.1,
-      "taken": 11,
+      "taken": 10,
       "skipped": 0,
       "avg_invested_pct": 16
      },
      "pf_2": {
-      "ret_pct": 13.3,
-      "cagr_pct": 5.0,
+      "ret_pct": 15.7,
+      "cagr_pct": 5.8,
       "mdd_pct": -3.2,
-      "taken": 11,
+      "taken": 10,
       "skipped": 0,
       "avg_invested_pct": 28
      },
      "pf_15": {
-      "ret_pct": 9.9,
-      "cagr_pct": 3.7,
+      "ret_pct": 11.6,
+      "cagr_pct": 4.4,
       "mdd_pct": -3.1,
-      "taken": 11,
+      "taken": 10,
       "skipped": 0,
       "avg_invested_pct": 24
      },
      "pf_conv": {
-      "ret_pct": 12.0,
-      "cagr_pct": 4.5,
+      "ret_pct": 13.2,
+      "cagr_pct": 4.9,
       "mdd_pct": -3.2,
-      "taken": 11,
+      "taken": 10,
       "skipped": 0,
-      "avg_invested_pct": 26
+      "avg_invested_pct": 27
      },
-     "strong_share_pct": 81.8,
+     "strong_share_pct": 90.0,
      "strong_exp_r": 0.552,
-     "normal_exp_r": 0.754
+     "normal_exp_r": 2.521
     },
     "TSLA": {
      "trades": 6,
@@ -8414,61 +8414,61 @@
    ]
   },
   {
-   "trades": 115,
-   "win_rate": 45.2,
+   "trades": 114,
+   "win_rate": 45.6,
    "avg_win_r": 1.93,
-   "avg_loss_r": -0.69,
-   "expectancy_r": 0.496,
-   "profit_factor": 2.32,
-   "avg_days": 17.8,
-   "total_r": 57.1,
-   "equity_ret_pct": 74.1,
+   "avg_loss_r": -0.68,
+   "expectancy_r": 0.51,
+   "profit_factor": 2.37,
+   "avg_days": 17.9,
+   "total_r": 58.1,
+   "equity_ret_pct": 75.9,
    "mdd_pct": -7.4,
    "best_r": 7.08,
    "worst_r": -1.32,
    "per_year": {
     "2023": 11,
-    "2024": 44,
+    "2024": 43,
     "2025": 40,
     "2026": 20
    },
    "max_open": 10,
-   "over4_pct": 31.1,
+   "over4_pct": 30.8,
    "pf_1": {
-    "ret_pct": 59.6,
+    "ret_pct": 59.5,
     "cagr_pct": 17.0,
     "mdd_pct": -7.5,
     "taken": 79,
-    "skipped": 36,
+    "skipped": 35,
     "avg_invested_pct": 46
    },
    "pf_2": {
-    "ret_pct": 112.3,
-    "cagr_pct": 28.8,
+    "ret_pct": 113.8,
+    "cagr_pct": 29.2,
     "mdd_pct": -12.7,
     "taken": 79,
-    "skipped": 36,
+    "skipped": 35,
     "avg_invested_pct": 72
    },
    "pf_15": {
-    "ret_pct": 91.3,
-    "cagr_pct": 24.4,
+    "ret_pct": 91.7,
+    "cagr_pct": 24.5,
     "mdd_pct": -10.6,
     "taken": 79,
-    "skipped": 36,
+    "skipped": 35,
     "avg_invested_pct": 64
    },
    "pf_conv": {
-    "ret_pct": 95.6,
-    "cagr_pct": 25.3,
+    "ret_pct": 95.1,
+    "cagr_pct": 25.2,
     "mdd_pct": -11.9,
     "taken": 79,
-    "skipped": 36,
-    "avg_invested_pct": 64
+    "skipped": 35,
+    "avg_invested_pct": 65
    },
-   "strong_share_pct": 65.2,
+   "strong_share_pct": 65.8,
    "strong_exp_r": 0.572,
-   "normal_exp_r": 0.356,
+   "normal_exp_r": 0.391,
    "key": "mine_brk",
    "name": "내 매매법 + 돌파 확인",
    "desc": "[비교] 내 신호 중 신고가 5% 이내·20일 고가 돌파가 겹친 것만",
@@ -8530,61 +8530,61 @@
     "normal_exp_r": 0.197
    },
    "kr": {
-    "trades": 24,
-    "win_rate": 58.3,
+    "trades": 23,
+    "win_rate": 60.9,
     "avg_win_r": 2.28,
-    "avg_loss_r": -0.63,
-    "expectancy_r": 1.068,
-    "profit_factor": 5.05,
-    "avg_days": 20.3,
-    "total_r": 25.6,
-    "equity_ret_pct": 28.5,
-    "mdd_pct": -2.1,
+    "avg_loss_r": -0.59,
+    "expectancy_r": 1.158,
+    "profit_factor": 6.01,
+    "avg_days": 21.0,
+    "total_r": 26.6,
+    "equity_ret_pct": 29.8,
+    "mdd_pct": -1.1,
     "best_r": 5.59,
     "worst_r": -1.02,
     "per_year": {
      "2023": 5,
-     "2024": 7,
+     "2024": 6,
      "2025": 9,
      "2026": 3
     },
     "max_open": 4,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": 27.9,
-     "cagr_pct": 10.0,
-     "mdd_pct": -2.1,
-     "taken": 24,
+     "ret_pct": 29.2,
+     "cagr_pct": 10.5,
+     "mdd_pct": -1.1,
+     "taken": 23,
      "skipped": 0,
-     "avg_invested_pct": 31
+     "avg_invested_pct": 32
     },
     "pf_2": {
-     "ret_pct": 49.0,
-     "cagr_pct": 16.8,
-     "mdd_pct": -3.5,
-     "taken": 24,
+     "ret_pct": 52.1,
+     "cagr_pct": 17.7,
+     "mdd_pct": -2.0,
+     "taken": 23,
      "skipped": 0,
-     "avg_invested_pct": 46
+     "avg_invested_pct": 47
     },
     "pf_15": {
-     "ret_pct": 39.7,
-     "cagr_pct": 13.9,
-     "mdd_pct": -3.0,
-     "taken": 24,
+     "ret_pct": 41.9,
+     "cagr_pct": 14.6,
+     "mdd_pct": -1.6,
+     "taken": 23,
      "skipped": 0,
-     "avg_invested_pct": 41
+     "avg_invested_pct": 42
     },
     "pf_conv": {
-     "ret_pct": 40.8,
-     "cagr_pct": 14.2,
-     "mdd_pct": -2.2,
-     "taken": 24,
+     "ret_pct": 42.2,
+     "cagr_pct": 14.7,
+     "mdd_pct": -2.0,
+     "taken": 23,
      "skipped": 0,
-     "avg_invested_pct": 39
+     "avg_invested_pct": 40
     },
-    "strong_share_pct": 54.2,
+    "strong_share_pct": 56.5,
     "strong_exp_r": 1.316,
-    "normal_exp_r": 0.774
+    "normal_exp_r": 0.953
    },
    "vix_lo": {
     "trades": 100,
@@ -8644,59 +8644,59 @@
     "normal_exp_r": 0.396
    },
    "vix_mid": {
-    "trades": 12,
-    "win_rate": 33.3,
+    "trades": 11,
+    "win_rate": 36.4,
     "avg_win_r": 1.72,
-    "avg_loss_r": -0.79,
-    "expectancy_r": 0.048,
-    "profit_factor": 1.09,
-    "avg_days": 13.2,
-    "total_r": 0.6,
-    "equity_ret_pct": 0.5,
-    "mdd_pct": -4.3,
+    "avg_loss_r": -0.75,
+    "expectancy_r": 0.144,
+    "profit_factor": 1.3,
+    "avg_days": 13.9,
+    "total_r": 1.6,
+    "equity_ret_pct": 1.5,
+    "mdd_pct": -3.3,
     "best_r": 3.01,
     "worst_r": -1.03,
     "per_year": {
-     "2024": 6,
+     "2024": 5,
      "2025": 6
     },
     "max_open": 3,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": 0.5,
-     "cagr_pct": 0.4,
-     "mdd_pct": -4.1,
-     "taken": 12,
+     "ret_pct": 1.5,
+     "cagr_pct": 1.2,
+     "mdd_pct": -3.1,
+     "taken": 11,
      "skipped": 0,
      "avg_invested_pct": 24
     },
     "pf_2": {
-     "ret_pct": 2.3,
-     "cagr_pct": 1.8,
-     "mdd_pct": -7.2,
-     "taken": 12,
+     "ret_pct": 4.5,
+     "cagr_pct": 3.5,
+     "mdd_pct": -5.2,
+     "taken": 11,
      "skipped": 0,
-     "avg_invested_pct": 41
+     "avg_invested_pct": 40
     },
     "pf_15": {
-     "ret_pct": 1.5,
-     "cagr_pct": 1.1,
-     "mdd_pct": -5.7,
-     "taken": 12,
-     "skipped": 0,
-     "avg_invested_pct": 34
-    },
-    "pf_conv": {
-     "ret_pct": 2.5,
-     "cagr_pct": 1.9,
-     "mdd_pct": -4.3,
-     "taken": 12,
+     "ret_pct": 3.1,
+     "cagr_pct": 2.4,
+     "mdd_pct": -4.2,
+     "taken": 11,
      "skipped": 0,
      "avg_invested_pct": 33
     },
-    "strong_share_pct": 66.7,
+    "pf_conv": {
+     "ret_pct": 3.6,
+     "cagr_pct": 2.8,
+     "mdd_pct": -3.3,
+     "taken": 11,
+     "skipped": 0,
+     "avg_invested_pct": 34
+    },
+    "strong_share_pct": 72.7,
     "strong_exp_r": 0.075,
-    "normal_exp_r": -0.007
+    "normal_exp_r": 0.329
    },
    "vix_hi": {
     "trades": 3,
@@ -8754,60 +8754,60 @@
     "normal_exp_r": 0.0
    },
    "rough": {
-    "trades": 17,
-    "win_rate": 35.3,
+    "trades": 16,
+    "win_rate": 37.5,
     "avg_win_r": 1.18,
-    "avg_loss_r": -0.82,
-    "expectancy_r": -0.111,
-    "profit_factor": 0.79,
-    "avg_days": 12.4,
-    "total_r": -1.9,
-    "equity_ret_pct": -2.0,
-    "mdd_pct": -4.8,
+    "avg_loss_r": -0.8,
+    "expectancy_r": -0.055,
+    "profit_factor": 0.89,
+    "avg_days": 12.8,
+    "total_r": -0.9,
+    "equity_ret_pct": -1.0,
+    "mdd_pct": -3.8,
     "best_r": 3.01,
     "worst_r": -1.03,
     "per_year": {
-     "2024": 7,
+     "2024": 6,
      "2025": 8,
      "2026": 2
     },
     "max_open": 3,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": -2.0,
-     "cagr_pct": -0.7,
-     "mdd_pct": -4.6,
-     "taken": 17,
+     "ret_pct": -0.9,
+     "cagr_pct": -0.3,
+     "mdd_pct": -3.7,
+     "taken": 16,
      "skipped": 0,
      "avg_invested_pct": 25
     },
     "pf_2": {
-     "ret_pct": -1.5,
-     "cagr_pct": -0.5,
-     "mdd_pct": -8.0,
-     "taken": 17,
+     "ret_pct": 0.6,
+     "cagr_pct": 0.2,
+     "mdd_pct": -6.0,
+     "taken": 16,
      "skipped": 0,
      "avg_invested_pct": 42
     },
     "pf_15": {
-     "ret_pct": -2.2,
-     "cagr_pct": -0.8,
-     "mdd_pct": -6.7,
-     "taken": 17,
+     "ret_pct": -0.7,
+     "cagr_pct": -0.2,
+     "mdd_pct": -5.2,
+     "taken": 16,
      "skipped": 0,
-     "avg_invested_pct": 36
+     "avg_invested_pct": 35
     },
     "pf_conv": {
-     "ret_pct": -1.4,
-     "cagr_pct": -0.5,
-     "mdd_pct": -5.1,
-     "taken": 17,
+     "ret_pct": -0.4,
+     "cagr_pct": -0.2,
+     "mdd_pct": -4.1,
+     "taken": 16,
      "skipped": 0,
-     "avg_invested_pct": 36
+     "avg_invested_pct": 37
     },
-    "strong_share_pct": 70.6,
+    "strong_share_pct": 75.0,
     "strong_exp_r": -0.171,
-    "normal_exp_r": 0.031
+    "normal_exp_r": 0.292
    },
    "calm": {
     "trades": 98,
@@ -8867,59 +8867,59 @@
     "normal_exp_r": 0.402
    },
    "idx_dn": {
-    "trades": 3,
-    "win_rate": 33.3,
+    "trades": 2,
+    "win_rate": 50.0,
     "avg_win_r": 0.18,
     "avg_loss_r": -1.02,
-    "expectancy_r": -0.617,
-    "profit_factor": 0.09,
-    "avg_days": 9.0,
-    "total_r": -1.8,
-    "equity_ret_pct": -1.8,
-    "mdd_pct": -2.0,
+    "expectancy_r": -0.419,
+    "profit_factor": 0.18,
+    "avg_days": 11.0,
+    "total_r": -0.8,
+    "equity_ret_pct": -0.8,
+    "mdd_pct": -1.0,
     "best_r": 0.18,
     "worst_r": -1.02,
     "per_year": {
-     "2024": 2,
+     "2024": 1,
      "2025": 1
     },
     "max_open": 1,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": -1.8,
-     "cagr_pct": -1.7,
-     "mdd_pct": -2.0,
-     "taken": 3,
+     "ret_pct": -0.8,
+     "cagr_pct": -0.8,
+     "mdd_pct": -1.0,
+     "taken": 2,
      "skipped": 0,
-     "avg_invested_pct": 16
+     "avg_invested_pct": 18
     },
     "pf_2": {
-     "ret_pct": -3.3,
-     "cagr_pct": -3.0,
-     "mdd_pct": -3.6,
-     "taken": 3,
+     "ret_pct": -1.3,
+     "cagr_pct": -1.1,
+     "mdd_pct": -1.6,
+     "taken": 2,
      "skipped": 0,
-     "avg_invested_pct": 28
+     "avg_invested_pct": 30
     },
     "pf_15": {
-     "ret_pct": -2.8,
-     "cagr_pct": -2.5,
-     "mdd_pct": -3.0,
-     "taken": 3,
+     "ret_pct": -1.3,
+     "cagr_pct": -1.1,
+     "mdd_pct": -1.5,
+     "taken": 2,
      "skipped": 0,
-     "avg_invested_pct": 24
+     "avg_invested_pct": 27
     },
     "pf_conv": {
-     "ret_pct": -2.4,
-     "cagr_pct": -2.2,
-     "mdd_pct": -2.6,
-     "taken": 3,
+     "ret_pct": -1.4,
+     "cagr_pct": -1.3,
+     "mdd_pct": -1.6,
+     "taken": 2,
      "skipped": 0,
-     "avg_invested_pct": 20
+     "avg_invested_pct": 23
     },
-    "strong_share_pct": 33.3,
+    "strong_share_pct": 50.0,
     "strong_exp_r": -1.019,
-    "normal_exp_r": -0.415
+    "normal_exp_r": 0.181
    },
    "hot": {
     "trades": 0
@@ -9548,61 +9548,61 @@
      "normal_exp_r": -0.861
     },
     "SK하이닉스": {
-     "trades": 11,
-     "win_rate": 54.5,
+     "trades": 10,
+     "win_rate": 60.0,
      "avg_win_r": 1.77,
-     "avg_loss_r": -0.83,
-     "expectancy_r": 0.588,
-     "profit_factor": 2.57,
-     "avg_days": 16.1,
-     "total_r": 6.5,
-     "equity_ret_pct": 6.6,
+     "avg_loss_r": -0.78,
+     "expectancy_r": 0.748,
+     "profit_factor": 3.4,
+     "avg_days": 17.2,
+     "total_r": 7.5,
+     "equity_ret_pct": 7.6,
      "mdd_pct": -2.1,
      "best_r": 2.52,
      "worst_r": -1.02,
      "per_year": {
       "2023": 2,
-      "2024": 5,
+      "2024": 4,
       "2025": 2,
       "2026": 2
      },
      "max_open": 1,
      "over4_pct": 0.0,
      "pf_1": {
-      "ret_pct": 6.5,
-      "cagr_pct": 2.5,
+      "ret_pct": 7.6,
+      "cagr_pct": 2.9,
       "mdd_pct": -2.1,
-      "taken": 11,
+      "taken": 10,
       "skipped": 0,
       "avg_invested_pct": 16
      },
      "pf_2": {
-      "ret_pct": 13.3,
-      "cagr_pct": 5.0,
+      "ret_pct": 15.7,
+      "cagr_pct": 5.8,
       "mdd_pct": -3.2,
-      "taken": 11,
+      "taken": 10,
       "skipped": 0,
       "avg_invested_pct": 28
      },
      "pf_15": {
-      "ret_pct": 9.9,
-      "cagr_pct": 3.7,
+      "ret_pct": 11.6,
+      "cagr_pct": 4.4,
       "mdd_pct": -3.1,
-      "taken": 11,
+      "taken": 10,
       "skipped": 0,
       "avg_invested_pct": 24
      },
      "pf_conv": {
-      "ret_pct": 12.0,
-      "cagr_pct": 4.5,
+      "ret_pct": 13.2,
+      "cagr_pct": 4.9,
       "mdd_pct": -3.2,
-      "taken": 11,
+      "taken": 10,
       "skipped": 0,
-      "avg_invested_pct": 26
+      "avg_invested_pct": 27
      },
-     "strong_share_pct": 81.8,
+     "strong_share_pct": 90.0,
      "strong_exp_r": 0.552,
-     "normal_exp_r": 0.754
+     "normal_exp_r": 2.521
     },
     "TSLA": {
      "trades": 6,
@@ -13970,61 +13970,61 @@
    ]
   },
   {
-   "trades": 191,
-   "win_rate": 42.9,
+   "trades": 190,
+   "win_rate": 43.2,
    "avg_win_r": 1.9,
    "avg_loss_r": -0.69,
-   "expectancy_r": 0.418,
-   "profit_factor": 2.06,
-   "avg_days": 15.7,
-   "total_r": 79.9,
-   "equity_ret_pct": 116.6,
+   "expectancy_r": 0.426,
+   "profit_factor": 2.09,
+   "avg_days": 15.8,
+   "total_r": 80.9,
+   "equity_ret_pct": 118.8,
    "mdd_pct": -8.4,
    "best_r": 8.36,
    "worst_r": -1.76,
    "per_year": {
     "2023": 15,
-    "2024": 74,
+    "2024": 73,
     "2025": 66,
     "2026": 36
    },
    "max_open": 13,
-   "over4_pct": 47.9,
+   "over4_pct": 47.7,
    "pf_1": {
     "ret_pct": 53.8,
     "cagr_pct": 15.5,
     "mdd_pct": -8.4,
     "taken": 117,
-    "skipped": 74,
+    "skipped": 73,
     "avg_invested_pct": 53
    },
    "pf_2": {
-    "ret_pct": 103.6,
-    "cagr_pct": 26.8,
+    "ret_pct": 105.1,
+    "cagr_pct": 27.2,
     "mdd_pct": -14.4,
     "taken": 117,
-    "skipped": 74,
+    "skipped": 73,
     "avg_invested_pct": 82
    },
    "pf_15": {
-    "ret_pct": 80.8,
-    "cagr_pct": 21.9,
+    "ret_pct": 81.3,
+    "cagr_pct": 22.0,
     "mdd_pct": -12.2,
     "taken": 117,
-    "skipped": 74,
+    "skipped": 73,
     "avg_invested_pct": 73
    },
    "pf_conv": {
-    "ret_pct": 86.9,
-    "cagr_pct": 23.3,
+    "ret_pct": 86.5,
+    "cagr_pct": 23.2,
     "mdd_pct": -13.0,
     "taken": 117,
-    "skipped": 74,
+    "skipped": 73,
     "avg_invested_pct": 73
    },
-   "strong_share_pct": 64.4,
+   "strong_share_pct": 64.7,
    "strong_exp_r": 0.456,
-   "normal_exp_r": 0.35,
+   "normal_exp_r": 0.371,
    "key": "vol_0",
    "name": "조합 · 거래량 조건 없음",
    "desc": "[거래량 비교] 200일선 위 + 돌파, 거래량 무관",
@@ -14086,61 +14086,61 @@
     "normal_exp_r": 0.269
    },
    "kr": {
-    "trades": 31,
-    "win_rate": 54.8,
+    "trades": 30,
+    "win_rate": 56.7,
     "avg_win_r": 2.33,
-    "avg_loss_r": -0.64,
-    "expectancy_r": 0.992,
-    "profit_factor": 4.45,
-    "avg_days": 18.4,
-    "total_r": 30.7,
-    "equity_ret_pct": 35.0,
-    "mdd_pct": -2.4,
+    "avg_loss_r": -0.61,
+    "expectancy_r": 1.058,
+    "profit_factor": 5.02,
+    "avg_days": 18.8,
+    "total_r": 31.8,
+    "equity_ret_pct": 36.4,
+    "mdd_pct": -1.6,
     "best_r": 5.59,
     "worst_r": -1.02,
     "per_year": {
      "2023": 5,
-     "2024": 11,
+     "2024": 10,
      "2025": 9,
      "2026": 6
     },
     "max_open": 4,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": 34.3,
-     "cagr_pct": 12.1,
-     "mdd_pct": -2.4,
-     "taken": 31,
+     "ret_pct": 35.7,
+     "cagr_pct": 12.6,
+     "mdd_pct": -1.6,
+     "taken": 30,
      "skipped": 0,
-     "avg_invested_pct": 31
+     "avg_invested_pct": 32
     },
     "pf_2": {
-     "ret_pct": 62.0,
-     "cagr_pct": 20.6,
-     "mdd_pct": -3.9,
-     "taken": 31,
+     "ret_pct": 65.3,
+     "cagr_pct": 21.6,
+     "mdd_pct": -3.2,
+     "taken": 30,
      "skipped": 0,
-     "avg_invested_pct": 47
+     "avg_invested_pct": 48
     },
     "pf_15": {
-     "ret_pct": 49.9,
-     "cagr_pct": 17.0,
-     "mdd_pct": -3.4,
-     "taken": 31,
+     "ret_pct": 52.2,
+     "cagr_pct": 17.7,
+     "mdd_pct": -2.4,
+     "taken": 30,
      "skipped": 0,
-     "avg_invested_pct": 42
+     "avg_invested_pct": 43
     },
     "pf_conv": {
-     "ret_pct": 54.2,
-     "cagr_pct": 18.3,
-     "mdd_pct": -2.4,
-     "taken": 31,
+     "ret_pct": 55.8,
+     "cagr_pct": 18.8,
+     "mdd_pct": -2.0,
+     "taken": 30,
      "skipped": 0,
-     "avg_invested_pct": 39
+     "avg_invested_pct": 40
     },
-    "strong_share_pct": 58.1,
+    "strong_share_pct": 60.0,
     "strong_exp_r": 1.206,
-    "normal_exp_r": 0.695
+    "normal_exp_r": 0.837
    },
    "vix_lo": {
     "trades": 168,
@@ -14200,60 +14200,60 @@
     "normal_exp_r": 0.342
    },
    "vix_mid": {
-    "trades": 18,
-    "win_rate": 38.9,
+    "trades": 17,
+    "win_rate": 41.2,
     "avg_win_r": 1.64,
-    "avg_loss_r": -0.74,
-    "expectancy_r": 0.181,
-    "profit_factor": 1.4,
-    "avg_days": 13.4,
-    "total_r": 3.3,
-    "equity_ret_pct": 3.1,
-    "mdd_pct": -4.4,
+    "avg_loss_r": -0.72,
+    "expectancy_r": 0.251,
+    "profit_factor": 1.6,
+    "avg_days": 13.9,
+    "total_r": 4.3,
+    "equity_ret_pct": 4.2,
+    "mdd_pct": -3.4,
     "best_r": 3.85,
     "worst_r": -1.02,
     "per_year": {
-     "2024": 9,
+     "2024": 8,
      "2025": 7,
      "2026": 2
     },
     "max_open": 4,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": 3.1,
-     "cagr_pct": 1.9,
-     "mdd_pct": -4.4,
-     "taken": 18,
+     "ret_pct": 4.1,
+     "cagr_pct": 2.5,
+     "mdd_pct": -3.4,
+     "taken": 17,
      "skipped": 0,
-     "avg_invested_pct": 33
+     "avg_invested_pct": 32
     },
     "pf_2": {
-     "ret_pct": 4.6,
-     "cagr_pct": 2.8,
-     "mdd_pct": -8.0,
-     "taken": 18,
+     "ret_pct": 6.8,
+     "cagr_pct": 4.1,
+     "mdd_pct": -6.1,
+     "taken": 17,
      "skipped": 0,
-     "avg_invested_pct": 53
+     "avg_invested_pct": 52
     },
     "pf_15": {
-     "ret_pct": 4.6,
-     "cagr_pct": 2.8,
-     "mdd_pct": -6.3,
-     "taken": 18,
-     "skipped": 0,
-     "avg_invested_pct": 46
-    },
-    "pf_conv": {
-     "ret_pct": 4.7,
-     "cagr_pct": 2.9,
-     "mdd_pct": -5.2,
-     "taken": 18,
+     "ret_pct": 6.2,
+     "cagr_pct": 3.8,
+     "mdd_pct": -4.9,
+     "taken": 17,
      "skipped": 0,
      "avg_invested_pct": 45
     },
-    "strong_share_pct": 72.2,
+    "pf_conv": {
+     "ret_pct": 5.8,
+     "cagr_pct": 3.5,
+     "mdd_pct": -4.3,
+     "taken": 17,
+     "skipped": 0,
+     "avg_invested_pct": 45
+    },
+    "strong_share_pct": 76.5,
     "strong_exp_r": 0.215,
-    "normal_exp_r": 0.093
+    "normal_exp_r": 0.369
    },
    "vix_hi": {
     "trades": 5,
@@ -14311,60 +14311,60 @@
     "normal_exp_r": 2.119
    },
    "rough": {
-    "trades": 28,
-    "win_rate": 42.9,
+    "trades": 27,
+    "win_rate": 44.4,
     "avg_win_r": 1.3,
-    "avg_loss_r": -0.79,
-    "expectancy_r": 0.107,
-    "profit_factor": 1.24,
-    "avg_days": 12.5,
-    "total_r": 3.0,
-    "equity_ret_pct": 2.8,
-    "mdd_pct": -6.0,
+    "avg_loss_r": -0.77,
+    "expectancy_r": 0.148,
+    "profit_factor": 1.34,
+    "avg_days": 12.7,
+    "total_r": 4.0,
+    "equity_ret_pct": 3.8,
+    "mdd_pct": -5.0,
     "best_r": 3.85,
     "worst_r": -1.02,
     "per_year": {
-     "2024": 12,
+     "2024": 11,
      "2025": 10,
      "2026": 6
     },
     "max_open": 4,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": 2.7,
-     "cagr_pct": 1.0,
-     "mdd_pct": -6.0,
-     "taken": 28,
+     "ret_pct": 3.8,
+     "cagr_pct": 1.3,
+     "mdd_pct": -5.0,
+     "taken": 27,
      "skipped": 0,
-     "avg_invested_pct": 32
+     "avg_invested_pct": 31
     },
     "pf_2": {
-     "ret_pct": 4.8,
-     "cagr_pct": 1.7,
-     "mdd_pct": -10.1,
-     "taken": 28,
+     "ret_pct": 7.0,
+     "cagr_pct": 2.4,
+     "mdd_pct": -8.2,
+     "taken": 27,
      "skipped": 0,
-     "avg_invested_pct": 51
+     "avg_invested_pct": 50
     },
     "pf_15": {
-     "ret_pct": 4.0,
-     "cagr_pct": 1.4,
-     "mdd_pct": -8.6,
-     "taken": 28,
-     "skipped": 0,
-     "avg_invested_pct": 45
-    },
-    "pf_conv": {
-     "ret_pct": 2.6,
-     "cagr_pct": 0.9,
-     "mdd_pct": -7.0,
-     "taken": 28,
+     "ret_pct": 5.6,
+     "cagr_pct": 1.9,
+     "mdd_pct": -7.2,
+     "taken": 27,
      "skipped": 0,
      "avg_invested_pct": 44
     },
-    "strong_share_pct": 67.9,
+    "pf_conv": {
+     "ret_pct": 3.6,
+     "cagr_pct": 1.3,
+     "mdd_pct": -7.0,
+     "taken": 27,
+     "skipped": 0,
+     "avg_invested_pct": 44
+    },
+    "strong_share_pct": 70.4,
     "strong_exp_r": 0.002,
-    "normal_exp_r": 0.328
+    "normal_exp_r": 0.496
    },
    "calm": {
     "trades": 163,
@@ -14424,60 +14424,60 @@
     "normal_exp_r": 0.354
    },
    "idx_dn": {
-    "trades": 8,
-    "win_rate": 50.0,
+    "trades": 7,
+    "win_rate": 57.1,
     "avg_win_r": 1.03,
-    "avg_loss_r": -0.94,
-    "expectancy_r": 0.044,
-    "profit_factor": 1.09,
-    "avg_days": 10.2,
-    "total_r": 0.4,
-    "equity_ret_pct": 0.3,
-    "mdd_pct": -3.0,
+    "avg_loss_r": -0.92,
+    "expectancy_r": 0.195,
+    "profit_factor": 1.49,
+    "avg_days": 11.0,
+    "total_r": 1.4,
+    "equity_ret_pct": 1.3,
+    "mdd_pct": -2.0,
     "best_r": 2.12,
     "worst_r": -1.02,
     "per_year": {
-     "2024": 4,
+     "2024": 3,
      "2025": 2,
      "2026": 2
     },
     "max_open": 1,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": 0.3,
-     "cagr_pct": 0.1,
-     "mdd_pct": -3.0,
-     "taken": 8,
+     "ret_pct": 1.3,
+     "cagr_pct": 0.5,
+     "mdd_pct": -2.0,
+     "taken": 7,
      "skipped": 0,
-     "avg_invested_pct": 18
+     "avg_invested_pct": 19
     },
     "pf_2": {
-     "ret_pct": 0.7,
-     "cagr_pct": 0.2,
-     "mdd_pct": -5.0,
-     "taken": 8,
+     "ret_pct": 2.8,
+     "cagr_pct": 1.0,
+     "mdd_pct": -3.0,
+     "taken": 7,
      "skipped": 0,
      "avg_invested_pct": 29
     },
     "pf_15": {
-     "ret_pct": 0.3,
-     "cagr_pct": 0.1,
-     "mdd_pct": -4.4,
-     "taken": 8,
+     "ret_pct": 1.9,
+     "cagr_pct": 0.7,
+     "mdd_pct": -3.0,
+     "taken": 7,
      "skipped": 0,
-     "avg_invested_pct": 26
+     "avg_invested_pct": 27
     },
     "pf_conv": {
-     "ret_pct": -0.5,
-     "cagr_pct": -0.2,
-     "mdd_pct": -3.6,
-     "taken": 8,
+     "ret_pct": 0.5,
+     "cagr_pct": 0.2,
+     "mdd_pct": -2.6,
+     "taken": 7,
      "skipped": 0,
-     "avg_invested_pct": 22
+     "avg_invested_pct": 23
     },
-    "strong_share_pct": 37.5,
+    "strong_share_pct": 42.9,
     "strong_exp_r": -0.376,
-    "normal_exp_r": 0.295
+    "normal_exp_r": 0.622
    },
    "hot": {
     "trades": 0
@@ -15111,61 +15111,61 @@
      "normal_exp_r": 0.025
     },
     "SK하이닉스": {
-     "trades": 15,
-     "win_rate": 53.3,
+     "trades": 14,
+     "win_rate": 57.1,
      "avg_win_r": 2.07,
-     "avg_loss_r": -0.66,
-     "expectancy_r": 0.798,
-     "profit_factor": 3.6,
-     "avg_days": 15.7,
-     "total_r": 12.0,
-     "equity_ret_pct": 12.4,
+     "avg_loss_r": -0.6,
+     "expectancy_r": 0.928,
+     "profit_factor": 4.62,
+     "avg_days": 16.5,
+     "total_r": 13.0,
+     "equity_ret_pct": 13.6,
      "mdd_pct": -2.4,
      "best_r": 4.99,
      "worst_r": -1.02,
      "per_year": {
       "2023": 2,
-      "2024": 7,
+      "2024": 6,
       "2025": 2,
       "2026": 4
      },
      "max_open": 1,
      "over4_pct": 0.0,
      "pf_1": {
-      "ret_pct": 12.4,
-      "cagr_pct": 4.7,
+      "ret_pct": 13.6,
+      "cagr_pct": 5.1,
       "mdd_pct": -2.4,
-      "taken": 15,
+      "taken": 14,
       "skipped": 0,
       "avg_invested_pct": 16
      },
      "pf_2": {
-      "ret_pct": 26.2,
-      "cagr_pct": 9.5,
+      "ret_pct": 28.8,
+      "cagr_pct": 10.3,
       "mdd_pct": -3.6,
-      "taken": 15,
+      "taken": 14,
       "skipped": 0,
       "avg_invested_pct": 28
      },
      "pf_15": {
-      "ret_pct": 19.1,
-      "cagr_pct": 7.0,
+      "ret_pct": 20.9,
+      "cagr_pct": 7.6,
       "mdd_pct": -3.5,
-      "taken": 15,
+      "taken": 14,
       "skipped": 0,
-      "avg_invested_pct": 23
+      "avg_invested_pct": 24
      },
      "pf_conv": {
-      "ret_pct": 24.7,
-      "cagr_pct": 9.0,
+      "ret_pct": 26.0,
+      "cagr_pct": 9.4,
       "mdd_pct": -3.6,
-      "taken": 15,
+      "taken": 14,
       "skipped": 0,
-      "avg_invested_pct": 26
+      "avg_invested_pct": 27
      },
-     "strong_share_pct": 86.7,
+     "strong_share_pct": 92.9,
      "strong_exp_r": 0.805,
-     "normal_exp_r": 0.754
+     "normal_exp_r": 2.521
     },
     "TSLA": {
      "trades": 9,
@@ -22829,61 +22829,61 @@
    ]
   },
   {
-   "trades": 44,
-   "win_rate": 36.4,
+   "trades": 45,
+   "win_rate": 35.6,
    "avg_win_r": 1.53,
-   "avg_loss_r": -0.7,
-   "expectancy_r": 0.109,
-   "profit_factor": 1.24,
-   "avg_days": 12.7,
-   "total_r": 4.8,
-   "equity_ret_pct": 4.6,
+   "avg_loss_r": -0.71,
+   "expectancy_r": 0.084,
+   "profit_factor": 1.18,
+   "avg_days": 12.6,
+   "total_r": 3.8,
+   "equity_ret_pct": 3.5,
    "mdd_pct": -11.4,
    "best_r": 3.62,
    "worst_r": -1.04,
    "per_year": {
     "2023": 2,
-    "2024": 6,
+    "2024": 7,
     "2025": 16,
     "2026": 20
    },
    "max_open": 4,
    "over4_pct": 0.0,
    "pf_1": {
-    "ret_pct": 4.3,
-    "cagr_pct": 1.5,
+    "ret_pct": 3.3,
+    "cagr_pct": 1.1,
     "mdd_pct": -11.5,
-    "taken": 44,
+    "taken": 45,
     "skipped": 0,
-    "avg_invested_pct": 29
+    "avg_invested_pct": 30
    },
    "pf_2": {
-    "ret_pct": 4.8,
-    "cagr_pct": 1.6,
+    "ret_pct": 2.7,
+    "cagr_pct": 0.9,
     "mdd_pct": -21.3,
-    "taken": 44,
+    "taken": 45,
     "skipped": 0,
-    "avg_invested_pct": 49
+    "avg_invested_pct": 51
    },
    "pf_15": {
-    "ret_pct": 5.4,
-    "cagr_pct": 1.8,
+    "ret_pct": 3.7,
+    "cagr_pct": 1.3,
     "mdd_pct": -16.7,
-    "taken": 44,
+    "taken": 45,
     "skipped": 0,
-    "avg_invested_pct": 42
+    "avg_invested_pct": 43
    },
    "pf_conv": {
-    "ret_pct": 4.3,
-    "cagr_pct": 1.5,
+    "ret_pct": 3.3,
+    "cagr_pct": 1.1,
     "mdd_pct": -11.5,
-    "taken": 44,
+    "taken": 45,
     "skipped": 0,
-    "avg_invested_pct": 29
+    "avg_invested_pct": 30
    },
    "strong_share_pct": 0.0,
    "strong_exp_r": 0.0,
-   "normal_exp_r": 0.109,
+   "normal_exp_r": 0.084,
    "key": "mine_nobrk",
    "name": "내 매매법 − 돌파 없음",
    "desc": "[비교] 내 신호 중 돌파 조건이 없던 것만",
@@ -22945,61 +22945,61 @@
     "normal_exp_r": 0.277
    },
    "kr": {
-    "trades": 16,
-    "win_rate": 18.8,
+    "trades": 17,
+    "win_rate": 17.6,
     "avg_win_r": 2.19,
-    "avg_loss_r": -0.73,
-    "expectancy_r": -0.185,
-    "profit_factor": 0.69,
-    "avg_days": 10.9,
-    "total_r": -3.0,
-    "equity_ret_pct": -3.0,
+    "avg_loss_r": -0.75,
+    "expectancy_r": -0.233,
+    "profit_factor": 0.62,
+    "avg_days": 10.5,
+    "total_r": -4.0,
+    "equity_ret_pct": -4.0,
     "mdd_pct": -7.6,
     "best_r": 3.15,
     "worst_r": -1.01,
     "per_year": {
      "2023": 1,
-     "2024": 2,
+     "2024": 3,
      "2025": 8,
      "2026": 5
     },
     "max_open": 2,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": -3.0,
-     "cagr_pct": -1.2,
+     "ret_pct": -4.0,
+     "cagr_pct": -1.6,
      "mdd_pct": -7.6,
-     "taken": 16,
+     "taken": 17,
      "skipped": 0,
      "avg_invested_pct": 18
     },
     "pf_2": {
-     "ret_pct": -7.7,
-     "cagr_pct": -3.1,
+     "ret_pct": -9.6,
+     "cagr_pct": -3.9,
      "mdd_pct": -14.7,
-     "taken": 16,
+     "taken": 17,
      "skipped": 0,
-     "avg_invested_pct": 32
+     "avg_invested_pct": 34
     },
     "pf_15": {
-     "ret_pct": -4.5,
-     "cagr_pct": -1.8,
+     "ret_pct": -6.0,
+     "cagr_pct": -2.4,
      "mdd_pct": -11.2,
-     "taken": 16,
+     "taken": 17,
      "skipped": 0,
-     "avg_invested_pct": 26
+     "avg_invested_pct": 27
     },
     "pf_conv": {
-     "ret_pct": -3.0,
-     "cagr_pct": -1.2,
+     "ret_pct": -4.0,
+     "cagr_pct": -1.6,
      "mdd_pct": -7.6,
-     "taken": 16,
+     "taken": 17,
      "skipped": 0,
      "avg_invested_pct": 18
     },
     "strong_share_pct": 0.0,
     "strong_exp_r": 0.0,
-    "normal_exp_r": -0.185
+    "normal_exp_r": -0.233
    },
    "vix_lo": {
     "trades": 37,
@@ -23059,60 +23059,60 @@
     "normal_exp_r": 0.135
    },
    "vix_mid": {
-    "trades": 4,
-    "win_rate": 25.0,
+    "trades": 5,
+    "win_rate": 20.0,
     "avg_win_r": 0.97,
-    "avg_loss_r": -0.55,
-    "expectancy_r": -0.171,
-    "profit_factor": 0.59,
-    "avg_days": 10.0,
-    "total_r": -0.7,
-    "equity_ret_pct": -0.7,
-    "mdd_pct": -1.6,
+    "avg_loss_r": -0.67,
+    "expectancy_r": -0.339,
+    "profit_factor": 0.37,
+    "avg_days": 9.0,
+    "total_r": -1.7,
+    "equity_ret_pct": -1.7,
+    "mdd_pct": -2.6,
     "best_r": 0.97,
     "worst_r": -1.03,
     "per_year": {
-     "2024": 2,
+     "2024": 3,
      "2025": 1,
      "2026": 1
     },
-    "max_open": 1,
+    "max_open": 2,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": -0.7,
-     "cagr_pct": -0.5,
-     "mdd_pct": -1.6,
-     "taken": 4,
+     "ret_pct": -1.7,
+     "cagr_pct": -1.1,
+     "mdd_pct": -2.7,
+     "taken": 5,
      "skipped": 0,
-     "avg_invested_pct": 19
+     "avg_invested_pct": 24
     },
     "pf_2": {
-     "ret_pct": -0.6,
-     "cagr_pct": -0.4,
-     "mdd_pct": -2.3,
-     "taken": 4,
+     "ret_pct": -2.6,
+     "cagr_pct": -1.8,
+     "mdd_pct": -4.3,
+     "taken": 5,
      "skipped": 0,
-     "avg_invested_pct": 29
+     "avg_invested_pct": 39
     },
     "pf_15": {
-     "ret_pct": -0.7,
-     "cagr_pct": -0.5,
-     "mdd_pct": -2.1,
-     "taken": 4,
+     "ret_pct": -2.2,
+     "cagr_pct": -1.5,
+     "mdd_pct": -3.7,
+     "taken": 5,
      "skipped": 0,
-     "avg_invested_pct": 26
+     "avg_invested_pct": 34
     },
     "pf_conv": {
-     "ret_pct": -0.7,
-     "cagr_pct": -0.5,
-     "mdd_pct": -1.6,
-     "taken": 4,
+     "ret_pct": -1.7,
+     "cagr_pct": -1.1,
+     "mdd_pct": -2.7,
+     "taken": 5,
      "skipped": 0,
-     "avg_invested_pct": 19
+     "avg_invested_pct": 24
     },
     "strong_share_pct": 0.0,
     "strong_exp_r": 0.0,
-    "normal_exp_r": -0.171
+    "normal_exp_r": -0.339
    },
    "vix_hi": {
     "trades": 3,
@@ -23170,60 +23170,60 @@
     "normal_exp_r": 0.163
    },
    "rough": {
-    "trades": 9,
-    "win_rate": 33.3,
+    "trades": 10,
+    "win_rate": 30.0,
     "avg_win_r": 1.82,
-    "avg_loss_r": -0.73,
-    "expectancy_r": 0.123,
-    "profit_factor": 1.25,
-    "avg_days": 15.0,
-    "total_r": 1.1,
-    "equity_ret_pct": 1.0,
-    "mdd_pct": -2.0,
+    "avg_loss_r": -0.77,
+    "expectancy_r": 0.01,
+    "profit_factor": 1.02,
+    "avg_days": 14.0,
+    "total_r": 0.1,
+    "equity_ret_pct": 0.0,
+    "mdd_pct": -2.6,
     "best_r": 2.51,
     "worst_r": -1.03,
     "per_year": {
-     "2024": 3,
+     "2024": 4,
      "2025": 3,
      "2026": 3
     },
     "max_open": 2,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": 1.0,
-     "cagr_pct": 0.7,
-     "mdd_pct": -2.0,
-     "taken": 9,
+     "ret_pct": -0.0,
+     "cagr_pct": -0.0,
+     "mdd_pct": -2.6,
+     "taken": 10,
      "skipped": 0,
-     "avg_invested_pct": 17
+     "avg_invested_pct": 20
     },
     "pf_2": {
-     "ret_pct": 2.0,
-     "cagr_pct": 1.3,
-     "mdd_pct": -4.0,
-     "taken": 9,
+     "ret_pct": -0.1,
+     "cagr_pct": -0.1,
+     "mdd_pct": -4.1,
+     "taken": 10,
      "skipped": 0,
-     "avg_invested_pct": 30
+     "avg_invested_pct": 35
     },
     "pf_15": {
-     "ret_pct": 1.8,
-     "cagr_pct": 1.2,
-     "mdd_pct": -3.0,
-     "taken": 9,
+     "ret_pct": 0.2,
+     "cagr_pct": 0.2,
+     "mdd_pct": -3.6,
+     "taken": 10,
      "skipped": 0,
-     "avg_invested_pct": 25
+     "avg_invested_pct": 29
     },
     "pf_conv": {
-     "ret_pct": 1.0,
-     "cagr_pct": 0.7,
-     "mdd_pct": -2.0,
-     "taken": 9,
+     "ret_pct": -0.0,
+     "cagr_pct": -0.0,
+     "mdd_pct": -2.6,
+     "taken": 10,
      "skipped": 0,
-     "avg_invested_pct": 17
+     "avg_invested_pct": 20
     },
     "strong_share_pct": 0.0,
     "strong_exp_r": 0.0,
-    "normal_exp_r": 0.123
+    "normal_exp_r": 0.01
    },
    "calm": {
     "trades": 35,
@@ -23283,60 +23283,60 @@
     "normal_exp_r": 0.106
    },
    "idx_dn": {
-    "trades": 5,
-    "win_rate": 60.0,
+    "trades": 6,
+    "win_rate": 50.0,
     "avg_win_r": 1.82,
-    "avg_loss_r": -0.62,
-    "expectancy_r": 0.846,
-    "profit_factor": 4.42,
-    "avg_days": 22.8,
-    "total_r": 4.2,
-    "equity_ret_pct": 4.3,
-    "mdd_pct": -0.7,
+    "avg_loss_r": -0.75,
+    "expectancy_r": 0.537,
+    "profit_factor": 2.43,
+    "avg_days": 19.8,
+    "total_r": 3.2,
+    "equity_ret_pct": 3.2,
+    "mdd_pct": -1.6,
     "best_r": 2.51,
-    "worst_r": -0.68,
+    "worst_r": -1.01,
     "per_year": {
-     "2024": 2,
+     "2024": 3,
      "2025": 2,
      "2026": 1
     },
-    "max_open": 1,
+    "max_open": 2,
     "over4_pct": 0.0,
     "pf_1": {
-     "ret_pct": 4.3,
-     "cagr_pct": 2.8,
-     "mdd_pct": -0.7,
-     "taken": 5,
+     "ret_pct": 3.2,
+     "cagr_pct": 2.1,
+     "mdd_pct": -1.6,
+     "taken": 6,
      "skipped": 0,
-     "avg_invested_pct": 16
+     "avg_invested_pct": 18
     },
     "pf_2": {
-     "ret_pct": 7.7,
-     "cagr_pct": 5.0,
-     "mdd_pct": -1.4,
-     "taken": 5,
+     "ret_pct": 5.5,
+     "cagr_pct": 3.6,
+     "mdd_pct": -2.9,
+     "taken": 6,
+     "skipped": 0,
+     "avg_invested_pct": 33
+    },
+    "pf_15": {
+     "ret_pct": 4.8,
+     "cagr_pct": 3.1,
+     "mdd_pct": -2.4,
+     "taken": 6,
      "skipped": 0,
      "avg_invested_pct": 28
     },
-    "pf_15": {
-     "ret_pct": 6.4,
-     "cagr_pct": 4.2,
-     "mdd_pct": -1.0,
-     "taken": 5,
-     "skipped": 0,
-     "avg_invested_pct": 24
-    },
     "pf_conv": {
-     "ret_pct": 4.3,
-     "cagr_pct": 2.8,
-     "mdd_pct": -0.7,
-     "taken": 5,
+     "ret_pct": 3.2,
+     "cagr_pct": 2.1,
+     "mdd_pct": -1.6,
+     "taken": 6,
      "skipped": 0,
-     "avg_invested_pct": 16
+     "avg_invested_pct": 18
     },
     "strong_share_pct": 0.0,
     "strong_exp_r": 0.0,
-    "normal_exp_r": 0.846
+    "normal_exp_r": 0.537
    },
    "hot": {
     "trades": 0
@@ -23895,59 +23895,60 @@
      "normal_exp_r": 0.103
     },
     "SK하이닉스": {
-     "trades": 3,
-     "win_rate": 33.3,
+     "trades": 4,
+     "win_rate": 25.0,
      "avg_win_r": 3.15,
-     "avg_loss_r": -0.85,
-     "expectancy_r": 0.484,
-     "profit_factor": 1.86,
-     "avg_days": 14.3,
-     "total_r": 1.5,
-     "equity_ret_pct": 1.4,
-     "mdd_pct": -1.0,
+     "avg_loss_r": -0.9,
+     "expectancy_r": 0.11,
+     "profit_factor": 1.16,
+     "avg_days": 12.0,
+     "total_r": 0.4,
+     "equity_ret_pct": 0.4,
+     "mdd_pct": -1.7,
      "best_r": 3.15,
      "worst_r": -1.01,
      "per_year": {
+      "2024": 1,
       "2025": 2,
       "2026": 1
      },
      "max_open": 1,
      "over4_pct": 0.0,
      "pf_1": {
-      "ret_pct": 1.4,
-      "cagr_pct": 1.2,
-      "mdd_pct": -1.0,
-      "taken": 3,
+      "ret_pct": 0.4,
+      "cagr_pct": 0.3,
+      "mdd_pct": -1.7,
+      "taken": 4,
       "skipped": 0,
       "avg_invested_pct": 14
      },
      "pf_2": {
-      "ret_pct": 2.0,
-      "cagr_pct": 1.8,
-      "mdd_pct": -2.0,
-      "taken": 3,
+      "ret_pct": -0.0,
+      "cagr_pct": -0.0,
+      "mdd_pct": -3.4,
+      "taken": 4,
       "skipped": 0,
       "avg_invested_pct": 27
      },
      "pf_15": {
-      "ret_pct": 2.1,
-      "cagr_pct": 1.8,
-      "mdd_pct": -1.5,
-      "taken": 3,
+      "ret_pct": 0.5,
+      "cagr_pct": 0.4,
+      "mdd_pct": -2.5,
+      "taken": 4,
       "skipped": 0,
       "avg_invested_pct": 21
      },
      "pf_conv": {
-      "ret_pct": 1.4,
-      "cagr_pct": 1.2,
-      "mdd_pct": -1.0,
-      "taken": 3,
+      "ret_pct": 0.4,
+      "cagr_pct": 0.3,
+      "mdd_pct": -1.7,
+      "taken": 4,
       "skipped": 0,
       "avg_invested_pct": 14
      },
      "strong_share_pct": 0.0,
      "strong_exp_r": 0.0,
-     "normal_exp_r": 0.484
+     "normal_exp_r": 0.11
     },
     "TSLA": {
      "trades": 6,
