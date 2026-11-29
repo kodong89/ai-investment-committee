@@ -25,11 +25,23 @@ function sessionInfo(F, T) {
   if (!T?.date || T.date !== `${p.year}-${p.month}-${p.day}` || m < 0 || m >= 390) return null; // 장 마감 후·휴장이면 확정치
   return { m, kr };
 }
+// 거래량 읽는 법: 20일 평균 대비 배수 → 적음·보통·많음
+function volLabel(x) { return x == null ? "" : x < 0.7 ? "적음" : x < 1.2 ? "보통" : x < 2 ? "많음" : "매우 많음(급증)"; }
+// 미국 조기 폐장일(반일장): 추수감사절 다음 금요일, 12/24, 7/3 → 거래량이 원래 적은 날
+function halfDay(F, T) {
+  if (isKR(F) || !T?.date) return null;
+  const d = new Date(T.date + "T12:00:00Z"), m = d.getUTCMonth() + 1, day = d.getUTCDate(), w = d.getUTCDay();
+  if (m === 11 && w === 5 && day >= 23 && day <= 29) return "추수감사절 다음 날 반일장";
+  if (m === 12 && day === 24 && w >= 1 && w <= 5) return "크리스마스 이브 반일장";
+  if (m === 7 && day === 3 && w >= 1 && w <= 5) return "독립기념일 전날 반일장";
+  return null;
+}
 function volRule(F, T) {
   const v = num(T.volume_recent), a = num(T.avg_volume_20);
   if (!v || !a) return null;
+  const hd = halfDay(F, T); if (hd) return { v: null, n: `${hd}이라 거래량 판단 보류` };
   const s = sessionInfo(F, T);
-  if (!s) return { v: v >= a * 1.2, n: `거래량 ${(v / a).toFixed(1)}배` };
+  if (!s) return { v: v >= a * 1.2, n: `거래량 ${(v / a).toFixed(1)}배 · ${volLabel(v / a)}` };
   if (s.m < 30) return { v: null, n: "장 시작 30분 이내 · 판단 보류" };
   const f = num(VC?.markets?.[s.kr ? "kr" : "us"]?.profile_cum_frac?.[String(Math.min(390, Math.floor(s.m / 5) * 5))]);
   if (!f) return { v: null, n: "장중 · 거래량 분포 자료 없음 · 판단 보류" };
@@ -362,6 +374,7 @@ ${FUND}`, { search: true, label: "펀더멘털 수집" });
 ${TECH}`, { search: true, label: "기술적 지표 수집" });
   } catch (e) { if (/한도를 다 썼/.test(e.message) || e.status === 401 || e.status === 403) throw e; }
   const F = f.data, T = t.data, sources = [...f.sources, ...t.sources];
+  { const hd = halfDay(f.data, T); if (hd) T.volume_note = `${T.date}은 ${hd}(조기 폐장)이라 거래량이 원래 평소의 절반 수준. 이날 거래량으로 돌파·수급을 판단하지 말 것`; }
   T._src = t.computed ? `일봉으로 직접 계산 · ${CT.source} · ${CT.date}` : (cfg.worker ? "계산 서버 연결 실패 → AI 검색값(부정확할 수 있음)" : "AI 검색값(부정확할 수 있음)");
   const miss = [...KEYF.filter(k => isEmpty(F[k])), ...KEYT.filter(k => isEmpty(T[k]))];
   if (miss.length >= 4) {
@@ -426,7 +439,7 @@ const RULES = `규칙:
 function ctxBlock(tk, S, M, P) {
   return `종목: ${tk}
 펀더멘털: ${JSON.stringify(S.F)}
-기술적 지표: ${JSON.stringify(S.T)}
+기술적 지표: ${JSON.stringify(S.T, (k, v) => k === "series" ? undefined : v)}
 시장 국면: ${JSON.stringify({ ...M, sources: undefined })}
 코드가 계산한 매매 계획: ${P ? JSON.stringify({ 진입: r2(P.entry), 손절: r2(P.stop), 손절폭_pct: r2(P.riskPct * 100), 목표_저항선: r2(P.target), 먼_저항: r2(P.far), 손익비: r2(P.rr), ATR_pct: r2(P.atrPct * 100), 돌파_대기_저항: r2(P.breakout) }) : "계산 불가"}
 ${userCtx()}`;
@@ -585,7 +598,7 @@ function renderExtra() {
     <tr class="${P.useSup ? "pick" : ""}"><td>지지선${P.base ? " " + f(P.base) : ""} − 0.5 ATR</td><td class="r">${f(P.supStop)}</td><td class="r">${P.supStop ? "-" + pct((P.entry - P.supStop) / P.entry) : "—"}</td></tr></tbody></table>
     <p class="tag">더 가까운 쪽(손실이 작은 쪽)을 씁니다. 권장 비중 = 허용 손실 ${P.acct}% ÷ 손절폭, 종목당 최대 ${P.cap ?? 25}%. 집중 투자는 갭 하락 시 손절가보다 더 잃을 수 있어요. 저항선이 없으면 목표는 손절폭의 2배(2R)입니다. 목표가는 손익비 계산용 참고값이고, 실제 청산은 EMA20 종가 이탈 때 한 번에 합니다(10년 백테스트: 2R 절반 익절보다 거래당 기대값 +0.59R → +0.98R). 현재가에서 ATR 1개 이내의 저항은 목표가 아니라 돌파해야 할 벽으로 보고, 그 위 다음 저항을 목표로 씁니다.</p>`]);
   const items = [["PER", fmt(num(F.per), "배")], ["PEG", fmt(num(F.peg))], ["ROE", fmt(num(F.roe_pct), "%")], ["매출 성장", fmt(num(F.revenue_growth_pct), "%")], ["EPS 성장", fmt(num(F.eps_growth_pct), "%")],
-    ["EMA 10/20", `${fmt(num(T.ema10))} / ${fmt(num(T.ema20))}`], ["EMA 50/200", `${fmt(num(T.ema50))} / ${fmt(num(T.ema200))}`], ["CCI(20)", fmt(num(T.cci20))], ["ADX(14)", fmt(num(T.adx14))], ["거래량/20일 평균", (num(T.volume_recent) && num(T.avg_volume_20)) ? (num(T.volume_recent) / num(T.avg_volume_20)).toFixed(2) + "배" : "—"], ["위쪽 매물대", fmt(num(T.overhead_poc))], ["ATR", fmt(num(T.atr14))], ["3개월 수익률", fmt(num(T.return_3m_pct), "%")], ["지수 3개월", fmt(num(T.index_return_3m_pct), "%")]];
+    ["EMA 10/20", `${fmt(num(T.ema10))} / ${fmt(num(T.ema20))}`], ["EMA 50/200", `${fmt(num(T.ema50))} / ${fmt(num(T.ema200))}`], ["CCI(20)", fmt(num(T.cci20))], ["ADX(14)", fmt(num(T.adx14))], ["거래량/20일 평균", (num(T.volume_recent) && num(T.avg_volume_20)) ? (x => `${x.toFixed(2)}배 · ${volLabel(x)}${halfDay(S.F, T) ? ` (${halfDay(S.F, T)})` : ""}`)(num(T.volume_recent) / num(T.avg_volume_20)) : "—"], ["위쪽 매물대", fmt(num(T.overhead_poc))], ["ATR", fmt(num(T.atr14))], ["3개월 수익률", fmt(num(T.return_3m_pct), "%")], ["지수 3개월", fmt(num(T.index_return_3m_pct), "%")]];
   sec.push(["종목 데이터 · 출처", `<p class="tag" style="margin:0 0 6px">차트 지표: ${esc(T._src || "AI 검색값")}</p><dl class="kv">${items.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
     <ul class="w">${(F.news || []).slice(0, 3).map(n => `<li>${esc(n)}</li>`).join("")}</ul>
     
