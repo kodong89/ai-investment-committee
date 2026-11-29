@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T03:30:26Z",
+ "updated": "2026-11-29T03:49:49Z",
  "source": "Yahoo Finance 일봉 종가로 코드가 직접 계산",
  "indices": [
   {
@@ -83,11 +83,11 @@
    "chg_1d_pct": 8.13
   }
  ],
- "regime_us": "하락장",
+ "regime_us": "조정장",
  "regime_kr": "하락장",
  "vix": 23.81,
  "us10y": 4.94,
- "usdkrw": 1343.53,
+ "usdkrw": 1333.9,
  "dxy": "상승",
  "dxy_value": 104.01,
  "futures": [
@@ -209,15 +209,15 @@
    {
     "k": "krw",
     "label": "원달러 환율 (20일)",
-    "value": "1,344원 (+0.4%)",
+    "value": "1,334원 (+0.6%)",
     "signal": "flat",
     "note": "원화 급약세는 외국인 매도 압력"
    },
    {
     "k": "us_lead",
     "label": "미국 시장 영향",
-    "value": "하락장",
-    "signal": "down",
+    "value": "조정장",
+    "signal": "flat",
     "note": "한국 증시는 미국 흐름을 따라가는 경향"
    },
    {
@@ -238,8 +238,8 @@
   },
   "kr": {
    "up": 1,
-   "down": 6,
-   "flat": 1,
+   "down": 5,
+   "flat": 2,
    "lean": "하락 근거 우세"
   }
  },
@@ -334,7 +334,7 @@
    {
     "k": "krw3",
     "label": "원달러 최근 3일",
-    "value": "+0.2%",
+    "value": "-0.7%",
     "signal": "flat",
     "note": "원화 강세 전환은 외국인 복귀 신호"
    }
