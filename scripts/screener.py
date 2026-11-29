@@ -27,7 +27,7 @@ NOT_STOCK = re.compile(r"(KODEX|TIGER|KBSTAR|RISE|ARIRANG|HANARO|KOSEF|ACE |SOL 
 
 
 def num(s):
-    s = re.sub(r"<[^>]+>|,|\s|%", "", str(s or ""))
+    s = re.sub(r"<[^>]+>", "", str(s or "")); s = re.sub(r"[^\d.\-]", "", s)
     try:
         return float(s)
     except ValueError:
@@ -72,54 +72,42 @@ def us_universe():
     return out
 
 
+NM = "https://m.stock.naver.com/api"
+
+
+def jget(url):
+    for _ in range(2):
+        try:
+            return requests.get(url, headers=UA, timeout=20).json()
+        except Exception:
+            time.sleep(1)
+    return {}
+
+
 def kr_universe():
+    """네이버 모바일 API: 시가총액 상위(코스피 200, 코스닥 150) + 업종(79개)"""
     out = {}
-    for sosok, pages, suf in ((0, 4, ".KS"), (1, 3, ".KQ")):
-        for p in range(1, pages + 1):
-            h = get(f"https://finance.naver.com/sise/sise_market_sum.naver?sosok={sosok}&page={p}", "euc-kr")
-            if p == 1:
-                print("네이버 시총 페이지", sosok, len(h), "tltle", h.count("tltle"))
-            for row in h.split("<tr")[1:]:
-                m = re.search(r'code=(\d{6})[^>]*>([^<]+)</a>', row) if "tltle" in row else None
-                if not m or NOT_STOCK.search(m.group(2).strip()):
+    for mk, suf, take in (("KOSPI", ".KS", 200), ("KOSDAQ", ".KQ", 150)):
+        got = 0
+        for p in (1, 2, 3):
+            for it in jget(f"{NM}/stocks/marketValue/{mk}?page={p}&pageSize=100").get("stocks", []):
+                code, name = it.get("itemCode"), it.get("stockName", "")
+                if got >= take or not code or NOT_STOCK.search(name) or it.get("stockEndType") not in (None, "stock"):
                     continue
-                tds = re.findall(r'<td class="number">(.*?)</td>', row, re.S)
-                out[m.group(1) + suf] = {"name": m.group(2).strip(), "code": m.group(1),
-                                         "per": num(tds[8]) if len(tds) > 9 else None, "roe": num(tds[9]) if len(tds) > 9 else None, "sector": ""}
-            time.sleep(0.2)
-    if len(out) < 100:  # 모바일 API로 대체
-        for mk, suf, pages in (("KOSPI", ".KS", 2), ("KOSDAQ", ".KQ", 2)):
-            for p in range(1, pages + 1):
-                try:
-                    j = requests.get(f"https://m.stock.naver.com/api/stocks/marketValue/{mk}?page={p}&pageSize=100", headers=UA, timeout=20).json()
-                except Exception as e:
-                    print("모바일 API 실패", mk, e); continue
-                for it in j.get("stocks", []):
-                    code, name = it.get("itemCode"), it.get("stockName", "")
-                    if not code or NOT_STOCK.search(name) or it.get("stockEndType") not in (None, "stock"):
-                        continue
-                    out.setdefault(code + suf, {"name": name, "code": code, "per": None, "roe": None, "sector": ""})
-        out = dict(list(out.items())[:350])
-        print("모바일 API로", len(out), "종목")
-    # 업종 (네이버 업종 분류)
-    try:
-        h = get("https://finance.naver.com/sise/sise_group.naver?type=upjong", "euc-kr")
-        groups = re.findall(r'sise_group_detail\.naver\?type=upjong&(?:amp;)?no=(\d+)"[^>]*>([^<]+)</a>', h)
-        print("업종 페이지", len(h))
-        code2t = {v["code"]: k for k, v in out.items()}
-        for no, gname in groups:
-            d = get(f"https://finance.naver.com/sise/sise_group_detail.naver?type=upjong&no={no}", "euc-kr")
-            for code in set(re.findall(r'/item/main\.naver\?code=(\d{6})', d)):
-                if code in code2t:
-                    out[code2t[code]]["sector"] = gname.strip()
-            time.sleep(0.15)
-        print("한국 업종", len(groups), "개, 업종 매칭", sum(1 for v in out.values() if v["sector"]))
-    except Exception as e:
-        print("업종 실패", e)
+                out[code + suf] = {"name": name, "code": code, "sector": ""}; got += 1
+    code2t = {v["code"]: k for k, v in out.items()}
+    groups = jget(f"{NM}/stocks/industry?page=1&pageSize=100").get("groups", [])
+    for g in groups:
+        for it in jget(f"{NM}/stocks/industry/{g['no']}?page=1&pageSize=300").get("stocks", []):
+            t = code2t.get(it.get("itemCode"))
+            if t:
+                out[t]["sector"] = g["name"]
+        time.sleep(0.1)
+    print("한국 종목", len(out), "업종", len(groups), "업종 매칭", sum(1 for v in out.values() if v["sector"]))
     if len(out) < 50:
         for t, nm, m, g in B.UNIVERSES["vol"]["list"] + B.UNIVERSES["bigtech"]["list"]:
             if m == "kr":
-                out.setdefault(t, {"name": nm, "code": t[:6], "per": None, "roe": None, "sector": ""})
+                out.setdefault(t, {"name": nm, "code": t[:6], "sector": ""})
     return out
 
 
@@ -219,28 +207,38 @@ def fnum(f, k):
 
 
 def naver_item(code):
-    """한국: PBR, 목표주가, 투자의견, 기관·외국인 순매매(최근 20일)"""
+    """한국: PER·PBR·추정 PER, 목표주가·투자의견(컨센서스), 기관·외국인 20일 순매수, 매출·영업이익 성장(추정치 포함)"""
     out = {}
-    h = get(f"https://finance.naver.com/item/main.naver?code={code}", "euc-kr")
-    m = re.search(r'id="_pbr">([\d.,]+)<', h); out["pbr"] = num(m.group(1)) if m else None
-    m = re.search(r'목표주가</th>\s*<td>(.*?)</td>', h, re.S)
-    if m:
-        ems = [num(x) for x in re.findall(r'<em>([\d.,]+)</em>', m.group(1))]
-        out["target"] = ems[-1] if ems and ems[-1] and ems[-1] > 100 else None
-        op = re.search(r'(강력매수|매수|중립|매도)', m.group(1)); out["opinion"] = op.group(1) if op else None
-    f = get(f"https://finance.naver.com/item/frgn.naver?code={code}", "euc-kr")
-    inst = frgn = vol = 0.0; days = []
-    for row in f.split("<tr")[1:]:
-        cells = [re.sub(r"<[^>]+>|\s", "", x) for x in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
-        if len(cells) >= 9 and re.match(r"\d{4}\.\d{2}\.\d{2}", cells[0]):
-            a, b2, vv = num(cells[5]), num(cells[6]), num(cells[4])
-            if a is not None and b2 is not None and vv:
-                days.append((a, b2, vv))
-    days = days[:20]
-    if days:
-        inst = sum(x[0] for x in days); frgn = sum(x[1] for x in days); vol = sum(x[2] for x in days)
-        five = sum(x[0] + x[1] for x in days[:5])
-        out.update({"flow20": round((inst + frgn) / vol * 100, 1) if vol else None, "inst20": inst, "frgn20": frgn, "flow5_pos": five > 0, "flow_days": len(days)})
+    j = jget(f"{NM}/stock/{code}/integration")
+    for it in j.get("totalInfos") or []:
+        if it.get("code") in ("per", "pbr", "cnsPer"):
+            out[it["code"]] = num(it.get("value"))
+    c = j.get("consensusInfo") or {}
+    out["target"] = num(c.get("priceTargetMean")); rm = num(c.get("recommMean"))
+    out["opinion"] = None if rm is None else "매수" if rm >= 3.5 else "중립" if rm >= 2.5 else "매도"
+    tr = jget(f"{NM}/stock/{code}/trend?pageSize=20")
+    if isinstance(tr, list) and tr:
+        fo = [num(x.get("foreignerPureBuyQuant")) or 0 for x in tr]; og = [num(x.get("organPureBuyQuant")) or 0 for x in tr]
+        vol = sum(num(x.get("accumulatedTradingVolume")) or 0 for x in tr)
+        out.update({"flow20": round((sum(fo) + sum(og)) / vol * 100, 1) if vol else None, "frgn20": sum(fo), "inst20": sum(og),
+                    "flow5_pos": sum(fo[:5]) + sum(og[:5]) > 0, "flow_days": len(tr)})
+    fin = (jget(f"{NM}/stock/{code}/finance/annual").get("financeInfo") or {})
+    keys = [(k["key"], k.get("isConsensus") == "Y") for k in fin.get("trTitleList", [])]
+    rows = {r.get("title", ""): r.get("columns", {}) for r in fin.get("rowList", [])}
+    def growth(title):
+        col = rows.get(title) or {}
+        vals = [(k, e, num((col.get(k) or {}).get("value"))) for k, e in keys]
+        vals = [v for v in vals if v[2] is not None]
+        if len(vals) < 2:
+            return None
+        a, b2 = vals[-2][2], vals[-1][2]  # 최근 실적 → 다음 해(추정치 있으면 추정치)
+        return (b2 / a - 1) if a and a > 0 else None
+    out["rev_growth"], out["op_growth"] = growth("매출액"), growth("영업이익")
+    roe_row = next((v for k, v in rows.items() if "ROE" in k), None)
+    if roe_row:
+        act = [num((roe_row.get(k) or {}).get("value")) for k, e in keys if not e]
+        act = [v for v in act if v is not None]
+        out["roe"] = act[-1] / 100 if act else None
     return out
 
 
@@ -252,9 +250,11 @@ def enrich(x, mkt, meta):
           "rec": fnum(f, "recommendationMean"), "opinion": None, "earn_ts": fnum(f, "earningsTimestamp") or fnum(f, "earningsTimestampStart")}
     if mkt == "kr":
         nv = naver_item(meta["code"])
-        fx["roe"] = meta.get("roe") / 100 if meta.get("roe") is not None else fx["roe"]
-        fx["per"] = meta.get("per"); fx["pbr"] = nv.get("pbr") or fx["pbr"]
+        fx["per"], fx["fpe"] = nv.get("per"), nv.get("cnsPer")
+        fx["pbr"] = nv.get("pbr") or fx["pbr"]; fx["roe"] = nv.get("roe") if nv.get("roe") is not None else fx["roe"]
         fx["target"] = nv.get("target") or fx["target"]; fx["opinion"] = nv.get("opinion")
+        if nv.get("rev_growth") is not None: fx["rev_growth"] = nv["rev_growth"]
+        if nv.get("op_growth") is not None: fx["eps_growth"] = nv["op_growth"]
         for k in ("flow20", "inst20", "frgn20", "flow5_pos"):
             x[k] = nv.get(k)
     else:
@@ -329,7 +329,7 @@ def p_value(x, mkt):
         s += 7 if fpe and 0 < fpe < 15 else 5 if fpe and 0 < fpe < 25 else 2 if fpe and 0 < fpe < 40 else 0
         s += 3 if ev and 0 < ev < 12 else 1 if ev and 0 < ev < 20 else 0
     else:
-        per, pbr = fx.get("per"), fx.get("pbr")
+        per, pbr = fx.get("fpe") or fx.get("per"), fx.get("pbr")
         s += 9 if per and 0 < per < 10 else 6 if per and 0 < per < 15 else 3 if per and 0 < per < 25 else 0
         s += 8 if pbr and 0 < pbr < 1 else 5 if pbr and 0 < pbr < 1.5 else 2 if pbr and 0 < pbr < 3 else 0
         s += 3 if fx.get("roe") and fx["roe"] >= 0.10 else 0

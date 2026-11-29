@@ -39,13 +39,13 @@ function card(x, i, m, mode) {
     lines.push(`<b>촉매</b> ${(x.catalysts || []).map(esc).join(" · ") || "확인된 일정 없음"}`);
     lines.push(`<b>계획</b> 손절 ${money(x.stop, m)} · ${x.blue_sky ? "신고가권(위 저항 없음)" : `목표 ${money(x.target, m)} · 손익비 ${x.rr}`} · EMA20 ${money(x.ema20, m)} 이탈 시 청산`);
   } else {
-    const val = m === "kr" ? [f.per != null ? `PER ${f.per}` : "", f.pbr != null ? `PBR ${f.pbr}` : ""] : [f.peg != null ? `PEG ${f.peg}` : "", f.fpe != null ? `선행 PER ${f.fpe}` : "", f.ev_ebitda != null ? `EV/EBITDA ${f.ev_ebitda}` : ""];
+    const val = m === "kr" ? [f.per != null ? `PER ${f.per}` : "", f.fpe != null ? `추정 PER ${f.fpe}` : "", f.pbr != null ? `PBR ${f.pbr}` : ""] : [f.peg != null ? `PEG ${f.peg}` : "", f.fpe != null ? `선행 PER ${f.fpe}` : "", f.ev_ebitda != null ? `EV/EBITDA ${f.ev_ebitda}` : ""];
     if (x.upside != null) val.push(`목표가 ${sg(x.upside)}`);
     lines.push(`<b>밸류</b> ${val.filter(Boolean).join(" · ") || "—"}`);
     const c = x.cycle;
     lines.push(`<b>업황</b> ${c ? `${esc(x.cycle_name)} <b>${esc(c.label)}</b> · 업종 200일선 위 ${c.breadth}% (40일 전보다 ${sg(c.breadth_chg, "%p")}) · 업종 3개월 ${sg(c.med_r63)}` : "업종 자료 없음"}`);
   }
-  lines.push(`<b>재무</b> ${[f.rev_growth != null ? `매출 ${sg(f.rev_growth)}` : "", f.eps_growth != null ? `이익 ${sg(f.eps_growth)}` : "", f.roe != null ? `ROE ${f.roe}%` : "", f.margin != null ? `순이익률 ${f.margin}%` : ""].filter(Boolean).join(" · ") || "—"}`);
+  lines.push(`<b>재무</b> ${[f.rev_growth != null ? `매출${m === "kr" ? "(올해 추정)" : ""} ${sg(f.rev_growth)}` : "", f.eps_growth != null ? `${m === "kr" ? "영업이익" : "이익"} ${sg(f.eps_growth)}` : "", f.roe != null ? `ROE ${f.roe}%` : "", f.margin != null ? `순이익률 ${f.margin}%` : ""].filter(Boolean).join(" · ") || "—"}`);
   const warn = (x.catalysts || []).some(c => c.includes("⚠"));
   const cat = CAT[`${m}:${x.ticker}`];
   return `<button type="button" class="fc" data-t="${esc(m === "kr" ? x.code : x.ticker)}">
