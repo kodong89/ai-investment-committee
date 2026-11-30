@@ -1,14 +1,14 @@
 {
- "updated": "2026-11-30T23:26:14Z",
+ "updated": "2026-11-30T23:28:19Z",
  "groups": {
   "기존 종목": {
    "symbols": 37,
    "by_pattern": {
     "돌파": {
-     "plans": 668,
+     "plans": 667,
      "CLOSED": 59,
-     "MISSED": 301,
-     "CANCELLED": 308,
+     "MISSED": 299,
+     "CANCELLED": 309,
      "entry_rate": 8.8,
      "trades": {
       "n": 59,
@@ -40,11 +40,11 @@
      }
     },
     "눌림": {
-     "plans": 385,
+     "plans": 386,
      "CLOSED": 114,
-     "MISSED": 98,
+     "MISSED": 99,
      "CANCELLED": 173,
-     "entry_rate": 29.6,
+     "entry_rate": 29.5,
      "trades": {
       "n": 114,
       "win": 32.5,
@@ -76,57 +76,58 @@
      }
     },
     "상승초기": {
-     "plans": 18,
-     "CLOSED": 3,
+     "plans": 19,
+     "CLOSED": 4,
      "MISSED": 5,
      "CANCELLED": 10,
-     "entry_rate": 16.7,
+     "entry_rate": 21.1,
      "trades": {
-      "n": 3,
-      "win": 33.3,
+      "n": 4,
+      "win": 25.0,
       "avg_win": 0.14,
-      "avg_loss": -0.29,
-      "exp": -0.148,
-      "pf": 0.24,
-      "days": 9.3,
-      "ret_avg": -0.61
+      "avg_loss": -0.38,
+      "exp": -0.248,
+      "pf": 0.13,
+      "days": 8.8,
+      "ret_avg": -1.34
      },
      "account": {
-      "ret_pct": -0.3,
-      "cagr_pct": -0.0,
-      "mdd_pct": -0.6,
-      "taken": 3,
+      "ret_pct": -1.1,
+      "cagr_pct": -0.1,
+      "mdd_pct": -1.4,
+      "taken": 4,
       "skipped": 0,
       "yearly": {
        "2018": -0.3,
        "2020": -0.3,
+       "2021": -0.8,
        "2026": 0.3
       }
      }
     }
    },
    "all_trades": {
-    "n": 176,
-    "win": 35.2,
+    "n": 177,
+    "win": 35.0,
     "avg_win": 2.25,
     "avg_loss": -0.69,
-    "exp": 0.345,
-    "pf": 1.77,
-    "days": 13.0,
-    "ret_avg": 2.46
+    "exp": 0.34,
+    "pf": 1.76,
+    "days": 12.9,
+    "ret_avg": 2.42
    },
    "account_all": {
-    "ret_pct": 145.1,
-    "cagr_pct": 10.7,
+    "ret_pct": 143.2,
+    "cagr_pct": 10.6,
     "mdd_pct": -15.7,
-    "taken": 166,
+    "taken": 167,
     "skipped": 10,
     "yearly": {
      "2017": -1.5,
      "2018": -7.2,
      "2019": -6.2,
      "2020": 15.2,
-     "2021": 31.2,
+     "2021": 30.2,
      "2022": 3.7,
      "2023": 34.5,
      "2024": 27.7,
@@ -139,7 +140,7 @@
     "cagr_pct": 28.0,
     "mdd_pct": -11.1,
     "taken": 293,
-    "skipped": 314,
+    "skipped": 313,
     "yearly": {
      "2017": -0.6,
      "2018": 28.8,
@@ -154,14 +155,14 @@
     }
    },
    "base_trades": {
-    "n": 607,
-    "win": 40.7,
+    "n": 606,
+    "win": 40.8,
     "avg_win": 2.74,
     "avg_loss": -0.75,
-    "exp": 0.669,
-    "pf": 2.5,
+    "exp": 0.671,
+    "pf": 2.51,
     "days": 17.1,
-    "ret_avg": 4.28
+    "ret_avg": 4.3
    },
    "by_year": {
     "2017": {
@@ -205,14 +206,14 @@
      "ret_avg": 7.12
     },
     "2021": {
-     "n": 28,
-     "win": 32.1,
+     "n": 29,
+     "win": 31.0,
      "avg_win": 2.07,
      "avg_loss": -0.59,
-     "exp": 0.264,
-     "pf": 1.66,
-     "days": 11.8,
-     "ret_avg": 1.89
+     "exp": 0.236,
+     "pf": 1.58,
+     "days": 11.6,
+     "ret_avg": 1.7
     },
     "2023": {
      "n": 28,
@@ -257,10 +258,10 @@
    },
    "missed_why": {
     "갭 상승": 18,
-    "종가": 386
+    "종가": 385
    },
    "cancel_why": {
-    "손절가": 377,
+    "손절가": 378,
     "EMA50": 25,
     "거래일": 89
    }
@@ -400,16 +401,16 @@
     }
    },
    "account_base": {
-    "ret_pct": 23.5,
+    "ret_pct": 23.6,
     "cagr_pct": 2.4,
     "mdd_pct": -25.2,
-    "taken": 330,
+    "taken": 329,
     "skipped": 257,
     "yearly": {
      "2017": -1.9,
      "2018": 4.4,
      "2019": 7.0,
-     "2020": 6.2,
+     "2020": 6.3,
      "2021": -6.7,
      "2022": 3.6,
      "2023": -9.8,
@@ -419,11 +420,11 @@
     }
    },
    "base_trades": {
-    "n": 587,
-    "win": 35.9,
+    "n": 586,
+    "win": 36.0,
     "avg_win": 1.63,
     "avg_loss": -0.69,
-    "exp": 0.144,
+    "exp": 0.145,
     "pf": 1.33,
     "days": 14.8,
     "ret_avg": 0.53
