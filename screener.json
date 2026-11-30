@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T23:33:43Z",
+ "updated": "2026-11-30T23:40:48Z",
  "markets": {
   "us": {
    "regime": "조정장",
@@ -4804,7 +4804,7 @@
      "flow20": -2.0,
      "flow5_pos": true,
      "stop": 176364.0,
-     "target": 204788.3,
+     "target": 204788.28,
      "rr": 0.85,
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +21.0%",
