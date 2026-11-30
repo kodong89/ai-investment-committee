@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T12:07:44Z",
+ "updated": "2026-11-30T12:16:07Z",
  "markets": {
   "us": {
    "regime": "조정장",
@@ -28,8 +28,10 @@
      "target": 203.73,
      "rr": 1.72,
      "blue_sky": true,
-     "state": "돌파 중 (거래량·CCI 확인 필요)",
+     "state": "돌파 중 · 거래량 부족 (0.4배)",
      "state_rank": 1,
+     "signal": false,
+     "vol_ratio": 0.43,
      "ema20": 165.59,
      "earn_days": null,
      "upside": 3.8,
@@ -94,6 +96,8 @@
      "blue_sky": true,
      "state": "돌파 대기 · 20일 고점까지 +5.7%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.56,
      "ema20": 140.33,
      "earn_days": null,
      "upside": 2.6,
@@ -157,6 +161,8 @@
      "blue_sky": true,
      "state": "돌파 대기 · 20일 고점까지 +2.5%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.49,
      "ema20": 99.99,
      "earn_days": null,
      "upside": -4.9,
@@ -218,8 +224,10 @@
      "target": 1081.69,
      "rr": 1.5,
      "blue_sky": true,
-     "state": "돌파 중 (거래량·CCI 확인 필요)",
+     "state": "돌파 중 · 거래량 부족 (0.4배)",
      "state_rank": 1,
+     "signal": false,
+     "vol_ratio": 0.45,
      "ema20": 930.8,
      "earn_days": null,
      "upside": 0.2,
@@ -260,7 +268,7 @@
       "target": 993.74,
       "rec": 1.79,
       "opinion": null,
-      "per": 21.71
+      "per": 21.93
      }
     },
     {
@@ -284,6 +292,8 @@
      "blue_sky": true,
      "state": "돌파 대기 · 20일 고점까지 +5.0%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.43,
      "ema20": 176.02,
      "earn_days": null,
      "upside": 10.7,
@@ -348,6 +358,8 @@
      "blue_sky": true,
      "state": "돌파 대기 · 20일 고점까지 +1.9%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.33,
      "ema20": 102.29,
      "earn_days": null,
      "upside": 7.6,
@@ -381,7 +393,7 @@
       "eps_growth": 6.7,
       "margin": 15.3,
       "roe": 9.3,
-      "fpe": 31.14,
+      "fpe": 31.3,
       "peg": 2.31,
       "ev_ebitda": 27.26,
       "pbr": 5.62,
@@ -410,8 +422,10 @@
      "target": 784.9,
      "rr": 1.5,
      "blue_sky": true,
-     "state": "돌파 중 (거래량·CCI 확인 필요)",
+     "state": "돌파 중 · 거래량 부족 (0.4배)",
      "state_rank": 1,
+     "signal": false,
+     "vol_ratio": 0.39,
      "ema20": 675.66,
      "earn_days": null,
      "upside": -0.3,
@@ -475,6 +489,8 @@
      "blue_sky": true,
      "state": "돌파 대기 · 20일 고점까지 +1.5%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.4,
      "ema20": 455.22,
      "earn_days": null,
      "upside": -7.0,
@@ -536,8 +552,10 @@
      "target": 262.41,
      "rr": 1.5,
      "blue_sky": true,
-     "state": "돌파 중 (거래량·CCI 확인 필요)",
+     "state": "돌파 중 · 거래량 부족 (0.4배)",
      "state_rank": 1,
+     "signal": false,
+     "vol_ratio": 0.44,
      "ema20": 230.36,
      "earn_days": 18,
      "upside": -3.2,
@@ -603,6 +621,8 @@
      "blue_sky": false,
      "state": "눌림 (CCI -100 아래, 반등 대기)",
      "state_rank": 2,
+     "signal": false,
+     "vol_ratio": 0.67,
      "ema20": 114.23,
      "earn_days": null,
      "upside": 13.4,
@@ -643,7 +663,7 @@
       "target": 123.69,
       "rec": 1.43,
       "opinion": null,
-      "per": 16.26
+      "per": 16.48
      }
     },
     {
@@ -665,8 +685,10 @@
      "target": 387.65,
      "rr": 1.5,
      "blue_sky": true,
-     "state": "돌파 중 (거래량·CCI 확인 필요)",
+     "state": "돌파 중 · 거래량 부족 (0.6배)",
      "state_rank": 1,
+     "signal": false,
+     "vol_ratio": 0.63,
      "ema20": 335.32,
      "earn_days": null,
      "upside": 5.1,
@@ -731,6 +753,8 @@
      "blue_sky": true,
      "state": "돌파 대기 · 20일 고점까지 +0.7%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.38,
      "ema20": 279.51,
      "earn_days": null,
      "upside": 3.1,
@@ -763,7 +787,7 @@
       "eps_growth": 49.0,
       "margin": 10.8,
       "roe": 7.2,
-      "fpe": 19.78,
+      "fpe": 19.77,
       "peg": 0.99,
       "ev_ebitda": 18.96,
       "pbr": 3.12,
@@ -794,6 +818,8 @@
      "blue_sky": true,
      "state": "돌파 대기 · 20일 고점까지 +1.4%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.47,
      "ema20": 149.13,
      "earn_days": null,
      "upside": 9.7,
@@ -834,7 +860,7 @@
       "target": 172.47,
       "rec": 1.61,
       "opinion": null,
-      "per": 54.8
+      "per": 53.5
      }
     },
     {
@@ -858,6 +884,8 @@
      "blue_sky": true,
      "state": "돌파 대기 · 20일 고점까지 +1.3%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 1.36,
      "ema20": 310.78,
      "earn_days": null,
      "upside": 6.1,
@@ -898,7 +926,7 @@
       "target": 339.6,
       "rec": 2.0,
       "opinion": null,
-      "per": 34.47
+      "per": 34.39
      }
     },
     {
@@ -922,6 +950,8 @@
      "blue_sky": true,
      "state": "돌파 대기 · 20일 고점까지 +2.2%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.44,
      "ema20": 253.19,
      "earn_days": null,
      "upside": 1.9,
@@ -988,6 +1018,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +4.6%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.28,
      "ema20": 441.29,
      "earn_days": null,
      "upside": 8.4,
@@ -1050,6 +1082,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +1.6%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.33,
      "ema20": 81.06,
      "earn_days": null,
      "upside": 7.8,
@@ -1087,7 +1121,7 @@
       "target": 88.95,
       "rec": 2.32,
       "opinion": null,
-      "per": 13.42
+      "per": 13.47
      }
     },
     {
@@ -1111,6 +1145,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +6.6%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.63,
      "ema20": 61.98,
      "earn_days": null,
      "upside": 9.5,
@@ -1141,7 +1177,7 @@
       "eps_growth": 148.2,
       "margin": 11.8,
       "roe": 17.4,
-      "fpe": 10.11,
+      "fpe": 10.1,
       "peg": 0.75,
       "ev_ebitda": 7.04,
       "pbr": 1.93,
@@ -1172,6 +1208,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +8.0%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.28,
      "ema20": 35.43,
      "earn_days": null,
      "upside": 9.4,
@@ -1234,6 +1272,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +1.3%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.34,
      "ema20": 136.68,
      "earn_days": null,
      "upside": 4.2,
@@ -1264,7 +1304,7 @@
       "eps_growth": 28.0,
       "margin": 15.6,
       "roe": 23.3,
-      "fpe": 10.25,
+      "fpe": 10.27,
       "peg": 0.47,
       "ev_ebitda": 6.3,
       "pbr": 2.02,
@@ -1295,6 +1335,8 @@
      "blue_sky": true,
      "state": "돌파 대기 · 20일 고점까지 +0.7%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.38,
      "ema20": 279.51,
      "earn_days": null,
      "upside": 3.1,
@@ -1325,7 +1367,7 @@
       "eps_growth": 49.0,
       "margin": 10.8,
       "roe": 7.2,
-      "fpe": 19.78,
+      "fpe": 19.77,
       "peg": 0.99,
       "ev_ebitda": 18.96,
       "pbr": 3.12,
@@ -1354,8 +1396,10 @@
      "target": 345.66,
      "rr": 1.5,
      "blue_sky": true,
-     "state": "돌파 중 (거래량·CCI 확인 필요)",
+     "state": "돌파 중 · 거래량 부족 (0.4배)",
      "state_rank": 1,
+     "signal": false,
+     "vol_ratio": 0.36,
      "ema20": 314.18,
      "earn_days": null,
      "upside": 8.2,
@@ -1418,6 +1462,8 @@
      "blue_sky": false,
      "state": "눌림 (CCI -100 아래, 반등 대기)",
      "state_rank": 2,
+     "signal": false,
+     "vol_ratio": 0.67,
      "ema20": 114.23,
      "earn_days": null,
      "upside": 13.4,
@@ -1456,7 +1502,7 @@
       "target": 123.69,
       "rec": 1.43,
       "opinion": null,
-      "per": 16.26
+      "per": 16.48
      }
     },
     {
@@ -1478,8 +1524,10 @@
      "target": 124.03,
      "rr": 1.86,
      "blue_sky": false,
-     "state": "돌파 중 (거래량·CCI 확인 필요)",
+     "state": "돌파 중 · 거래량 부족 (0.2배)",
      "state_rank": 1,
+     "signal": false,
+     "vol_ratio": 0.23,
      "ema20": 103.36,
      "earn_days": null,
      "upside": -12.2,
@@ -1541,6 +1589,8 @@
      "blue_sky": true,
      "state": "돌파 대기 · 20일 고점까지 +5.7%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.56,
      "ema20": 140.33,
      "earn_days": null,
      "upside": 2.6,
@@ -1602,6 +1652,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +27.3%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.28,
      "ema20": 189.49,
      "earn_days": null,
      "upside": 8.0,
@@ -1663,6 +1715,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +17.4%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.4,
      "ema20": 328.86,
      "earn_days": null,
      "upside": 24.1,
@@ -1724,6 +1778,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +12.4%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.34,
      "ema20": 238.27,
      "earn_days": 17,
      "upside": -1.9,
@@ -1786,6 +1842,8 @@
      "blue_sky": true,
      "state": "돌파 대기 · 20일 고점까지 +2.5%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.49,
      "ema20": 99.99,
      "earn_days": null,
      "upside": -4.9,
@@ -1847,6 +1905,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +0.6%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.44,
      "ema20": 86.27,
      "earn_days": null,
      "upside": 8.5,
@@ -1877,7 +1937,7 @@
       "eps_growth": 26.2,
       "margin": 3.1,
       "roe": 9.2,
-      "fpe": 14.88,
+      "fpe": 14.86,
       "peg": 1.63,
       "ev_ebitda": 13.8,
       "pbr": 3.12,
@@ -2032,6 +2092,8 @@
      "blue_sky": true,
      "state": "돌파 대기 · 20일 고점까지 +4.6%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 1.51,
      "ema20": 29619.93,
      "earn_days": null,
      "upside": 2.2,
@@ -2066,6 +2128,12 @@
       "rec": null,
       "opinion": "매수",
       "per": 17.49
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 1,
+      "state_prev": "돌파 대기 · 20일 고점까지 +0.3%",
+      "signal_new": false
      }
     },
     {
@@ -2079,7 +2147,7 @@
      "r126": 11.9,
      "rs63": 74.4,
      "from_high": -19.9,
-     "ud": 1.09,
+     "ud": 1.08,
      "rv5": 1.32,
      "flow20": 9.8,
      "flow5_pos": true,
@@ -2089,6 +2157,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +2.2%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 1.18,
      "ema20": 66007.16,
      "earn_days": null,
      "upside": 44.2,
@@ -2130,6 +2200,12 @@
       "rec": 1.5,
       "opinion": "매수",
       "per": 59.0
+     },
+     "chg": {
+      "new": true,
+      "rank_prev": null,
+      "state_prev": null,
+      "signal_new": false
      }
     },
     {
@@ -2144,7 +2220,7 @@
      "rs63": 67.2,
      "from_high": -0.7,
      "ud": 1.34,
-     "rv5": 0.73,
+     "rv5": 0.72,
      "flow20": 3.4,
      "flow5_pos": false,
      "stop": 74336.0,
@@ -2153,6 +2229,8 @@
      "blue_sky": true,
      "state": "돌파 대기 · 20일 고점까지 +0.7%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.73,
      "ema20": 75241.99,
      "earn_days": null,
      "upside": 20.5,
@@ -2187,6 +2265,12 @@
       "rec": 1.12,
       "opinion": "매수",
       "per": 29.12
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 2,
+      "state_prev": "돌파 대기 · 20일 고점까지 +3.8%",
+      "signal_new": false
      }
     },
     {
@@ -2200,8 +2284,8 @@
      "r126": 189.0,
      "rs63": 237.3,
      "from_high": -5.3,
-     "ud": 2.59,
-     "rv5": 2.62,
+     "ud": 2.58,
+     "rv5": 2.61,
      "flow20": 1.9,
      "flow5_pos": true,
      "stop": 163760.0,
@@ -2210,6 +2294,8 @@
      "blue_sky": true,
      "state": "돌파 대기 · 20일 고점까지 +5.6%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 1.15,
      "ema20": 127711.64,
      "earn_days": null,
      "upside": null,
@@ -2241,6 +2327,12 @@
       "rec": null,
       "opinion": null,
       "per": 44.02
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 3,
+      "state_prev": "돌파 대기 · 20일 고점까지 +0.2%",
+      "signal_new": false
      }
     },
     {
@@ -2254,16 +2346,18 @@
      "r126": 87.3,
      "rs63": 68.4,
      "from_high": -5.0,
-     "ud": 1.03,
-     "rv5": 0.83,
+     "ud": 1.02,
+     "rv5": 0.78,
      "flow20": 17.0,
      "flow5_pos": true,
      "stop": 55752.0,
      "target": 71471.55,
      "rr": 2.24,
      "blue_sky": true,
-     "state": "돌파 중 (거래량·CCI 확인 필요)",
-     "state_rank": 1,
+     "state": "진입 신호 · 20일 고점 돌파 + 거래량 1.3배",
+     "state_rank": 0,
+     "signal": true,
+     "vol_ratio": 1.34,
      "ema20": 53185.94,
      "earn_days": null,
      "upside": null,
@@ -2302,6 +2396,12 @@
       "rec": null,
       "opinion": null,
       "per": 30.73
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 12,
+      "state_prev": "돌파 대기 · 20일 고점까지 +3.8%",
+      "signal_new": true
      }
     },
     {
@@ -2316,7 +2416,7 @@
      "rs63": 64.5,
      "from_high": -16.5,
      "ud": 1.34,
-     "rv5": 0.87,
+     "rv5": 0.86,
      "flow20": 10.7,
      "flow5_pos": true,
      "stop": 24012.0,
@@ -2325,6 +2425,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +2.7%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.78,
      "ema20": 24894.59,
      "earn_days": null,
      "upside": 18.0,
@@ -2366,6 +2468,12 @@
       "rec": 1.5,
       "opinion": "매수",
       "per": 16.94
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 4,
+      "state_prev": "돌파 대기 · 20일 고점까지 +5.5%",
+      "signal_new": false
      }
     },
     {
@@ -2387,8 +2495,10 @@
      "target": 337948.22,
      "rr": 2.83,
      "blue_sky": true,
-     "state": "돌파 중 (거래량·CCI 확인 필요)",
+     "state": "돌파 중 · 거래량 부족 (0.4배)",
      "state_rank": 1,
+     "signal": false,
+     "vol_ratio": 0.45,
      "ema20": 216318.67,
      "earn_days": null,
      "upside": null,
@@ -2427,6 +2537,12 @@
       "rec": null,
       "opinion": null,
       "per": 57.5
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 5,
+      "state_prev": "돌파 대기 · 20일 고점까지 +0.2%",
+      "signal_new": false
      }
     },
     {
@@ -2450,6 +2566,8 @@
      "blue_sky": true,
      "state": "돌파 대기 · 20일 고점까지 +8.4%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 1.44,
      "ema20": 292243.32,
      "earn_days": null,
      "upside": 21.5,
@@ -2491,6 +2609,12 @@
       "rec": 1.52,
       "opinion": "매수",
       "per": 16.8
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 6,
+      "state_prev": "돌파 대기 · 20일 고점까지 +10.5%",
+      "signal_new": false
      }
     },
     {
@@ -2514,6 +2638,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +0.7%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 1.34,
      "ema20": 209698.39,
      "earn_days": null,
      "upside": 34.3,
@@ -2555,6 +2681,12 @@
       "rec": 1.55,
       "opinion": "매수",
       "per": 39.95
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 7,
+      "state_prev": "돌파 중 (거래량·CCI 확인 필요)",
+      "signal_new": false
      }
     },
     {
@@ -2578,6 +2710,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +4.4%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 2.78,
      "ema20": 22112.12,
      "earn_days": 72,
      "upside": 14.8,
@@ -2612,6 +2746,12 @@
       "rec": null,
       "opinion": "매수",
       "per": 8.05
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 8,
+      "state_prev": "돌파 대기 · 20일 고점까지 +6.2%",
+      "signal_new": false
      }
     },
     {
@@ -2625,8 +2765,8 @@
      "r126": 16.6,
      "rs63": 35.5,
      "from_high": -5.0,
-     "ud": 1.34,
-     "rv5": 0.84,
+     "ud": 1.33,
+     "rv5": 0.79,
      "flow20": 17.0,
      "flow5_pos": true,
      "stop": 28796.0,
@@ -2635,6 +2775,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +5.3%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.79,
      "ema20": 30534.52,
      "earn_days": null,
      "upside": 27.8,
@@ -2676,6 +2818,12 @@
       "rec": 1.45,
       "opinion": "매수",
       "per": 11.93
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 11,
+      "state_prev": "돌파 대기 · 20일 고점까지 +9.3%",
+      "signal_new": false
      }
     },
     {
@@ -2699,6 +2847,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +11.0%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 2.43,
      "ema20": 136387.58,
      "earn_days": null,
      "upside": 34.0,
@@ -2740,6 +2890,12 @@
       "rec": 1.28,
       "opinion": "매수",
       "per": 34.53
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 9,
+      "state_prev": "돌파 대기 · 20일 고점까지 +7.2%",
+      "signal_new": false
      }
     },
     {
@@ -2763,6 +2919,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +4.9%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 1.62,
      "ema20": 100756.15,
      "earn_days": 45,
      "upside": 15.3,
@@ -2798,6 +2956,12 @@
       "rec": null,
       "opinion": "매수",
       "per": 25.27
+     },
+     "chg": {
+      "new": true,
+      "rank_prev": null,
+      "state_prev": null,
+      "signal_new": false
      }
     },
     {
@@ -2811,8 +2975,8 @@
      "r126": 7.7,
      "rs63": 14.3,
      "from_high": -14.6,
-     "ud": 1.17,
-     "rv5": 1.22,
+     "ud": 1.15,
+     "rv5": 1.13,
      "flow20": 4.7,
      "flow5_pos": true,
      "stop": 1222680.0,
@@ -2821,6 +2985,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +0.1%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 1.04,
      "ema20": 1252346.18,
      "earn_days": null,
      "upside": 39.1,
@@ -2862,6 +3028,12 @@
       "rec": null,
       "opinion": "매수",
       "per": 21.35
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 10,
+      "state_prev": "돌파 대기 · 20일 고점까지 +1.6%",
+      "signal_new": false
      }
     },
     {
@@ -2885,6 +3057,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +14.7%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.63,
      "ema20": 60622.86,
      "earn_days": null,
      "upside": 34.5,
@@ -2926,6 +3100,12 @@
       "rec": 1.38,
       "opinion": "매수",
       "per": 16.28
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 14,
+      "state_prev": "눌림 (CCI -100 아래, 반등 대기)",
+      "signal_new": false
      }
     }
    ],
@@ -2951,6 +3131,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +4.4%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 2.78,
      "ema20": 22112.12,
      "earn_days": 72,
      "upside": 14.8,
@@ -2983,6 +3165,12 @@
       "rec": null,
       "opinion": "매수",
       "per": 8.05
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 1,
+      "state_prev": "돌파 대기 · 20일 고점까지 +6.2%",
+      "signal_new": false
      }
     },
     {
@@ -2996,7 +3184,7 @@
      "r126": 23.6,
      "rs63": 77.9,
      "from_high": -34.1,
-     "ud": 2.6,
+     "ud": 2.61,
      "rv5": 2.96,
      "flow20": 7.3,
      "flow5_pos": true,
@@ -3006,6 +3194,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +6.6%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 1.73,
      "ema20": 28588.31,
      "earn_days": null,
      "upside": 6.8,
@@ -3045,6 +3235,12 @@
       "rec": 2.0,
       "opinion": "매수",
       "per": 36.97
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 2,
+      "state_prev": "돌파 대기 · 20일 고점까지 +0.7%",
+      "signal_new": false
      }
     },
     {
@@ -3068,6 +3264,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +40.5%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.59,
      "ema20": 59334.82,
      "earn_days": null,
      "upside": 51.2,
@@ -3107,6 +3305,12 @@
       "rec": 1.33,
       "opinion": "매수",
       "per": 24.09
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 9,
+      "state_prev": "돌파 대기 · 20일 고점까지 +47.3%",
+      "signal_new": false
      }
     },
     {
@@ -3120,8 +3324,8 @@
      "r126": 16.6,
      "rs63": 35.5,
      "from_high": -5.0,
-     "ud": 1.34,
-     "rv5": 0.84,
+     "ud": 1.33,
+     "rv5": 0.79,
      "flow20": 17.0,
      "flow5_pos": true,
      "stop": 28796.0,
@@ -3130,6 +3334,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +5.3%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.79,
      "ema20": 30534.52,
      "earn_days": null,
      "upside": 27.8,
@@ -3169,6 +3375,12 @@
       "rec": 1.45,
       "opinion": "매수",
       "per": 11.93
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 3,
+      "state_prev": "돌파 대기 · 20일 고점까지 +9.3%",
+      "signal_new": false
      }
     },
     {
@@ -3192,6 +3404,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +2.5%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 1.15,
      "ema20": 87250.1,
      "earn_days": null,
      "upside": 47.7,
@@ -3231,6 +3445,12 @@
       "rec": 1.85,
       "opinion": "매수",
       "per": 19.97
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 5,
+      "state_prev": "오늘 진입 신호",
+      "signal_new": false
      }
     },
     {
@@ -3254,6 +3474,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +5.9%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.88,
      "ema20": 456172.58,
      "earn_days": null,
      "upside": 37.4,
@@ -3293,6 +3515,12 @@
       "rec": 1.55,
       "opinion": "매수",
       "per": 33.49
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 6,
+      "state_prev": "돌파 대기 · 20일 고점까지 +6.5%",
+      "signal_new": false
      }
     },
     {
@@ -3307,7 +3535,7 @@
      "rs63": 62.9,
      "from_high": -26.4,
      "ud": 1.91,
-     "rv5": 1.38,
+     "rv5": 1.37,
      "flow20": 6.0,
      "flow5_pos": true,
      "stop": 95036.0,
@@ -3316,6 +3544,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +1.3%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.65,
      "ema20": 89450.85,
      "earn_days": null,
      "upside": 9.0,
@@ -3355,6 +3585,12 @@
       "rec": null,
       "opinion": "매수",
       "per": 24.14
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 4,
+      "state_prev": "돌파 대기 · 20일 고점까지 +3.3%",
+      "signal_new": false
      }
     },
     {
@@ -3369,7 +3605,7 @@
      "rs63": 64.5,
      "from_high": -16.5,
      "ud": 1.34,
-     "rv5": 0.87,
+     "rv5": 0.86,
      "flow20": 10.7,
      "flow5_pos": true,
      "stop": 24012.0,
@@ -3378,6 +3614,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +2.7%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.78,
      "ema20": 24894.59,
      "earn_days": null,
      "upside": 18.0,
@@ -3417,6 +3655,12 @@
       "rec": 1.5,
       "opinion": "매수",
       "per": 16.94
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 7,
+      "state_prev": "돌파 대기 · 20일 고점까지 +5.5%",
+      "signal_new": false
      }
     },
     {
@@ -3438,8 +3682,10 @@
      "target": 56400.0,
      "rr": 1.14,
      "blue_sky": false,
-     "state": "돌파 중 (거래량·CCI 확인 필요)",
+     "state": "돌파 중 · 거래량 부족 (0.7배)",
      "state_rank": 1,
+     "signal": false,
+     "vol_ratio": 0.69,
      "ema20": 45768.82,
      "earn_days": null,
      "upside": 16.4,
@@ -3479,6 +3725,12 @@
       "rec": null,
       "opinion": "매수",
       "per": 44.86
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 12,
+      "state_prev": "돌파 중 (거래량·CCI 확인 필요)",
+      "signal_new": false
      }
     },
     {
@@ -3502,6 +3754,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +10.1%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 1.47,
      "ema20": 101393.5,
      "earn_days": null,
      "upside": 41.1,
@@ -3534,6 +3788,12 @@
       "rec": null,
       "opinion": "매수",
       "per": 11.37
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 8,
+      "state_prev": "돌파 대기 · 20일 고점까지 +11.3%",
+      "signal_new": false
      }
     },
     {
@@ -3557,6 +3817,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +0.7%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 1.34,
      "ema20": 209698.39,
      "earn_days": null,
      "upside": 34.3,
@@ -3596,6 +3858,12 @@
       "rec": 1.55,
       "opinion": "매수",
       "per": 39.95
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 10,
+      "state_prev": "돌파 중 (거래량·CCI 확인 필요)",
+      "signal_new": false
      }
     },
     {
@@ -3619,6 +3887,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +7.0%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 2.22,
      "ema20": 125336.84,
      "earn_days": null,
      "upside": 18.5,
@@ -3658,6 +3928,12 @@
       "rec": null,
       "opinion": "매수",
       "per": 9.32
+     },
+     "chg": {
+      "new": true,
+      "rank_prev": null,
+      "state_prev": null,
+      "signal_new": false
      }
     },
     {
@@ -3672,7 +3948,7 @@
      "rs63": 67.2,
      "from_high": -0.7,
      "ud": 1.34,
-     "rv5": 0.73,
+     "rv5": 0.72,
      "flow20": 3.4,
      "flow5_pos": false,
      "stop": 74336.0,
@@ -3681,6 +3957,8 @@
      "blue_sky": true,
      "state": "돌파 대기 · 20일 고점까지 +0.7%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 0.73,
      "ema20": 75241.99,
      "earn_days": null,
      "upside": 20.5,
@@ -3713,6 +3991,12 @@
       "rec": 1.12,
       "opinion": "매수",
       "per": 29.12
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 15,
+      "state_prev": "돌파 대기 · 20일 고점까지 +3.8%",
+      "signal_new": false
      }
     },
     {
@@ -3736,6 +4020,8 @@
      "blue_sky": true,
      "state": "돌파 대기 · 20일 고점까지 +4.6%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 1.51,
      "ema20": 29619.93,
      "earn_days": null,
      "upside": 2.2,
@@ -3768,6 +4054,12 @@
       "rec": null,
       "opinion": "매수",
       "per": 17.49
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 14,
+      "state_prev": "돌파 대기 · 20일 고점까지 +0.3%",
+      "signal_new": false
      }
     },
     {
@@ -3791,6 +4083,8 @@
      "blue_sky": false,
      "state": "돌파 대기 · 20일 고점까지 +16.1%",
      "state_rank": 3,
+     "signal": false,
+     "vol_ratio": 1.33,
      "ema20": 137546.23,
      "earn_days": null,
      "upside": 41.4,
@@ -3830,6 +4124,12 @@
       "rec": 1.37,
       "opinion": "매수",
       "per": 11.0
+     },
+     "chg": {
+      "new": false,
+      "rank_prev": 13,
+      "state_prev": "돌파 대기 · 20일 고점까지 +14.7%",
+      "signal_new": false
      }
     }
    ],
@@ -4103,7 +4403,14 @@
      }
     }
    },
-   "prev_as_of": "2026-11-27"
+   "prev_as_of": "2026-11-27",
+   "swing_out": [
+    "241710.KQ",
+    "138040.KS"
+   ],
+   "long_out": [
+    "003230.KS"
+   ]
   }
  }
 }
