@@ -454,9 +454,12 @@ def index_regime_series(idx):
 
 def plan_market(mkt, data, uni, rows, idx):
     M = PL.setdefault(mkt, {"last": None, "active": [], "history": [], "cool": {}})
-    as_of = max((b[-1][0] for b in data.values()), default=None)
+    from collections import Counter
+    lastd = Counter(b[-1][0] for b in data.values())
+    as_of = lastd.most_common(1)[0][0] if lastd else None  # 가장 많은 종목의 마지막 거래일 (일부만 오늘 장중 봉이 있어도 흔들리지 않게)
     if not as_of:
         return None
+    data = {t: [x for x in b if x[0] <= as_of] for t, b in data.items()}
     bull = index_regime_series(idx) if idx else {}
     def bull_on(d):
         ks = [k for k in bull if k <= d]
