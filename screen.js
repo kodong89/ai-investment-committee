@@ -16,9 +16,11 @@ seg("fMkt", "mkt"); seg("fMode", "mode");
 const money = (v, m) => v == null ? "—" : m === "kr" ? "₩" + Math.round(v).toLocaleString("ko-KR") : "$" + Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 });
 const sg = (v, u = "%") => v == null ? "—" : (v > 0 ? "+" : "") + v + u;
 const MAX = { swing: { "모멘텀": 15, "추세·신고가": 10, "수급": 20, "촉매": 15, "손익비": 20, "변동성": 5, "재무": 15 },
-              long: { "밸류": 25, "업황": 25, "재무": 25, "추세": 15, "수급": 10 } };
+              long: { "밸류": 25, "업황": 25, "재무": 25, "추세": 15, "수급": 10 },
+              value: { "저평가": 40, "좋은 기업": 40, "안전·추세": 20 } };
 const WHY = { swing: "수급 20 · 손익비 20 · 촉매 15 · 모멘텀 15 · 재무 15 · 추세 10 · 변동성 5",
-              long: "밸류에이션 25 · 업황 사이클 25 · 재무 25 · 추세 15 · 수급 10" };
+              long: "밸류에이션 25 · 업황 사이클 25 · 재무 25 · 추세 15 · 수급 10",
+              value: "저평가 40(업종 안에서 PER·PBR 낮음, PEG) · 좋은 기업 40(ROE·이익률·성장·부채) · 안전·추세 20(하락 중인 종목 제외)" };
 
 // 종목 옆 간단 분류: 세부 업종 → 짧은 이름, 없으면 큰 섹터
 const KIND = [
@@ -63,7 +65,12 @@ function card(x, i, m, mode) {
   const flow = m === "kr" && x.flow20 != null ? `기관+외국인 20일 순매수 = 거래량의 ${sg(x.flow20)}${x.flow5_pos ? " · 최근 5일 순매수" : ""}` : "";
   const ud = x.ud != null ? `상승일 거래량이 하락일의 ${x.ud}배` : "";
   lines.push(`<b>수급</b> ${[flow, ud, x.rv5 != null && m === "us" ? `최근 5일 거래량 평소의 ${x.rv5}배` : ""].filter(Boolean).join(" · ") || "—"}`);
-  if (mode === "swing") {
+  if (mode === "value") {
+    const v = [f.fpe != null ? `${m === "kr" ? "추정" : "선행"} PER ${f.fpe}` : "", f.per != null ? `PER ${f.per}` : "", f.pbr != null ? `PBR ${f.pbr}` : "",
+      f.peg != null ? `PEG ${f.peg}` : "", f.ev_ebitda != null ? `EV/EBITDA ${f.ev_ebitda}` : "", f.div ? `배당 ${f.div}%` : "", x.upside != null ? `목표가 ${sg(x.upside)}` : ""].filter(Boolean);
+    lines.splice(0, 0, `<b>저평가</b> ${v.join(" · ") || "—"}${x.vnote ? `<br><small>${esc(x.vnote)}</small>` : ""}`);
+    lines.push(`<b>좋은 기업</b> ${[f.roe != null ? `ROE ${f.roe}%` : "", f.opm != null ? `영업이익률 ${f.opm}%` : f.margin != null ? `순이익률 ${f.margin}%` : "", f.debt != null ? `부채비율 ${Math.round(f.debt)}%` : ""].filter(Boolean).join(" · ") || "—"}`);
+  } else if (mode === "swing") {
     lines.push(`<b>촉매</b> ${(x.catalysts || []).map(esc).join(" · ") || "확인된 일정 없음"}`);
     lines.push(`<b>계획</b> 손절 ${money(x.stop, m)} · ${x.blue_sky ? "신고가권(위 저항 없음)" : `목표 ${money(x.target, m)} · 손익비 ${x.rr}`} · EMA20 ${money(x.ema20, m)} 이탈 시 청산`);
   } else {
@@ -99,11 +106,11 @@ function render() {
   const m = S.mkt, mode = S.mode, R = J?.markets?.[m];
   if (!R) { $("fOut").innerHTML = ""; return; }
   const L = R[mode] || [], rg = R.regime;
-  const warn = rg && rg !== "상승장" ? `<div style="margin-top:6px;color:#8a2412"><b>지금 ${m === "kr" ? "한국" : "미국"} 시장은 ${esc(rg)}이에요.</b> ${mode === "swing" ? "백테스트상 신규 매수는 상승장에서만 유리했어요. 관심 목록으로 두고 지수가 200일선을 회복하면 보세요." : "중장기는 분할 매수로 천천히 접근하세요."}</div>` : "";
+  const warn = rg && rg !== "상승장" ? `<div style="margin-top:6px;color:#8a2412"><b>지금 ${m === "kr" ? "한국" : "미국"} 시장은 ${esc(rg)}이에요.</b> ${mode === "swing" ? "백테스트상 신규 매수는 상승장에서만 유리했어요. 관심 목록으로 두고 지수가 200일선을 회복하면 보세요." : "하락장에선 싼 종목이 더 싸질 수 있어요. 한 번에 사지 말고 나눠서 천천히 모으세요."}</div>` : "";
   const cyc = (R.cycles_top || []).slice(0, 5).map(([k, v]) => `<span class="tag2" style="margin:2px 4px 2px 0">${esc(k)} · ${esc(v.label)} ${v.breadth}%</span>`).join("");
   $("fOut").innerHTML = `<div class="rc" style="margin-top:10px">
-      <div><b>${m === "kr" ? "한국" : "미국"} · ${mode === "swing" ? "스윙" : "중장기"}</b> · 기준일 ${esc(R.as_of || "—")} 종가</div>
-      <div style="font-size:13px;color:#5b6b66">대상 ${R.data_n}종목 → 1차 조건 통과 ${mode === "swing" ? R.swing_pass : R.long_pass} → 상위 ${L.length}</div>
+      <div><b>${m === "kr" ? "한국" : "미국"} · ${mode === "swing" ? "스윙" : mode === "long" ? "중장기" : "가치주"}</b> · 기준일 ${esc(R.as_of || "—")} 종가</div>
+      <div style="font-size:13px;color:#5b6b66">대상 ${R.data_n}종목 → 1차 조건 통과 ${mode === "swing" ? R.swing_pass : mode === "long" ? R.long_pass : R.value_pass} → 상위 ${L.length}</div>
       <div style="font-size:13px;color:#5b6b66">점수 비중: ${WHY[mode]}</div>${warn}
       ${(() => { const sig = L.filter(x => x.signal), nw = L.filter(x => x.chg?.new), out = (R[mode + "_out"] || []).length;
         return `${sig.length ? `<div class="sigline">🚀 오늘 진입 신호: <b>${sig.map(x => esc(x.name)).join(", ")}</b>${sig.some(x => x.chg?.signal_new) ? " (새로 발생)" : ""}</div>` : `<div style="font-size:13px;margin-top:6px">오늘 진입 신호 종목은 없어요. "돌파 대기"인 종목이 20일 고점을 거래량과 함께 넘으면 여기에 떠요.</div>`}

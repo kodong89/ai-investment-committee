@@ -213,69 +213,160 @@ def fnum(f, k):
     return float(v) if isinstance(v, (int, float)) else None
 
 
-def naver_item(code):
-    """한국: PER·PBR·추정 PER, 목표주가·투자의견(컨센서스), 기관·외국인 20일 순매수, 매출·영업이익 성장(추정치 포함)"""
+FC_FILE = "fund_cache.json"
+try:
+    FC = json.load(open(FC_FILE, encoding="utf-8"))
+except Exception:
+    FC = {}
+FETCHED = {"us": 0, "kr": 0}
+CAP = {"us": 320, "kr": 420}   # 한 번 실행에 새로 조회하는 최대 종목 수 (나머지는 캐시, 5일마다 갱신)
+
+
+def naver_fund(code):
+    """한국 재무(캐시 대상): PER·추정 PER·PBR·배당수익률, 목표주가·투자의견, 매출·영업이익 성장(추정치), ROE·영업이익률·부채비율"""
     out = {}
     j = jget(f"{NM}/stock/{code}/integration")
     for it in j.get("totalInfos") or []:
-        if it.get("code") in ("per", "pbr", "cnsPer"):
-            out[it["code"]] = num(it.get("value"))
+        c = it.get("code")
+        if c in ("per", "pbr", "cnsPer"):
+            out[c] = num(it.get("value"))
+        elif c and "dividendYield" in c:
+            out["div"] = num(it.get("value"))
     c = j.get("consensusInfo") or {}
     out["target"] = num(c.get("priceTargetMean")); rm = num(c.get("recommMean"))
     out["opinion"] = None if rm is None else "매수" if rm >= 3.5 else "중립" if rm >= 2.5 else "매도"
-    tr = jget(f"{NM}/stock/{code}/trend?pageSize=20")
-    if isinstance(tr, list) and tr:
-        fo = [num(x.get("foreignerPureBuyQuant")) or 0 for x in tr]; og = [num(x.get("organPureBuyQuant")) or 0 for x in tr]
-        vol = sum(num(x.get("accumulatedTradingVolume")) or 0 for x in tr)
-        out.update({"flow20": round((sum(fo) + sum(og)) / vol * 100, 1) if vol else None, "frgn20": sum(fo), "inst20": sum(og),
-                    "flow5_pos": sum(fo[:5]) + sum(og[:5]) > 0, "flow_days": len(tr)})
     fin = (jget(f"{NM}/stock/{code}/finance/annual").get("financeInfo") or {})
     keys = [(k["key"], k.get("isConsensus") == "Y") for k in fin.get("trTitleList", [])]
     rows = {r.get("title", ""): r.get("columns", {}) for r in fin.get("rowList", [])}
+    def series(title, actual_only=False):
+        col = next((v for k, v in rows.items() if title in k), None) or {}
+        vals = [num((col.get(k) or {}).get("value")) for k, e in keys if not (actual_only and e)]
+        return [v for v in vals if v is not None]
     def growth(title):
-        col = rows.get(title) or {}
-        vals = [(k, e, num((col.get(k) or {}).get("value"))) for k, e in keys]
-        vals = [v for v in vals if v[2] is not None]
-        if len(vals) < 2:
-            return None
-        a, b2 = vals[-2][2], vals[-1][2]  # 최근 실적 → 다음 해(추정치 있으면 추정치)
-        return (b2 / a - 1) if a and a > 0 else None
+        v = series(title)
+        return (v[-1] / v[-2] - 1) if len(v) >= 2 and v[-2] and v[-2] > 0 else None  # 최근 실적 → 다음 해(추정치 있으면 추정치)
     out["rev_growth"], out["op_growth"] = growth("매출액"), growth("영업이익")
-    roe_row = next((v for k, v in rows.items() if "ROE" in k), None)
-    if roe_row:
-        act = [num((roe_row.get(k) or {}).get("value")) for k, e in keys if not e]
-        act = [v for v in act if v is not None]
-        out["roe"] = act[-1] / 100 if act else None
+    roe, opm, debt = series("ROE", True), series("영업이익률", True), series("부채비율", True)
+    out["roe"] = roe[-1] / 100 if roe else None
+    out["opm"] = opm[-1] / 100 if opm else None
+    out["debt"] = debt[-1] if debt else None   # 부채비율 %
     return out
 
 
-def enrich(x, mkt, meta):
-    f = info(x["ticker"])
-    fx = {"rev_growth": fnum(f, "revenueGrowth"), "eps_growth": fnum(f, "earningsGrowth"), "margin": fnum(f, "profitMargins"),
-          "roe": fnum(f, "returnOnEquity"), "fpe": fnum(f, "forwardPE"), "peg": fnum(f, "trailingPegRatio") or fnum(f, "pegRatio"),
-          "ev_ebitda": fnum(f, "enterpriseToEbitda"), "pbr": fnum(f, "priceToBook"), "target": fnum(f, "targetMeanPrice"),
-          "rec": fnum(f, "recommendationMean"), "opinion": None, "earn_ts": fnum(f, "earningsTimestamp") or fnum(f, "earningsTimestampStart")}
+def naver_flow(code):
+    """한국 수급(매일 바뀌어 캐시 안 함): 기관·외국인 20일 순매수"""
+    tr = jget(f"{NM}/stock/{code}/trend?pageSize=20")
+    if not (isinstance(tr, list) and tr):
+        return {}
+    fo = [num(x.get("foreignerPureBuyQuant")) or 0 for x in tr]; og = [num(x.get("organPureBuyQuant")) or 0 for x in tr]
+    vol = sum(num(x.get("accumulatedTradingVolume")) or 0 for x in tr)
+    return {"flow20": round((sum(fo) + sum(og)) / vol * 100, 1) if vol else None, "frgn20": sum(fo), "inst20": sum(og),
+            "flow5_pos": sum(fo[:5]) + sum(og[:5]) > 0}
+
+
+def fund_fx(t, mkt, meta, must=False):
+    """재무 지표(5일 캐시). must=False면 이번 실행 조회 한도를 넘을 때 None"""
+    c = FC.get(t)
+    if c and (dt.date.today() - dt.date.fromisoformat(c["at"])).days < 5:
+        return c["fx"]
+    if not must and FETCHED[mkt] >= CAP[mkt]:
+        return c["fx"] if c else None
+    FETCHED[mkt] += 1
     if mkt == "kr":
-        nv = naver_item(meta["code"])
-        fx["per"], fx["fpe"] = nv.get("per"), nv.get("cnsPer")
-        fx["pbr"] = nv.get("pbr") or fx["pbr"]; fx["roe"] = nv.get("roe") if nv.get("roe") is not None else fx["roe"]
-        fx["target"] = nv.get("target") or fx["target"]; fx["opinion"] = nv.get("opinion")
-        if nv.get("rev_growth") is not None: fx["rev_growth"] = nv["rev_growth"]
-        if nv.get("op_growth") is not None: fx["eps_growth"] = nv["op_growth"]
-        for k in ("flow20", "inst20", "frgn20", "flow5_pos"):
-            x[k] = nv.get(k)
+        nv = naver_fund(meta["code"])
+        fx = {"per": nv.get("per"), "fpe": nv.get("cnsPer"), "pbr": nv.get("pbr"), "div": nv.get("div"), "roe": nv.get("roe"),
+              "margin": None, "opm": nv.get("opm"), "debt": nv.get("debt"), "rev_growth": nv.get("rev_growth"), "eps_growth": nv.get("op_growth"),
+              "peg": None, "ev_ebitda": None, "target": nv.get("target"), "opinion": nv.get("opinion"), "rec": None, "earn_ts": None, "name": None}
     else:
-        fx["per"] = fnum(f, "trailingPE")
-    if x.get("name") in (None, "", x["ticker"]) and f.get("shortName"):
-        x["name"] = f["shortName"]
+        f = info(t)
+        dy = fnum(f, "trailingAnnualDividendYield")
+        fx = {"rev_growth": fnum(f, "revenueGrowth"), "eps_growth": fnum(f, "earningsGrowth"), "margin": fnum(f, "profitMargins"),
+              "opm": fnum(f, "operatingMargins"), "roe": fnum(f, "returnOnEquity"), "per": fnum(f, "trailingPE"), "fpe": fnum(f, "forwardPE"),
+              "peg": fnum(f, "trailingPegRatio") or fnum(f, "pegRatio"), "ev_ebitda": fnum(f, "enterpriseToEbitda"), "pbr": fnum(f, "priceToBook"),
+              "debt": fnum(f, "debtToEquity"), "div": round(dy * 100, 2) if dy else None, "target": fnum(f, "targetMeanPrice"),
+              "rec": fnum(f, "recommendationMean"), "opinion": None,
+              "earn_ts": fnum(f, "earningsTimestamp") or fnum(f, "earningsTimestampStart"), "name": f.get("shortName")}
+        time.sleep(0.15)
+    if any(v is not None for k, v in fx.items() if k not in ("name", "opinion")):
+        FC[t] = {"at": dt.date.today().isoformat(), "fx": fx}
+    return fx
+
+
+def enrich(x, mkt, meta):
+    fx = dict(fund_fx(x["ticker"], mkt, meta, must=True) or {})
+    if mkt == "kr":
+        x.update(naver_flow(meta["code"]))
+    if x.get("name") in (None, "", x["ticker"]) and fx.get("name"):
+        x["name"] = fx["name"]
+    fx.pop("name", None)
     x["f"] = fx
-    # 실적 발표까지 남은 일수
     x["earn_days"] = None
-    if fx["earn_ts"]:
+    if fx.get("earn_ts"):
         d = (dt.datetime.utcfromtimestamp(fx["earn_ts"]).date() - dt.date.today()).days
         x["earn_days"] = d if -5 <= d <= 120 else None
-    x["upside"] = round((fx["target"] / x["price"] - 1) * 100, 1) if fx["target"] and x["price"] else None
+    x["upside"] = round((fx["target"] / x["price"] - 1) * 100, 1) if fx.get("target") and x["price"] else None
     return x
+
+
+def pct_rank(vals, v):
+    """낮을수록 0에 가까운 백분위 (0~1)"""
+    if v is None or not vals:
+        return None
+    return sum(1 for a in vals if a < v) / len(vals)
+
+
+def value_pick(rows, mkt, uni):
+    """가치주: 좋은 기업(수익성·성장·재무 건전성) + 저평가(업종 안에서 PER·PBR 낮음) + 하락 중인 종목 제외"""
+    cands = []
+    for x in rows:
+        if (x["r126"] if x["r126"] is not None else -100) <= -40 or x["from_high"] < -55:
+            continue
+        fx = fund_fx(x["ticker"], mkt, uni[x["ticker"]])
+        if not fx:
+            continue
+        pe = fx.get("fpe") if (fx.get("fpe") or 0) > 0 else fx.get("per")
+        if not pe or pe <= 0 or pe > 60 or not fx.get("roe") or fx["roe"] < 0.05:
+            continue  # 적자·초고평가·저수익 제외
+        if fx.get("eps_growth") is not None and fx["eps_growth"] < -0.3:
+            continue  # 이익 급감(가치 함정) 제외
+        if mkt == "us" and fx.get("margin") is not None and fx["margin"] <= 0:
+            continue
+        x["f"] = {k: v for k, v in fx.items() if k != "name"}; x["_pe"] = pe
+        if fx.get("name") and x.get("name") in (None, "", x["ticker"]):
+            x["name"] = fx["name"]
+        cands.append(x)
+    grp = {}
+    for x in cands:
+        grp.setdefault(x.get("sector_big") or x.get("sector") or "", []).append(x)
+    allpe = [x["_pe"] for x in cands]; allpb = [x["f"]["pbr"] for x in cands if x["f"].get("pbr")]
+    for x in cands:
+        g = grp.get(x.get("sector_big") or x.get("sector") or "", [])
+        pes = [y["_pe"] for y in g] if len(g) >= 5 else allpe
+        pbs = [y["f"]["pbr"] for y in g if y["f"].get("pbr")] if len(g) >= 5 else allpb
+        fx = x["f"]; pp = pct_rank(pes, x["_pe"]); pb = pct_rank(pbs, fx.get("pbr"))
+        # 저평가 40
+        v = 15 * (1 - pp) + (10 * (1 - pb) if pb is not None else 4)
+        gr = fx.get("eps_growth")
+        peg = fx.get("peg") if mkt == "us" and fx.get("peg") and fx["peg"] > 0 else (x["_pe"] / (gr * 100) if gr and gr > 0.02 else None)
+        v += 10 if peg and peg < 1 else 7 if peg and peg < 1.5 else 4 if peg and peg < 2.2 else 0
+        if mkt == "us":
+            ev = fx.get("ev_ebitda"); v += 5 if ev and 0 < ev < 10 else 3 if ev and 0 < ev < 15 else 0
+        else:
+            dv = fx.get("div"); v += 5 if dv and dv >= 3 else 3 if dv and dv >= 1.5 else 0
+        # 좋은 기업 40
+        q = 12 if fx["roe"] >= 0.15 else 8 if fx["roe"] >= 0.10 else 4
+        m = fx.get("opm") if fx.get("opm") is not None else fx.get("margin")
+        q += 8 if m and m >= 0.15 else 5 if m and m >= 0.08 else 2 if m and m > 0 else 0
+        rg = fx.get("rev_growth"); q += 8 if rg and rg >= 0.10 else 5 if rg and rg > 0 else 0
+        q += 6 if gr and gr >= 0.10 else 3 if gr and gr > 0 else 0
+        d = fx.get("debt"); q += 6 if d is not None and d < 100 else 3 if d is not None and d < 200 else 0
+        # 안전·추세 20 (떨어지는 칼날 피하기)
+        sft = (6 if x["above200"] else 2 if x["above200_prev"] else 0) + (5 if (x["r126"] or 0) > -15 else 0) + (5 if x["from_high"] >= -30 else 0)
+        up = x.get("upside") if x.get("upside") is not None else (round((fx["target"] / x["price"] - 1) * 100, 1) if fx.get("target") else None)
+        x["upside"] = up; sft += 4 if up is not None and up >= 15 else 0
+        x["vparts"] = {"저평가": round(v, 1), "좋은 기업": q, "안전·추세": sft}
+        x["vnote"] = f"업종 안에서 PER 하위 {round(pp * 100)}%" + (f" · PBR 하위 {round(pb * 100)}%" if pb is not None else "") + (f" · PEG {peg:.2f}" if peg else "")
+    return sorted(cands, key=lambda x: -sum(x["vparts"].values()))
 
 
 # ── 점수 ─────────────────────────────────────────────
@@ -399,6 +490,8 @@ def run_market(mkt, uni, idx_t, min_val):
                      "수급": fl, "촉매": cat, "손익비": p_rr(x), "변동성": 5 if 3 <= x["atr_pct"] <= 6 else 3, "재무": round(pf * 15 / 25, 1)}
             if x.get("earn_days") is not None and 0 <= x["earn_days"] <= 3:
                 parts["촉매"] -= 10
+        elif mode == "value":
+            parts = dict(x["vparts"])
         else:
             cy = x["cycle"]["pts"] if x["cycle"] else 10
             if x["cycle"] and x["cycle"]["label"] == "회복 초기":
@@ -407,8 +500,8 @@ def run_market(mkt, uni, idx_t, min_val):
                      "추세": 5 * x["above200"] + 5 * ((x["r126"] or 0) > 0) + 5 * ((x["rs63"] or 0) > 0), "수급": fl}
         keep = {k: x.get(k) for k in ("ticker", "code", "name", "price", "date", "atr_pct", "r63", "r126", "rs63", "from_high", "ud", "rv5",
                                       "flow20", "flow5_pos", "stop", "target", "rr", "blue_sky", "state", "state_rank", "signal", "vol_ratio", "ema20", "earn_days", "upside", "cycle_name")}
-        keep.update({"ind": x.get("sector"), "sec": x.get("sector_big"), "cycle": x["cycle"], "catalysts": notes, "parts": parts, "score": round(sum(parts.values())),
-                     "fund": {k: (round(v * 100, 1) if k in ("rev_growth", "eps_growth", "margin", "roe") and v is not None else (round(v, 2) if isinstance(v, float) else v))
+        keep.update({"vnote": x.get("vnote") if mode == "value" else None, "ind": x.get("sector"), "sec": x.get("sector_big"), "cycle": x["cycle"], "catalysts": notes, "parts": parts, "score": round(sum(parts.values())),
+                     "fund": {k: (round(v * 100, 1) if k in ("rev_growth", "eps_growth", "margin", "roe", "opm") and v is not None else (round(v, 2) if isinstance(v, float) else v))
                               for k, v in fx.items() if k not in ("earn_ts",)}})
         return keep
 
@@ -421,17 +514,24 @@ def run_market(mkt, uni, idx_t, min_val):
             return loss  # 중장기는 흑자만
         return loss and (fx["rev_growth"] is None or fx["rev_growth"] < 0.10)  # 스윙은 적자라도 고성장이면 허용
 
+    val = value_pick(liq, mkt, uni)
+    vtop = []
+    for x in val[:TOP_N]:
+        enrich(x, mkt, uni[x["ticker"]])  # 캐시 재무 + 한국 수급·실적일·목표가 여력
+        vtop.append(card(x, "value"))
     swing = sorted([card(x, "swing") for x in sw if x["ticker"] in need and not bad(x, "swing")], key=lambda c: -c["score"])[:TOP_N]
     long_ = sorted([card(x, "long") for x in lg if x["ticker"] in need and not bad(x, "long")], key=lambda c: -c["score"])[:TOP_N]
     top_cycles = sorted(([k, v] for k, v in cyc.items() if v["n"] >= 4), key=lambda kv: -kv[1]["pts"])
     print(mkt, "대상", len(uni), "데이터", len(data), "스윙 1차", len(sw), "중장기 1차", len(lg), "조회", len(need))
-    return {"regime": reg, "universe_n": len(uni), "data_n": len(data), "swing_pass": len(sw), "long_pass": len(lg),
+    print(mkt, "가치주 후보", len(val), "재무 조회", FETCHED[mkt])
+    return {"regime": reg, "universe_n": len(uni), "data_n": len(data), "swing_pass": len(sw), "long_pass": len(lg), "value": vtop, "value_pass": len(val),
+            "fund_cover": sum(1 for x in liq if FC.get(x["ticker"])), "liq_n": len(liq),
             "as_of": max((x["date"] for x in rows), default=None), "swing": swing, "long": long_,
             "cycles_top": top_cycles[:6], "cycles_bottom": top_cycles[-4:][::-1] if len(top_cycles) > 6 else []}
 
 
 def snapshot(R):
-    return {mode: {x["ticker"]: {"rank": i + 1, "state": x["state"], "state_rank": x["state_rank"]} for i, x in enumerate(R.get(mode, []))} for mode in ("swing", "long")}
+    return {mode: {x["ticker"]: {"rank": i + 1, "state": x["state"], "state_rank": x["state_rank"]} for i, x in enumerate(R.get(mode, []))} for mode in ("swing", "long", "value")}
 
 
 def compare(R, old):
@@ -445,7 +545,7 @@ def compare(R, old):
     if not prev:
         return
     R["prev"], R["prev_as_of"] = prev, prev_as_of
-    for mode in ("swing", "long"):
+    for mode in ("swing", "long", "value"):
         P = prev.get(mode, {})
         for i, x in enumerate(R.get(mode, [])):
             p = P.get(x["ticker"])
@@ -469,8 +569,10 @@ def main():
         compare(R, O)
     with open("screener.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
+    with open(FC_FILE, "w", encoding="utf-8") as f:
+        json.dump(FC, f, ensure_ascii=False, separators=(",", ":"))
     for m, R in out["markets"].items():
-        for mode in ("swing", "long"):
+        for mode in ("swing", "long", "value"):
             for x in R[mode][:4]:
                 print(m, mode, x["name"], x["score"], x["parts"], x["state"], x.get("catalysts"), x.get("cycle_name"), (x.get("cycle") or {}).get("label"))
 

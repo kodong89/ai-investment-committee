@@ -192,6 +192,7 @@ details.x .in{padding-bottom:14px;font-size:15px}
 .dec b{font:900 24px "Noto Sans KR"}
 .tag2{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#e8eeeb;color:#0f1a17}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.seg button{min-height:44px;border-radius:12px;background:rgba(255,255,255,.08);color:var(--lime);font-weight:700;font-size:15px}.seg button.on{background:var(--lime);color:var(--g)}
+.seg3{grid-template-columns:1fr 1fr 1fr}.seg button small{display:block;font-size:11.5px;font-weight:500;opacity:.8}
 .fgo{width:100%;min-height:50px;margin-top:4px;font-size:17px}
 .fc{display:block;width:100%;text-align:left;background:#fff;color:#0f1a17;border-radius:14px;padding:12px 14px;margin-top:8px;font:400 14px/1.5 "Noto Sans KR"}
 .fc .hd{display:flex;align-items:baseline;gap:8px}.fc .rk{font:900 20px "Inter Tight";color:#00463c;min-width:22px}.fc .nm{font-weight:900;font-size:16px;flex:1;min-width:0}.fc .nm small{font-weight:400;color:#5b6b66;font-size:12px}
@@ -320,7 +321,7 @@ details.x .in{padding-bottom:14px;font-size:15px}
 
   <div id="tab-find" hidden>
     <div class="seg" id="fMkt"><button type="button" data-v="kr" class="on">🇰🇷 한국</button><button type="button" data-v="us">🇺🇸 미국</button></div>
-    <div class="seg" id="fMode"><button type="button" data-v="swing" class="on">스윙 · 수일~수주</button><button type="button" data-v="long">중장기 · 수개월 이상</button></div>
+    <div class="seg seg3" id="fMode"><button type="button" data-v="swing" class="on">스윙<small>수일~수주</small></button><button type="button" data-v="long">중장기<small>업황·밸류</small></button><button type="button" data-v="value">가치주<small>저평가 우량</small></button></div>
     <button id="fGo" type="button" class="fgo">종목 찾기</button>
     <div class="status" id="fStatus"></div>
     <div id="fOut"></div>
@@ -360,8 +361,8 @@ details.x .in{padding-bottom:14px;font-size:15px}
 <section class="band"><div class="wrap" id="extra"></div>
 <p class="note">각 위원은 실제 투자자 본인이 아니라 공개된 투자 철학을 바탕으로 한 AI 분석 역할입니다. 점수는 채점 기준 충족도이며 상승 확률이 아닙니다. 수치는 검색 결과를 AI가 정리한 것이라 틀릴 수 있어요. 투자 권유가 아닙니다.</p>
 </section>
-<script src="app.js?v=12010021"></script>
-<script src="features.js?v=12010021"></script>
-<script src="screen.js?v=12010021"></script>
+<script src="app.js?v=12010719"></script>
+<script src="features.js?v=12010719"></script>
+<script src="screen.js?v=12010719"></script>
 </body>
 </html>
