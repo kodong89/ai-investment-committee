@@ -395,4 +395,34 @@ document.addEventListener("aic:render", async () => {
   if (!drawn) { $("ncBox").style.display = "none"; openTV(); $("tvOpen").textContent = "트레이딩뷰 닫기"; } // 계산 서버가 일봉을 안 주면(구버전) 트레이딩뷰를 바로 펼침
   else $("tvOpen").textContent = "트레이딩뷰로 크게 보기";
 });
+
+// ── 종목 최신 뉴스 (분석할 때 펀더멘털 검색과 함께 수집, "다시 찾기"는 Gemini 1회) ─────────────
+const kstStr = ms => { const d = new Date(ms + 9 * 3600e3); return `${d.getUTCMonth() + 1}/${d.getUTCDate()} ${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`; };
+function renderStockNews() {
+  const R = A.R, F = R?.S?.F, box = $("snews");
+  if (!F?.ticker && !F?.name) { box.style.display = "none"; return; }
+  box.style.display = "block";
+  const list = (F.news || []).map(n => typeof n === "string" ? { title: n } : n).filter(n => n.title)
+    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).slice(0, 6);
+  const at = R.newsAt || (R.at ? new Date(R.at).getTime() : null);
+  const srcs = R.S.newsSources || R.S.sources || [];
+  box.innerHTML = `<div class="sh"><b>최신 뉴스</b><small>${at ? `${kstStr(at)} 검색` : ""}</small><button type="button" id="snRe" class="mini">다시 찾기</button></div>
+    ${list.length ? list.map(n => `<div class="it"><div class="mt">${n.effect ? `<span class="ef ${n.effect === "호재" ? "up" : n.effect === "악재" ? "dn" : ""}">${esc(n.effect)}</span>` : ""}${esc(n.date || "")}${n.source ? ` · ${esc(n.source)}` : ""}</div>
+      <div class="tt">${esc(n.title)}</div>${n.why ? `<div class="wy">${esc(n.why)}</div>` : ""}</div>`).join("") : `<div class="it wy">확인된 최근 뉴스가 없어요. "다시 찾기"를 눌러보세요.</div>`}
+    ${srcs.length ? `<details class="evd" style="margin-top:6px"><summary>출처 링크 ${Math.min(srcs.length, 10)}개</summary>${srcs.slice(0, 10).map(x => `<div><a href="${esc(x.uri)}" target="_blank" rel="noopener">${esc(x.title || "링크")}</a></div>`).join("")}</details>` : ""}`;
+}
+$("snews").addEventListener("click", async e => {
+  if (e.target.id !== "snRe" || A.busy) return;
+  const R = A.R, F = R?.S?.F; if (!F) return;
+  if (!A.cfg.key) { e.target.textContent = "API 키 필요"; return; }
+  A.busy = true; e.target.disabled = true; e.target.textContent = "찾는 중…";
+  try {
+    const r = await A.gemini(`오늘은 ${A.today()}. ${F.name || ""}(${F.ticker || ""}, ${F.market || ""}) 종목의 최신 뉴스를 구글 검색으로 찾아라. 최근 30일 이내, 이 회사와 직접 관련된 기사·공시만(실적, 수주·계약, 신제품, 가이던스, 애널리스트 목표가 변경, 증자·소송·규제 등). 날짜가 확인된 것만, 최신순 최대 6개. 루머·출처 불명은 빼라. 한국어.
+설명 없이 JSON 하나만: {"news":[{"date":"YYYY-MM-DD","title":"무슨 일인지(40자)","effect":"호재|악재|중립","why":"주가에 왜 중요한지(35자)","source":"매체명"}]}`, { search: true, label: "종목 뉴스" });
+    F.news = r.data.news || []; R.newsAt = Date.now(); R.S.newsSources = (r.sources || []).slice(0, 10);
+    A.save(); renderStockNews();
+  } catch (err) { e.target.textContent = "실패 · 다시"; e.target.disabled = false; }
+  finally { A.busy = false; }
+});
+document.addEventListener("aic:render", renderStockNews);
 }

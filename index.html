@@ -236,6 +236,11 @@ details.x .in{padding-bottom:14px;font-size:15px}
 .pr .x{min-height:44px;padding:0;background:transparent;border:1px solid rgba(230,245,200,.35);color:var(--lime)}
 .pfb{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
 .wide{width:100%;margin-top:14px}
+.snews{display:none;margin-top:16px;background:rgba(0,0,0,.22);border-radius:16px;padding:12px 14px}
+.snews .sh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.snews .sh b{font-size:16px}.snews .sh small{opacity:.75;font-size:12px;flex:1}
+.snews .it{padding:9px 0;border-top:1px solid rgba(255,255,255,.08)}.snews .it:first-of-type{border-top:0}
+.snews .mt{font-size:12px;opacity:.75}.snews .tt{font-weight:700;font-size:15px;line-height:1.45}.snews .wy{font-size:13px;opacity:.85}
+.snews .ef{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;margin-right:6px;background:rgba(255,255,255,.12)}.snews .ef.up{background:#1d9a64;color:#fff}.snews .ef.dn{background:#d9472f;color:#fff}
 .tvw{display:none;margin-top:16px;background:rgba(0,0,0,.22);border-radius:16px;padding:12px 14px}
 .tvh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tvh b{font-size:16px}.tvh small{font-size:12px;color:var(--lime);opacity:.8;flex:1}
 #tvBox{height:0;overflow:hidden;border-radius:10px}#tvBox.on{height:min(70vh,560px);margin-top:10px}
@@ -296,6 +301,7 @@ details.x .in{padding-bottom:14px;font-size:15px}
         <div id="ncBox" style="display:none"><div id="ncPrice" style="height:250px;margin-top:8px"></div><div id="ncCci" style="height:90px"></div>
           <div id="ncInfo" style="font-size:12.5px;line-height:1.7;color:#cfe3da;margin-top:6px"></div></div>
         <button type="button" id="tvOpen" class="mini" style="margin-top:10px">트레이딩뷰로 크게 보기</button><div id="tvBox"></div></div>
+      <div class="snews" id="snews"></div>
       <div class="tools" id="tools">
         <div class="tool">
           <div class="tt">내 매수 근거 검증 <small>무조건 동의하지 않는 리스크 분석가</small></div>
