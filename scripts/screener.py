@@ -20,6 +20,7 @@ import requests, pandas as pd
 import yfinance as yf
 sys.path.insert(0, "scripts")
 import backtest as B
+import swingplan as SP
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
 TOP_N, FUND_N = 15, 40
@@ -436,6 +437,117 @@ def p_value(x, mkt):
     return min(25, s)
 
 
+# ── 스윙 찾기: 진입 계획 고정·추적 (plans.json에 저장, 실행 사이에도 유지) ─────────────
+PLAN_FILE = "plans.json"
+try:
+    PL = json.load(open(PLAN_FILE, encoding="utf-8"))
+except Exception:
+    PL = {}
+MAX_ACTIVE, MAX_NEW = 30, 12
+
+
+def index_regime_series(idx):
+    """지수 일봉 → 날짜별 상승장 여부(200일선 위)"""
+    c = [r[4] for r in idx]; s200 = B.sma(c, 200)
+    return {r[0]: (s200[k] is not None and c[k] > s200[k]) for k, r in enumerate(idx)}
+
+
+def plan_market(mkt, data, uni, rows, idx):
+    M = PL.setdefault(mkt, {"last": None, "active": [], "history": [], "cool": {}})
+    as_of = max((b[-1][0] for b in data.values()), default=None)
+    if not as_of:
+        return None
+    bull = index_regime_series(idx) if idx else {}
+    def bull_on(d):
+        ks = [k for k in bull if k <= d]
+        return bull[max(ks)] if ks else False
+    today_events, Icache = [], {}
+    def ind(t):
+        if t not in Icache:
+            Icache[t] = B.indicators(data[t])
+        return Icache[t]
+    fresh = M.get("last") != as_of  # 같은 거래일에 다시 돌면(예비 실행) 상태를 또 진행하지 않음
+    if fresh:
+        keep = []
+        for p in M["active"]:
+            t = p["ticker"]; b = data.get(t)
+            if not b:
+                keep.append(p); continue
+            I = ind(t)
+            for k, bar in enumerate(b):
+                if bar[0] <= p["last"]:
+                    continue
+                fx = (FC.get(t) or {}).get("fx") or {}
+                ets = fx.get("earn_ts"); earn_soon = False
+                if ets:
+                    dd = (dt.datetime.utcfromtimestamp(ets).date() - dt.date.fromisoformat(bar[0])).days
+                    earn_soon = 0 <= dd <= 3
+                ev = SP.step(p, I, k, regime_ok=bull_on(bar[0]), earn_soon=earn_soon, cost=0.001 if mkt == "us" else 0.0025)
+                p["last"] = bar[0]; p["price"] = round(b[k][4], 4)
+                if ev:
+                    p.setdefault("events", []).append({"d": bar[0], "s": p["status"], "why": p.get("why", "")})
+                    if ev == "enter":
+                        p["in"] = bar[0]
+                    if bar[0] == as_of:
+                        today_events.append({"ticker": t, "ev": ev})
+                if p["status"] in ("MISSED", "CANCELLED", "CLOSED"):
+                    break
+            if p["status"] in ("MISSED", "CANCELLED", "CLOSED"):
+                p["end"] = p["last"]; M["history"].insert(0, p)
+                M["cool"][t] = (dt.date.fromisoformat(p["end"]) + dt.timedelta(days=7)).isoformat()  # 끝난 뒤 5거래일은 새 계획 금지
+            else:
+                keep.append(p)
+        M["active"] = keep
+        # 새 계획: 활성 계획이 없고 쉬는 기간이 아닌 종목에서 패턴 감지
+        have = {p["ticker"] for p in M["active"]}
+        rk = sorted([x for x in rows if x.get("rs63") is not None], key=lambda x: x["rs63"])
+        rs_rank = {x["ticker"]: (i + 1) / len(rk) for i, x in enumerate(rk)}
+        cands = []
+        for x in rows:
+            t = x["ticker"]
+            if t in have or M["cool"].get(t, "") > as_of or data[t][-1][0] != as_of:
+                continue
+            I = ind(t); d = SP.detect(I, len(data[t]) - 1)
+            if not d:
+                continue
+            fx = (FC.get(t) or {}).get("fx")
+            if fx:  # 좋은 기업 관문: 적자이면서 고성장도 아니면 제외 (재무 자료가 없으면 기술적 신호만으로 허용)
+                loss = (fx.get("margin") is not None and fx["margin"] < 0) or (mkt == "kr" and fx.get("roe") is not None and fx["roe"] < 0)
+                if loss and (fx.get("rev_growth") is None or fx["rev_growth"] < 0.10):
+                    continue
+            score = (30 if d["pattern"] in SP.VERIFIED else 0) + 20 * rs_rank.get(t, 0.5) + (p_fund(fx) if fx else 10) + 5 * min(d["rr"], 4)
+            cands.append((score, x, d, fx))
+        cands.sort(key=lambda z: -z[0])
+        room = max(0, MAX_ACTIVE - len(M["active"]))
+        for score, x, d, fx in cands[:min(MAX_NEW, room)]:
+            t = x["ticker"]
+            p = {**d, "id": f"{t}-{as_of}", "ticker": t, "code": x.get("code", t), "name": x.get("name") or t, "ind": x.get("sector"), "sec": x.get("sector_big"),
+                 "verified": d["pattern"] in SP.VERIFIED, "status": "WAIT", "age": 0, "created": as_of, "last": as_of, "price": x["price"],
+                 "score": round(score, 1), "rs63": x.get("rs63"), "events": [{"d": as_of, "s": "WAIT", "why": "계획 생성"}],
+                 "fund": {k: fx.get(k) for k in ("per", "fpe", "pbr", "roe", "rev_growth", "eps_growth")} if fx else None}
+            M["active"].append(p); today_events.append({"ticker": t, "ev": "new"})
+        M["history"] = M["history"][:300]
+        M["last"] = as_of; M["today"] = today_events
+    hist = M["history"]
+    closed = [p for p in hist if p["status"] == "CLOSED"]
+    rs = [p["r"] for p in closed]
+    rec = {"n": len(rs), "win": round(sum(1 for r in rs if r > 0) / len(rs) * 100, 1) if rs else None,
+           "avg_r": round(sum(rs) / len(rs), 2) if rs else None, "recent": closed[:8],
+           "missed": sum(1 for p in hist if p["status"] == "MISSED"), "cancelled": sum(1 for p in hist if p["status"] == "CANCELLED")}
+    today = {e["ticker"]: e["ev"] for e in M.get("today", [])}
+    act = M["active"]
+    for p in act:
+        p["dist"] = round((p["trigger"] / p["price"] - 1) * 100, 1) if p.get("price") else None
+        p["today"] = today.get(p["ticker"])
+    ended_today = [p for p in hist if p.get("end") == as_of and p["status"] in ("MISSED", "CANCELLED", "CLOSED")]
+    entry = sorted([p for p in act if p["status"] == "ENTRY"], key=lambda p: (-p["verified"], -p["score"]))
+    return {"as_of": as_of, "regime_bull": bull_on(as_of) if bull else None,
+            "entry": [p for p in entry if p["verified"]][:3], "entry_ref": [p for p in entry if not p["verified"]][:3],
+            "wait": sorted([p for p in act if p["status"] == "WAIT"], key=lambda p: (-p["verified"], p["dist"] if p["dist"] is not None else 99))[:15],
+            "hold": [p for p in act if p["status"] == "HOLD"], "ended_today": ended_today, "record": rec,
+            "new_today": sum(1 for e in M.get("today", []) if e["ev"] == "new")}
+
+
 def run_market(mkt, uni, idx_t, min_val):
     idx = B.load(idx_t); ic = [r[4] for r in idx] if idx else []
     idx_r63 = ret(ic, 63); reg = None
@@ -524,7 +636,12 @@ def run_market(mkt, uni, idx_t, min_val):
     top_cycles = sorted(([k, v] for k, v in cyc.items() if v["n"] >= 4), key=lambda kv: -kv[1]["pts"])
     print(mkt, "대상", len(uni), "데이터", len(data), "스윙 1차", len(sw), "중장기 1차", len(lg), "조회", len(need))
     print(mkt, "가치주 후보", len(val), "재무 조회", FETCHED[mkt])
-    return {"regime": reg, "universe_n": len(uni), "data_n": len(data), "swing_pass": len(sw), "long_pass": len(lg), "value": vtop, "value_pass": len(val),
+    try:
+        plans = plan_market(mkt, data, uni, liq, idx)
+        print(mkt, "계획", plans and {k: len(plans[k]) for k in ("entry", "entry_ref", "wait", "hold", "ended_today")}, "새 계획", plans and plans["new_today"])
+    except Exception as e:
+        import traceback; traceback.print_exc(); plans = None
+    return {"regime": reg, "plans": plans, "universe_n": len(uni), "data_n": len(data), "swing_pass": len(sw), "long_pass": len(lg), "value": vtop, "value_pass": len(val),
             "fund_cover": sum(1 for x in liq if FC.get(x["ticker"])), "liq_n": len(liq),
             "as_of": max((x["date"] for x in rows), default=None), "swing": swing, "long": long_,
             "cycles_top": top_cycles[:6], "cycles_bottom": top_cycles[-4:][::-1] if len(top_cycles) > 6 else []}
@@ -571,6 +688,8 @@ def main():
         compare(R, O)
     with open("screener.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
+    with open(PLAN_FILE, "w", encoding="utf-8") as f:
+        json.dump(PL, f, ensure_ascii=False, separators=(",", ":"))
     with open(FC_FILE, "w", encoding="utf-8") as f:
         json.dump(FC, f, ensure_ascii=False, separators=(",", ":"))
     for m, R in out["markets"].items():

@@ -204,6 +204,13 @@ details.x .in{padding-bottom:14px;font-size:15px}
 .sigline{margin-top:8px;font-size:14px;background:#fde1db;color:#8a2412;border-radius:10px;padding:6px 10px}
 .fc .ln{font-size:13px;color:#33433e}.fc .ln b{color:#0f1a17}.fc .cat{font-size:13px;background:#fff8e1;border-radius:8px;padding:4px 8px;margin-top:6px}
 .newsAt{font-size:12px;color:#cfe3da;opacity:.85;margin-left:auto;text-align:right}
+.sw-h{margin:18px 0 6px;font-size:17px;font-weight:900;color:var(--lime)}.sw-h small{font-weight:500;font-size:12px;opacity:.8;margin-left:6px}
+.pc{display:block;width:100%;text-align:left;background:#fff;color:#0f1a17;border-radius:14px;padding:12px 14px;margin-top:8px;font:400 14px/1.55 "Noto Sans KR"}
+.pc .hd{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.pc .nm{font-weight:900;font-size:16px}.pc .nm small{font-weight:400;color:#5b6b66;font-size:12px}
+.pc .bd{font-size:12px;font-weight:800;padding:1px 8px;border-radius:999px;background:#e6f5c8;color:#00463c}.pc .bd.ref{background:#eef3f0;color:#5b6b66}.pc .bd.go{background:#1d9a64;color:#fff}
+.pc .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin:8px 0 4px}.pc .grid div{font-size:12.5px;color:#5b6b66}.pc .grid b{display:block;font-size:16px;color:#0f1a17;font-family:"Inter Tight","Noto Sans KR"}
+.pc .ln{font-size:13px;color:#33433e}.pc.mini{padding:9px 12px}.pc.mini .ln{font-size:12.5px}
+.sw-empty{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;margin-top:8px;font-size:14px}
 .ghost2{width:100%;margin:10px 0 4px;min-height:44px;border-radius:12px;border:1px dashed currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.9}
 .hsig{padding:6px 0;border-top:1px solid rgba(127,127,127,.2);font-size:14px}.hsig small{opacity:.75}
 .tag2.g{background:#d6f3e4;color:#14633f}.tag2.r{background:#fde1db;color:#8a2412}.tag2.y{background:#fff1c7;color:#7a5200}
@@ -283,8 +290,7 @@ details.x .in{padding-bottom:14px;font-size:15px}
   <h1>AI 투자위원회</h1>
   <nav class="tabs" id="tabs">
     <button type="button" data-t="ana" class="on">종목 분석</button>
-    <button type="button" data-t="find">종목 찾기</button>
-    <button type="button" data-t="news">수혜주 찾기</button>
+    <button type="button" data-t="swing">스윙 찾기</button>
     <button type="button" data-t="pf">내 포트폴리오</button>
   </nav>
 
@@ -319,22 +325,10 @@ details.x .in{padding-bottom:14px;font-size:15px}
   </div>
   </div>
 
-  <div id="tab-find" hidden>
-    <div class="seg" id="fMkt"><button type="button" data-v="kr" class="on">🇰🇷 한국</button><button type="button" data-v="us">🇺🇸 미국</button></div>
-    <div class="seg seg3" id="fMode"><button type="button" data-v="swing" class="on">스윙<small>수일~수주</small></button><button type="button" data-v="long">중장기<small>업황·밸류</small></button><button type="button" data-v="value">가치주<small>저평가 우량</small></button></div>
-    <button id="fGo" type="button" class="fgo">종목 찾기</button>
-    <div class="status" id="fStatus"></div>
-    <div id="fOut"></div>
-  </div>
-
-  <div id="tab-news" hidden>
-    <form id="nf">
-      <input id="nText" placeholder="뉴스나 이슈 (예: 미국 전력망 투자 확대, 엔비디아 실적 서프라이즈)" autocomplete="off" required>
-      <button id="nGo" type="submit">수혜주 찾기</button>
-    </form>
-    <button id="nSig" type="button" class="ghost2">🔎 이슈 없이 최근 숨은 신호만 보기</button>
-    <div class="status" id="nStatus"></div>
-    <div id="nOut"></div>
+  <div id="tab-swing" hidden>
+    <div class="seg" id="sMkt"><button type="button" data-v="kr" class="on">🇰🇷 한국</button><button type="button" data-v="us">🇺🇸 미국</button></div>
+    <div class="status" id="sStatus"></div>
+    <div id="sOut"></div>
   </div>
 
   <div id="tab-pf" hidden>
@@ -361,8 +355,8 @@ details.x .in{padding-bottom:14px;font-size:15px}
 <section class="band"><div class="wrap" id="extra"></div>
 <p class="note">각 위원은 실제 투자자 본인이 아니라 공개된 투자 철학을 바탕으로 한 AI 분석 역할입니다. 점수는 채점 기준 충족도이며 상승 확률이 아닙니다. 수치는 검색 결과를 AI가 정리한 것이라 틀릴 수 있어요. 투자 권유가 아닙니다.</p>
 </section>
-<script src="app.js?v=12010719"></script>
-<script src="features.js?v=12010719"></script>
-<script src="screen.js?v=12010719"></script>
+<script src="app.js?v=12010832"></script>
+<script src="features.js?v=12010832"></script>
+<script src="swing.js?v=12010832"></script>
 </body>
 </html>
