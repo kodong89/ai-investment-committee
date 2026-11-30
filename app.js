@@ -417,7 +417,12 @@ function makePlan(F, T) {
   const stop = lev ? entry * 0.93 : Math.max(useSup ? supStop : atrStop, entry * 0.92);
   const risk = entry - stop;
   const poc = num(T.overhead_poc);
-  const levels = [num(T.resistance), poc, num(T.high_52w)].filter(v => v && v > entry).sort((a, b) => a - b);
+  // 위쪽 저항 후보: 계산 서버의 1년 주요 고점 목록(v8) + 차트 일봉(6개월)에서 찾은 고점 + 가장 가까운 저항·매물대·52주 고점
+  const piv = [];
+  const S6 = T.series;
+  if (S6?.h?.length > 20) for (let i = 5; i < S6.h.length - 5; i++) { const w = S6.h.slice(i - 5, i + 6); if (S6.h[i] === Math.max(...w)) piv.push(S6.h[i]); }
+  const raw = [...(T.resistances || []).map(num), ...piv, num(T.resistance), poc, num(T.high_52w)].filter(v => v && v > entry).sort((a, b) => a - b);
+  const levels = []; for (const v of raw) if (!levels.length || v - levels[levels.length - 1] > 0.5 * atr) levels.push(v); // ATR 반 개 안쪽은 같은 저항으로
   // 현재가에서 ATR 1개 이내의 저항은 목표가 아니라 '돌파해야 할 벽' → 그 위 다음 저항(없으면 2R)을 목표로
   const near = levels.filter(v => v - entry < atr);
   const breakout = near.length ? Math.max(...near) : null;
@@ -431,7 +436,7 @@ function makePlan(F, T) {
   const acct = clamp(num($("riskPct").value) ?? num(cfg.riskPct) ?? 1.5, 0.1, 5);
   const cap = clamp(num($("maxPos").value) ?? num(cfg.maxPos) ?? 30, 5, 100);
   const size = clamp(acct / 100 / riskPct * 100, 0, cap);
-  return { entry, atr, atrEst, atrPct: atr / entry, atrStop, supStop, useSup, stop, riskPct, target, far, rr, target2R, size, acct, cap, base, lev, breakout, exitEma: num(T.ema20) };
+  return { entry, atr, atrEst, atrPct: atr / entry, atrStop, supStop, useSup, stop, riskPct, target, far, rr, target2R, levels: levels.slice(0, 5), size, acct, cap, base, lev, breakout, exitEma: num(T.ema20) };
 }
 
 // ── 4. 위원 분석 ──────────────────────────────────────────
@@ -564,6 +569,7 @@ function renderHero() {
       <div>손익비<span style="color:${P.rr == null ? "inherit" : P.rr >= 2 ? "#1d9a64" : "#d9472f"}">${P.rr == null ? "2.0R" : P.rr.toFixed(1) + " : 1"}</span></div>
       <div>권장 비중<span>${P.size.toFixed(1)}%</span></div></div>` : ""}
     ${P ? `<div class="mline" style="color:#0f1a17"><b>청산 규칙</b> · ${P.lev ? `레버리지 ETF: -7% 손절, 최대 2주 보유` : `익절 없이 보유 · EMA20${P.exitEma ? "(" + fmt(r2(P.exitEma)) + ")" : ""} 종가 이탈 시 전량 청산 · 목표가는 참고용`}</div>` : ""}
+    ${P?.levels?.length ? `<div class="mline">위쪽 저항 ${P.levels.map(v => `${fmt(r2(v))}(+${pct((v - P.entry) / P.entry)})`).join(" · ")}</div>` : ""}
     ${P?.far ? `<div class="mline">다음 저항 ${fmt(r2(P.far))}(+${pct((P.far - P.entry) / P.entry)})은 너무 멀어서 목표를 3R로 잡았어요</div>` : ""}
     ${F.next_earnings_date ? `<div class="mline">다음 실적 발표 ${esc(F.next_earnings_date)}</div>` : ""}`;
 }
