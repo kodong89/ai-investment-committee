@@ -79,7 +79,7 @@ function card(x, i, m, mode) {
   return `<button type="button" class="fc" data-t="${esc(m === "kr" ? x.code : x.ticker)}" data-m="${m}">
     <div class="hd"><span class="rk">${i + 1}</span><span class="nm">${esc(x.name)}${kind(x) ? ` <span class="kd">(${esc(kind(x))})</span>` : ""} <small>${esc(m === "kr" ? x.code : x.ticker)} · ${money(x.price, m)}</small></span><span class="sc">${x.score}<small>점</small></span></div>
     <div class="chips">${chgChips(x, i)}${x.signal ? `<span class="sig">🚀 ${esc(x.state)}</span>` : mode === "swing" ? `<span class="stt">${esc(x.state)}</span>` : x.cycle ? `<span class="stt">업황 ${esc(x.cycle.label)}</span>` : ""}${mode === "long" && x.signal === false && /돌파 중/.test(x.state || "") ? `<span class="stt">${esc(x.state)}</span>` : ""}${warn ? `<span class="wrn">실적 임박</span>` : ""}${chips}</div>
-    ${x.chg?.state_prev && cat(x.chg.state_prev) !== cat(x.state) ? `<div class="ln chgl">어제 <s>${esc(x.chg.state_prev)}</s> → 오늘 <b>${esc(x.state)}</b></div>` : ""}
+    ${x.chg?.state_prev && stCat(x.chg.state_prev) !== stCat(x.state) ? `<div class="ln chgl">어제 <s>${esc(x.chg.state_prev)}</s> → 오늘 <b>${esc(x.state)}</b></div>` : ""}
     ${lines.map(l => `<div class="ln">${l}</div>`).join("")}
     ${cat ? `<div class="cat">📅 ${esc(cat.catalyst || "")}${cat.risk ? `<br>⚠ ${esc(cat.risk)}` : ""}${cat.date ? ` <small>(${esc(cat.date)})</small>` : ""}</div>` : ""}
   </button>`;
@@ -92,7 +92,7 @@ function chgChips(x, i) {
   const d = (c.rank_prev ?? i + 1) - (i + 1);
   return d > 0 ? `<span class="up">▲${d}</span>` : d < 0 ? `<span class="dn">▼${-d}</span>` : "";
 }
-const cat = st => String(st || "").split(" · ")[0].replace(/\s*\(.*$/, ""); // 상태 종류만 비교(퍼센트 변화는 무시)
+const stCat = st => String(st || "").split(" · ")[0].replace(/\s*\(.*$/, ""); // 상태 종류만 비교(퍼센트 변화는 무시)
 const md = d => d ? `${+d.slice(5, 7)}/${+d.slice(8, 10)}` : "";
 
 function render() {
