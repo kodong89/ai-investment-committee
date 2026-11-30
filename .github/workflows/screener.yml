@@ -5,7 +5,9 @@ on:
     paths: ["scripts/screener.py", ".github/workflows/screener.yml"]
   schedule:
     - cron: "41 7 * * 1-5"    # 한국 장 마감 후 (KST 16:41)
+    - cron: "13 10 * * 1-5"   # 예비 (KST 19:13) — GitHub 예약 실행이 밀리거나 빠지는 경우 대비
     - cron: "29 22 * * 1-5"   # 미국 장 마감 후 (KST 07:29)
+    - cron: "7 1 * * 2-6"     # 예비 (KST 10:07)
 permissions:
   contents: write
 concurrency: { group: screener, cancel-in-progress: false }
