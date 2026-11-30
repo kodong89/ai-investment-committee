@@ -156,10 +156,13 @@ def tech(t, b, idx_r63):
     piv = sorted({round(h[k], 4) for k in range(max(5, n - 250), n - 4) if h[k] == max(h[k - 5:k + 6]) and h[k] > px + atr})
     target, blue = (piv[0], False) if piv else (px + 3 * atr, True)
     rr = (target - px) / risk if risk > 0 else None
+    vr = v[n] / I["v20"][n] if B.ok(I["v20"][n]) and I["v20"][n] else None
     if B.sig_mine_combo(I, n):
-        state, sk = "오늘 진입 신호", 0
+        state, sk = "진입 신호 · 내 매매법 조건 전부 충족", 0
+    elif px > hi20 and vr and vr >= 1.2 and px > e20:
+        state, sk = f"진입 신호 · 20일 고점 돌파 + 거래량 {vr:.1f}배", 0
     elif px > hi20:
-        state, sk = "돌파 중 (거래량·CCI 확인 필요)", 1
+        state, sk = f"돌파 중 · 거래량 부족 ({vr:.1f}배)" if vr else "돌파 중", 1
     elif B.ok(cci) and cci < -100 and px > e50:
         state, sk = "눌림 (CCI -100 아래, 반등 대기)", 2
     else:
@@ -171,7 +174,7 @@ def tech(t, b, idx_r63):
             "above200": px > s200, "s50_over_200": s50 > s200, "above200_prev": B.ok(s200p) and c[n - 40] > s200p,
             "ribbon": B.ok(e10, e20, e50) and e10 > e20 > e50, "above_e20": px > e20, "ud": None if ud is None else round(ud, 2),
             "rv5": None if rv5 is None else round(rv5, 2), "stop": round(stop, 2), "target": round(target, 2), "rr": None if rr is None else round(rr, 2),
-            "blue_sky": blue, "state": state, "state_rank": sk, "ema20": round(e20, 2)}
+            "blue_sky": blue, "state": state, "state_rank": sk, "signal": sk == 0, "vol_ratio": None if vr is None else round(vr, 2), "ema20": round(e20, 2)}
 
 
 def cycle_map(rows, key):
@@ -403,7 +406,7 @@ def run_market(mkt, uni, idx_t, min_val):
             parts = {"밸류": p_value(x, mkt), "업황": round(cy, 1), "재무": pf,
                      "추세": 5 * x["above200"] + 5 * ((x["r126"] or 0) > 0) + 5 * ((x["rs63"] or 0) > 0), "수급": fl}
         keep = {k: x.get(k) for k in ("ticker", "code", "name", "price", "date", "atr_pct", "r63", "r126", "rs63", "from_high", "ud", "rv5",
-                                      "flow20", "flow5_pos", "stop", "target", "rr", "blue_sky", "state", "state_rank", "ema20", "earn_days", "upside", "cycle_name")}
+                                      "flow20", "flow5_pos", "stop", "target", "rr", "blue_sky", "state", "state_rank", "signal", "vol_ratio", "ema20", "earn_days", "upside", "cycle_name")}
         keep.update({"ind": x.get("sector"), "sec": x.get("sector_big"), "cycle": x["cycle"], "catalysts": notes, "parts": parts, "score": round(sum(parts.values())),
                      "fund": {k: (round(v * 100, 1) if k in ("rev_growth", "eps_growth", "margin", "roe") and v is not None else (round(v, 2) if isinstance(v, float) else v))
                               for k, v in fx.items() if k not in ("earn_ts",)}})
@@ -427,10 +430,43 @@ def run_market(mkt, uni, idx_t, min_val):
             "cycles_top": top_cycles[:6], "cycles_bottom": top_cycles[-4:][::-1] if len(top_cycles) > 6 else []}
 
 
+def snapshot(R):
+    return {mode: {x["ticker"]: {"rank": i + 1, "state": x["state"], "state_rank": x["state_rank"]} for i, x in enumerate(R.get(mode, []))} for mode in ("swing", "long")}
+
+
+def compare(R, old):
+    """직전 거래일 결과와 비교: 같은 날 다시 돌리면 그 전 거래일과 비교를 유지"""
+    if not old:
+        return
+    if old.get("as_of") == R.get("as_of"):
+        prev, prev_as_of = old.get("prev"), old.get("prev_as_of")
+    else:
+        prev, prev_as_of = snapshot(old), old.get("as_of")
+    if not prev:
+        return
+    R["prev"], R["prev_as_of"] = prev, prev_as_of
+    for mode in ("swing", "long"):
+        P = prev.get(mode, {})
+        for i, x in enumerate(R.get(mode, [])):
+            p = P.get(x["ticker"])
+            x["chg"] = {"new": p is None, "rank_prev": p["rank"] if p else None, "state_prev": p["state"] if p else None,
+                        "signal_new": bool(x.get("signal")) and (p is None or p["state_rank"] != 0)}
+        R[f"{mode}_out"] = [t for t in P if t not in {x["ticker"] for x in R.get(mode, [])}]
+
+
 def main():
+    try:
+        old = json.load(open("screener.json", encoding="utf-8"))
+    except Exception:
+        old = {}
     out = {"updated": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "markets": {}}
     out["markets"]["us"] = run_market("us", us_universe(), "^IXIC", 30e6)
     out["markets"]["kr"] = run_market("kr", kr_universe(), "^KS11", 5e9)
+    for m in ("us", "kr"):
+        R, O = out["markets"][m], (old.get("markets") or {}).get(m)
+        if not R.get("as_of") and O:  # 이번 계산이 실패하면 예전 결과 유지
+            out["markets"][m] = O; continue
+        compare(R, O)
     with open("screener.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     for m, R in out["markets"].items():

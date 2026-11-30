@@ -78,11 +78,21 @@ function card(x, i, m, mode) {
   const cat = CAT[`${m}:${x.ticker}`];
   return `<button type="button" class="fc" data-t="${esc(m === "kr" ? x.code : x.ticker)}" data-m="${m}">
     <div class="hd"><span class="rk">${i + 1}</span><span class="nm">${esc(x.name)}${kind(x) ? ` <span class="kd">(${esc(kind(x))})</span>` : ""} <small>${esc(m === "kr" ? x.code : x.ticker)} · ${money(x.price, m)}</small></span><span class="sc">${x.score}<small>점</small></span></div>
-    <div class="chips">${mode === "swing" ? `<span class="stt">${esc(x.state)}</span>` : x.cycle ? `<span class="stt">업황 ${esc(x.cycle.label)}</span>` : ""}${warn ? `<span class="wrn">실적 임박</span>` : ""}${chips}</div>
+    <div class="chips">${chgChips(x, i)}${x.signal ? `<span class="sig">🚀 ${esc(x.state)}</span>` : mode === "swing" ? `<span class="stt">${esc(x.state)}</span>` : x.cycle ? `<span class="stt">업황 ${esc(x.cycle.label)}</span>` : ""}${mode === "long" && x.signal === false && /돌파 중/.test(x.state || "") ? `<span class="stt">${esc(x.state)}</span>` : ""}${warn ? `<span class="wrn">실적 임박</span>` : ""}${chips}</div>
+    ${x.chg?.state_prev && x.chg.state_prev !== x.state ? `<div class="ln chgl">어제 <s>${esc(x.chg.state_prev)}</s> → 오늘 <b>${esc(x.state)}</b></div>` : ""}
     ${lines.map(l => `<div class="ln">${l}</div>`).join("")}
     ${cat ? `<div class="cat">📅 ${esc(cat.catalyst || "")}${cat.risk ? `<br>⚠ ${esc(cat.risk)}` : ""}${cat.date ? ` <small>(${esc(cat.date)})</small>` : ""}</div>` : ""}
   </button>`;
 }
+
+// 직전 거래일 대비: NEW, 순위 ▲▼
+function chgChips(x, i) {
+  const c = x.chg; if (!c) return "";
+  if (c.new) return `<span class="new">NEW</span>`;
+  const d = (c.rank_prev ?? i + 1) - (i + 1);
+  return d > 0 ? `<span class="up">▲${d}</span>` : d < 0 ? `<span class="dn">▼${-d}</span>` : "";
+}
+const md = d => d ? `${+d.slice(5, 7)}/${+d.slice(8, 10)}` : "";
 
 function render() {
   const m = S.mkt, mode = S.mode, R = J?.markets?.[m];
@@ -94,6 +104,9 @@ function render() {
       <div><b>${m === "kr" ? "한국" : "미국"} · ${mode === "swing" ? "스윙" : "중장기"}</b> · 기준일 ${esc(R.as_of || "—")} 종가</div>
       <div style="font-size:13px;color:#5b6b66">대상 ${R.data_n}종목 → 1차 조건 통과 ${mode === "swing" ? R.swing_pass : R.long_pass} → 상위 ${L.length}</div>
       <div style="font-size:13px;color:#5b6b66">점수 비중: ${WHY[mode]}</div>${warn}
+      ${(() => { const sig = L.filter(x => x.signal), nw = L.filter(x => x.chg?.new), out = (R[mode + "_out"] || []).length;
+        return `${sig.length ? `<div class="sigline">🚀 오늘 진입 신호: <b>${sig.map(x => esc(x.name)).join(", ")}</b>${sig.some(x => x.chg?.signal_new) ? " (새로 발생)" : ""}</div>` : `<div style="font-size:13px;margin-top:6px">오늘 진입 신호 종목은 없어요. "돌파 대기"인 종목이 20일 고점을 거래량과 함께 넘으면 여기에 떠요.</div>`}
+        ${R.prev_as_of ? `<div style="font-size:13px;color:#5b6b66;margin-top:2px">직전 거래일(${md(R.prev_as_of)}) 대비: 새로 ${nw.length} · 빠짐 ${out}</div>` : ""}`; })()}
       ${cyc ? `<h4 style="margin:10px 0 4px">업황 좋은 업종</h4><div>${cyc}</div>` : ""}</div>
     ${L.length ? L.map((x, i) => card(x, i, m, mode)).join("") : `<div class="rc" style="margin-top:8px">조건을 통과한 종목이 없어요. ${mode === "swing" ? "하락장에서는 200일선 위 종목이 거의 없어서 그래요." : ""}</div>`}
     ${L.length ? `<button id="fCat" type="button" class="ghost2">📅 촉매 뉴스 확인 (상위 10개 · API 1회)</button>` : ""}
