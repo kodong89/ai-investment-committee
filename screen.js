@@ -51,7 +51,7 @@ const kind = x => {
 async function load(force) {
   if (J && !force) return J;
   const r = await fetch("screener.json?t=" + Math.floor(Date.now() / 6e5));
-  if (!r.ok) throw new Error("아직 결과가 없어요. 첫 계산이 끝나면(약 10~20분) 다시 눌러 주세요.");
+  if (!r.ok) throw new Error(`결과 파일을 못 불러왔어요 (HTTP ${r.status}). 잠시 뒤 다시 눌러 주세요.`);
   J = await r.json(); return J;
 }
 
@@ -91,7 +91,7 @@ function render() {
   const warn = rg && rg !== "상승장" ? `<div style="margin-top:6px;color:#8a2412"><b>지금 ${m === "kr" ? "한국" : "미국"} 시장은 ${esc(rg)}이에요.</b> ${mode === "swing" ? "백테스트상 신규 매수는 상승장에서만 유리했어요. 관심 목록으로 두고 지수가 200일선을 회복하면 보세요." : "중장기는 분할 매수로 천천히 접근하세요."}</div>` : "";
   const cyc = (R.cycles_top || []).slice(0, 5).map(([k, v]) => `<span class="tag2" style="margin:2px 4px 2px 0">${esc(k)} · ${esc(v.label)} ${v.breadth}%</span>`).join("");
   $("fOut").innerHTML = `<div class="rc" style="margin-top:10px">
-      <div><b>${m === "kr" ? "한국" : "미국"} · ${mode === "swing" ? "스윙" : "중장기"}</b> · 기준일 ${esc(R.as_of || "—")}</div>
+      <div><b>${m === "kr" ? "한국" : "미국"} · ${mode === "swing" ? "스윙" : "중장기"}</b> · 기준일 ${esc(R.as_of || "—")} 종가</div>
       <div style="font-size:13px;color:#5b6b66">대상 ${R.data_n}종목 → 1차 조건 통과 ${mode === "swing" ? R.swing_pass : R.long_pass} → 상위 ${L.length}</div>
       <div style="font-size:13px;color:#5b6b66">점수 비중: ${WHY[mode]}</div>${warn}
       ${cyc ? `<h4 style="margin:10px 0 4px">업황 좋은 업종</h4><div>${cyc}</div>` : ""}</div>
@@ -103,10 +103,10 @@ function render() {
 async function show(force) {
   $("fStatus").textContent = "불러오는 중…";
   try { await load(force); $("fStatus").textContent = `갱신 ${new Date(J.updated).toLocaleString("ko-KR")}`; render(); }
-  catch (e) { $("fStatus").textContent = ""; $("fOut").innerHTML = `<div class="rc">${esc(e.message)}</div>`; }
+  catch (e) { $("fStatus").textContent = ""; $("fOut").innerHTML = `<div class="rc">종목 찾기 오류: ${esc(e.message || e)}<br><small>인터넷 연결을 확인하고 다시 눌러 주세요. 계속 안 되면 이 화면을 캡처해서 알려주세요.</small></div>`; }
 }
 
-$("fGo").addEventListener("click", () => show(true));
+$("fGo").addEventListener("click", () => { $("fOut").innerHTML = ""; show(true); });
 $("fOut").addEventListener("click", async e => {
   if (e.target.closest("#fCat")) { e.stopPropagation(); return catalysts(); }
   const b = e.target.closest(".fc"); if (!b || A.busy) return;
