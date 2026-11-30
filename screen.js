@@ -114,7 +114,7 @@ function render() {
       <div style="font-size:13px;color:#5b6b66">점수 비중: ${WHY[mode]}</div>${warn}
       ${(() => { const sig = L.filter(x => x.signal), nw = L.filter(x => x.chg?.new), out = (R[mode + "_out"] || []).length;
         return `${sig.length ? `<div class="sigline">🚀 오늘 진입 신호: <b>${sig.map(x => esc(x.name)).join(", ")}</b>${sig.some(x => x.chg?.signal_new) ? " (새로 발생)" : ""}</div>` : `<div style="font-size:13px;margin-top:6px">오늘 진입 신호 종목은 없어요. "돌파 대기"인 종목이 20일 고점을 거래량과 함께 넘으면 여기에 떠요.</div>`}
-        ${R.prev_as_of ? `<div style="font-size:13px;color:#5b6b66;margin-top:2px">직전 거래일(${md(R.prev_as_of)}) 대비: 새로 ${nw.length} · 빠짐 ${out}</div>` : ""}`; })()}
+        ${R.prev_as_of && L.some(x => x.chg) ? `<div style="font-size:13px;color:#5b6b66;margin-top:2px">직전 거래일(${md(R.prev_as_of)}) 대비: 새로 ${nw.length} · 빠짐 ${out}</div>` : ""}`; })()}
       ${cyc ? `<h4 style="margin:10px 0 4px">업황 좋은 업종</h4><div>${cyc}</div>` : ""}</div>
     ${L.length ? L.map((x, i) => card(x, i, m, mode)).join("") : `<div class="rc" style="margin-top:8px">조건을 통과한 종목이 없어요. ${mode === "swing" ? "하락장에서는 200일선 위 종목이 거의 없어서 그래요." : ""}</div>`}
     ${L.length ? `<button id="fCat" type="button" class="ghost2">📅 촉매 뉴스 확인 (상위 10개 · API 1회)</button>` : ""}

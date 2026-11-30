@@ -71,12 +71,6 @@
       "target": 411.49,
       "rec": null,
       "opinion": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -143,12 +137,6 @@
       "target": 65.82,
       "rec": 1.96,
       "opinion": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -214,12 +202,6 @@
       "target": 69.42,
       "rec": 2.3,
       "opinion": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -285,12 +267,6 @@
       "target": 130.09,
       "rec": 2.82,
       "opinion": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -356,12 +332,6 @@
       "target": 50.23,
       "rec": 2.57,
       "opinion": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -428,12 +398,6 @@
       "target": 33.56,
       "rec": 1.6,
       "opinion": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -497,12 +461,6 @@
       "target": null,
       "rec": null,
       "opinion": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -569,12 +527,6 @@
       "target": 80.42,
       "rec": 1.81,
       "opinion": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -640,12 +592,6 @@
       "target": 88.95,
       "rec": 2.32,
       "opinion": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -711,12 +657,6 @@
       "target": 145.38,
       "rec": 2.5,
       "opinion": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -782,12 +722,6 @@
       "target": 447.18,
       "rec": 2.33,
       "opinion": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -853,12 +787,6 @@
       "target": 332.03,
       "rec": 2.22,
       "opinion": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -924,12 +852,6 @@
       "target": 167.59,
       "rec": 2.41,
       "opinion": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -997,12 +919,6 @@
       "target": 1503.02,
       "rec": 1.37,
       "opinion": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -1069,12 +985,6 @@
       "target": 59.81,
       "rec": 1.32,
       "opinion": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     }
    ],
@@ -3600,8 +3510,7 @@
     "CPAY",
     "KDP",
     "IT"
-   ],
-   "value_out": []
+   ]
   },
   "kr": {
    "regime": "하락장",
@@ -3667,12 +3576,6 @@
       "target": 140000.0,
       "opinion": "매수",
       "rec": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -3739,12 +3642,6 @@
       "target": 58000.0,
       "opinion": "매수",
       "rec": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -3811,12 +3708,6 @@
       "target": 678750.0,
       "opinion": "매수",
       "rec": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -3883,12 +3774,6 @@
       "target": 166300.0,
       "opinion": "매수",
       "rec": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -3955,12 +3840,6 @@
       "target": 176545.0,
       "opinion": "매수",
       "rec": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -4027,12 +3906,6 @@
       "target": 141917.0,
       "opinion": "매수",
       "rec": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -4099,12 +3972,6 @@
       "target": 117667.0,
       "opinion": "매수",
       "rec": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -4171,12 +4038,6 @@
       "target": 30800.0,
       "opinion": "매수",
       "rec": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -4236,12 +4097,6 @@
       "target": 26167.0,
       "opinion": "매수",
       "rec": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -4308,12 +4163,6 @@
       "target": 188625.0,
       "opinion": "매수",
       "rec": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -4373,12 +4222,6 @@
       "target": 8700.0,
       "opinion": "매수",
       "rec": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -4445,12 +4288,6 @@
       "target": 458182.0,
       "opinion": "매수",
       "rec": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -4517,12 +4354,6 @@
       "target": 85867.0,
       "opinion": "매수",
       "rec": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -4589,12 +4420,6 @@
       "target": 142667.0,
       "opinion": "매수",
       "rec": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     },
     {
@@ -4661,12 +4486,6 @@
       "target": 229737.0,
       "opinion": "매수",
       "rec": null
-     },
-     "chg": {
-      "new": true,
-      "rank_prev": null,
-      "state_prev": null,
-      "signal_new": false
      }
     }
    ],
@@ -7140,8 +6959,7 @@
    ],
    "long_out": [
     "003230.KS"
-   ],
-   "value_out": []
+   ]
   }
  }
 }

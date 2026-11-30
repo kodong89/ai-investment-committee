@@ -547,6 +547,8 @@ def compare(R, old):
     R["prev"], R["prev_as_of"] = prev, prev_as_of
     for mode in ("swing", "long", "value"):
         P = prev.get(mode, {})
+        if not P:  # 이 모드는 비교할 직전 결과가 없음(새로 생긴 모드)
+            continue
         for i, x in enumerate(R.get(mode, [])):
             p = P.get(x["ticker"])
             x["chg"] = {"new": p is None, "rank_prev": p["rank"] if p else None, "state_prev": p["state"] if p else None,
