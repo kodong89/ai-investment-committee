@@ -38,6 +38,21 @@ def run_symbol(sym, mkt, b, I, reg):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "variant":  # 사전에 정한 비교: 돌파 최대 허용가 0.5 ATR(+4%) vs 1 ATR(+6%)
+        regs = {"us": E.regime_map("QQQ"), "kr": E.regime_map("^KS11")}
+        for atrk, pct in ((0.5, 1.04), (1.0, 1.06)):
+            SP.BRK_MAX_ATR, SP.BRK_MAX_PCT = atrk, pct
+            for gname, L in (("기존", [(t, m) for t, nm, m, g in B.UNIVERSES["bigtech"]["list"] + B.UNIVERSES["vol"]["list"]]), ("새 30", [(t, "us") for t in NEW])):
+                plans, trades, seen = [], [], set()
+                for t, m in L:
+                    if t in seen: continue
+                    seen.add(t); b = B.load(t, E.YRS)
+                    if not b or len(b) < 400: continue
+                    I = B.indicators(b); reg = E.align([x[0] for x in b], regs[m]); r = run_symbol(t, m, b, I, reg)
+                    plans += [p for p in r["plans"] if p["pattern"] == "돌파"]; trades += [dict(x, risk=0.015) for x in r["trades"] if x["pattern"] == "돌파"]
+                st = {s: sum(1 for p in plans if p["status"] == s) for s in ("CLOSED", "MISSED", "CANCELLED")}
+                print("VAR", atrk, gname, st, E.summ(trades), {k: (E.account(trades) or {}).get(k) for k in ("ret_pct", "cagr_pct", "mdd_pct")})
+        return
     regs = {"us": E.regime_map("QQQ"), "kr": E.regime_map("^KS11")}
     groups = {"기존 종목": [(t, m) for t, nm, m, g in B.UNIVERSES["bigtech"]["list"] + B.UNIVERSES["vol"]["list"]],
               "처음 보는 미국 30종목": [(t, "us") for t in NEW]}

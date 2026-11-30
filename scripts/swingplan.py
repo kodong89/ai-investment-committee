@@ -21,6 +21,8 @@
 RR_MIN = {"돌파": 1.5, "눌림": 1.5, "상승초기": 1.3}
 VALID = {"돌파": 10, "눌림": 7, "상승초기": 7}
 MAX_RISK = 0.10
+BRK_MAX_ATR = 0.5   # 돌파 최대 허용가 = 박스 상단 + 0.5 ATR (최대 +4%)
+BRK_MAX_PCT = 1.04
 
 
 def ok(*xs):
@@ -56,7 +58,7 @@ def detect(I, n):
     # ① 돌파: 직전 20일 박스(오늘 제외), 폭 15% 이내, 오늘 종가가 상단 3% 아래~상단 사이
     top, bot = max(h[n - 20:n]), min(l[n - 20:n])
     if (top - bot) / top <= 0.15 and top * 0.97 <= c[n] <= top and e20[n] > e50[n] and c[n] > e50[n]:
-        trig = top; mx = min(top + 0.5 * A, top * 1.04); st = max(bot, top - 2 * A)
+        trig = top; mx = min(top + BRK_MAX_ATR * A, top * BRK_MAX_PCT); st = max(bot, top - 2 * A)
         cands.append(("돌파", trig, mx, st, f"박스 상단 {trig:.2f} 종가 돌파 + 거래량 20일 평균 1.2배"))
     # ② 눌림: 상승추세, 최근 3일 저가가 EMA20 1% 안, 거래량 감소, CCI 0 이하로 식음
     if (e10[n] > e20[n] > e50[n] and c[n] > e50[n] and min(l[n - 2:n + 1]) <= e20[n] * 1.01

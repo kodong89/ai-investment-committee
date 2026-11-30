@@ -13,6 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install yfinance
+      - run: python scripts/plan_backtest.py variant
       - run: python scripts/plan_backtest.py
       - name: 변경 시 커밋
         run: |
