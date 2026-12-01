@@ -551,6 +551,129 @@ def plan_market(mkt, data, uni, rows, idx):
             "new_today": sum(1 for e in M.get("today", []) if e["ev"] == "new")}
 
 
+# ── 추천 종목 5: 모든 수단을 한 점수로 (추세·셋업·수급·재무·저평가·업황·촉매) + 이유 문장 ─────────────
+def fmt_pct(v, sign=True):
+    return ("+" if sign and v > 0 else "") + (f"{v:.0f}" if abs(v) >= 10 else f"{v:.1f}") + "%"
+
+
+def recommend(mkt, liq, uni, active):
+    plan_of = {p["ticker"]: p for p in active}
+    pool = []
+    for x in liq:
+        if (x["r126"] if x["r126"] is not None else -100) <= -30 or x["from_high"] < -45:
+            continue  # 떨어지는 칼날 제외
+        fx = fund_fx(x["ticker"], mkt, uni[x["ticker"]])
+        if not fx:
+            continue
+        loss = (fx.get("margin") is not None and fx["margin"] < 0) or (mkt == "kr" and fx.get("roe") is not None and fx["roe"] < 0)
+        if loss and (fx.get("rev_growth") is None or fx["rev_growth"] < 0.15):
+            continue  # 적자이면서 고성장도 아니면 제외
+        if fx.get("eps_growth") is not None and fx["eps_growth"] < -0.3:
+            continue  # 이익 급감
+        x["f"] = {k: v for k, v in fx.items() if k != "name"}
+        if fx.get("name") and x.get("name") in (None, "", x["ticker"]):
+            x["name"] = fx["name"]
+        pe = fx.get("fpe") if (fx.get("fpe") or 0) > 0 else fx.get("per")
+        x["_pe"] = pe if pe and 0 < pe < 200 else None
+        pool.append(x)
+    # 업종 안 밸류 백분위
+    grp = {}
+    for x in pool:
+        grp.setdefault(x.get("sector_big") or x.get("sector") or "", []).append(x)
+    allpe = [x["_pe"] for x in pool if x["_pe"]]; allpb = [x["f"]["pbr"] for x in pool if (x["f"].get("pbr") or 0) > 0]
+    rk = sorted([x for x in pool if x.get("rs63") is not None], key=lambda x: x["rs63"])
+    rsr = {x["ticker"]: (i + 1) / len(rk) for i, x in enumerate(rk)}
+
+    def score(x):
+        fx = x["f"]; g = grp.get(x.get("sector_big") or x.get("sector") or "", [])
+        pes = [y["_pe"] for y in g if y["_pe"]] if len(g) >= 5 else allpe
+        pbs = [y["f"]["pbr"] for y in g if (y["f"].get("pbr") or 0) > 0] if len(g) >= 5 else allpb
+        pp = pct_rank(pes, x["_pe"]) if x["_pe"] else None
+        pb = pct_rank(pbs, fx.get("pbr")) if (fx.get("pbr") or 0) > 0 else None
+        gr = fx.get("eps_growth")
+        peg = fx.get("peg") if mkt == "us" and fx.get("peg") and fx["peg"] > 0 else (x["_pe"] / (gr * 100) if x["_pe"] and gr and gr > 0.02 else None)
+        x["_val"] = {"pp": pp, "pb": pb, "peg": peg}
+        # 추세·모멘텀 20
+        trend = 10 * rsr.get(x["ticker"], 0.3) + (5 if x["above200"] and x["s50_over_200"] else 2 if x["above200"] else 0) + (2.5 if x["ribbon"] else 0) + (2.5 if x["above_e20"] else 0)
+        # 셋업 10 (10년 백테스트에서 검증된 돌파 대기·돌파)
+        p = plan_of.get(x["ticker"]); setup = 0; x["_setup"] = None
+        if p and p.get("verified"):
+            setup = 10; x["_setup"] = f"20일 박스 상단 {p['trigger']:.2f} 바로 아래 · 종가로 넘으면 돌파(현재가 대비 {fmt_pct(p['dist'] or 0)})" if p["status"] == "WAIT" else "돌파 진입 신호 발생"
+        elif x.get("signal"):
+            setup = 8; x["_setup"] = "20일 고점을 거래량과 함께 돌파"
+        elif x.get("state_rank") == 3 and "+" in x.get("state", "") and float(re.findall(r"\+([\d.]+)%", x["state"])[0]) <= 3:
+            setup = 5; x["_setup"] = "20일 고점 3% 이내 · 돌파 대기"
+        flow = p_flow(x, mkt, 15)
+        qual = p_fund(fx) * 20 / 25
+        val = 0.0
+        if pp is not None:
+            val += 9 * (1 - pp)
+        val += 6 * (1 - pb) if pb is not None else 2
+        val += 5 if peg and peg < 1 else 3 if peg and peg < 1.5 else 1 if peg and peg < 2.2 else 0
+        cy = x["cycle"]["pts"] * 10 / 25 if x.get("cycle") else 4
+        up = x.get("upside") if x.get("upside") is not None else (round((fx["target"] / x["price"] - 1) * 100, 1) if fx.get("target") else None)
+        x["upside"] = up
+        cat = (3 if up is not None and up >= 20 else 2 if up is not None and up >= 10 else 0) + (2 if fx.get("opinion") in ("매수", "강력매수") or (fx.get("rec") or 9) <= 2 else 0)
+        x["_parts"] = {"추세": round(trend, 1), "셋업": setup, "수급": flow, "재무": round(qual, 1), "저평가": round(val, 1), "업황": round(cy, 1), "촉매": cat}
+        return sum(x["_parts"].values())
+
+    for x in pool:
+        x["_s"] = score(x)
+    top = sorted(pool, key=lambda x: -x["_s"])[:15]
+    for x in top:  # 상위 15개만 수급(한국 기관·외국인)·실적일·목표가 다시 조회해서 최종 점수
+        enrich(x, mkt, uni[x["ticker"]]); x["_s"] = score(x)
+        if x.get("earn_days") is not None and 0 <= x["earn_days"] <= 3:
+            x["_s"] -= 15  # 실적 발표 직전은 피함
+    top = sorted(top, key=lambda x: -x["_s"])[:5]
+    out = []
+    for x in top:
+        fx, v, P = x["f"], x["_val"], x["_parts"]
+        why = []
+        if x.get("rs63") is not None and x["rs63"] > 5:
+            why.append((P["추세"], f"최근 3개월 지수보다 {x['rs63']:.0f}%p 강한 주도주 (6개월 {fmt_pct(x['r126'] or 0)})"))
+        elif x["above200"]:
+            why.append((P["추세"] * 0.6, "200일선 위 상승 추세 유지"))
+        if x["_setup"]:
+            why.append((P["셋업"] + 5, x["_setup"]))
+        if mkt == "kr" and x.get("flow20") is not None and x["flow20"] >= 2:
+            why.append((P["수급"], f"기관·외국인이 20일간 순매수 (거래량의 {x['flow20']:.1f}%)"))
+        elif x.get("ud") and x["ud"] >= 1.3:
+            why.append((P["수급"] * 0.8, f"오르는 날 거래량이 내리는 날의 {x['ud']}배 · 매수세 우위"))
+        q = [f"ROE {fx['roe'] * 100:.0f}%" if fx.get("roe") and fx["roe"] >= 0.1 else "", f"매출 {fmt_pct(fx['rev_growth'] * 100)}" if fx.get("rev_growth") and fx["rev_growth"] >= 0.05 else "",
+             f"{'영업' if mkt == 'kr' else ''}이익 {fmt_pct(fx['eps_growth'] * 100)}" if fx.get("eps_growth") and fx["eps_growth"] >= 0.05 else ""]
+        q = [a for a in q if a]
+        if q:
+            why.append((P["재무"], "실적 좋은 회사: " + " · ".join(q)))
+        if x.get("cycle") and x["cycle"]["label"] in ("확장", "회복 초기"):
+            why.append((P["업황"] + 2, f"업종({x.get('cycle_name')}) {x['cycle']['label']} 국면 · 업종 종목 {x['cycle']['breadth']}%가 200일선 위"))
+        if x.get("upside") is not None and x["upside"] >= 15:
+            why.append((P["촉매"] + 3, f"애널리스트 평균 목표가 {fmt_pct(x['upside'])}" + (" · 매수 의견" if fx.get("opinion") in ("매수", "강력매수") or (fx.get("rec") or 9) <= 2 else "")))
+        why = [t for _, t in sorted(why, key=lambda z: -z[0])][:3]
+        # 왜 저평가인지(아니면 아니라고)
+        pe, pp, pb, peg = x["_pe"], v["pp"], v["pb"], v["peg"]
+        sec = x.get("cycle_name") or "같은 업종"
+        if pe is None:
+            vt, cheap = "적자라 PER을 따질 수 없어요 · 성장성 때문에 추천", "n/a"
+        elif pp is not None and pp <= 0.35:
+            vt = f"업종 안에서 싼 편: PER {pe:.1f}배로 {sec} 하위 {pp * 100:.0f}%"
+            if pb is not None and pb <= 0.35: vt += f", PBR {fx['pbr']:.2f}배도 하위 {pb * 100:.0f}%"
+            if peg and peg < 1: vt += f" · 이익 성장 대비로도 싸요(PEG {peg:.2f})"
+            cheap = "yes"
+        elif peg and peg < 1:
+            vt, cheap = f"PER {pe:.1f}배로 업종 중간이지만, 이익이 빨리 늘어 성장 대비로는 싸요(PEG {peg:.2f})", "growth"
+        elif pp is not None and pp <= 0.65:
+            vt, cheap = f"업종 평균 수준(PER {pe:.1f}배) · 싸서가 아니라 추세·실적 때문에 추천", "fair"
+        else:
+            vt, cheap = f"저평가는 아니에요(PER {pe:.1f}배, 업종 상위 {(1 - (pp or 0)) * 100:.0f}%) · 강한 추세·실적 때문에 추천", "no"
+        if mkt == "kr" and fx.get("div") and fx["div"] >= 2.5:
+            vt += f" · 배당 {fx['div']:.1f}%"
+        out.append({"ticker": x["ticker"], "code": x.get("code", x["ticker"]), "name": x["name"], "ind": x.get("sector"), "sec": x.get("sector_big"),
+                    "price": x["price"], "score": round(x["_s"]), "parts": P, "why": why, "value_text": vt, "cheap": cheap,
+                    "r126": x["r126"], "rs63": x["rs63"], "from_high": x["from_high"], "earn_days": x.get("earn_days"), "upside": x.get("upside"),
+                    "fund": {"per": fx.get("per"), "fpe": fx.get("fpe"), "pbr": fx.get("pbr"), "roe": None if fx.get("roe") is None else round(fx["roe"] * 100, 1)}})
+    return out
+
+
 def run_market(mkt, uni, idx_t, min_val):
     idx = B.load(idx_t); ic = [r[4] for r in idx] if idx else []
     idx_r63 = ret(ic, 63); reg = None
@@ -641,10 +764,15 @@ def run_market(mkt, uni, idx_t, min_val):
     print(mkt, "가치주 후보", len(val), "재무 조회", FETCHED[mkt])
     try:
         plans = plan_market(mkt, data, uni, liq, idx)
-        print(mkt, "계획", plans and {k: len(plans[k]) for k in ("entry", "entry_ref", "wait", "hold", "ended_today")}, "새 계획", plans and plans["new_today"])
     except Exception as e:
         import traceback; traceback.print_exc(); plans = None
-    return {"regime": reg, "plans": plans, "universe_n": len(uni), "data_n": len(data), "swing_pass": len(sw), "long_pass": len(lg), "value": vtop, "value_pass": len(val),
+    try:
+        rec = recommend(mkt, liq, uni, (PL.get(mkt) or {}).get("active", []))
+        print(mkt, "추천", [(r["name"], r["score"], r["cheap"]) for r in rec])
+    except Exception as e:
+        import traceback; traceback.print_exc(); rec = None
+    print(mkt, "계획", plans and {k: len(plans[k]) for k in ("entry", "entry_ref", "wait", "hold", "ended_today")})
+    return {"regime": reg, "plans": plans, "rec": rec, "universe_n": len(uni), "data_n": len(data), "swing_pass": len(sw), "long_pass": len(lg), "value": vtop, "value_pass": len(val),
             "fund_cover": sum(1 for x in liq if FC.get(x["ticker"])), "liq_n": len(liq),
             "as_of": max((x["date"] for x in rows), default=None), "swing": swing, "long": long_,
             "cycles_top": top_cycles[:6], "cycles_bottom": top_cycles[-4:][::-1] if len(top_cycles) > 6 else []}
