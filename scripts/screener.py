@@ -630,7 +630,10 @@ def recommend(mkt, liq, uni, active):
         fx, v, P = x["f"], x["_val"], x["_parts"]
         why = []
         if x.get("rs63") is not None and x["rs63"] > 5:
-            why.append((P["추세"], f"최근 3개월 지수보다 {x['rs63']:.0f}%p 강한 주도주 (6개월 {fmt_pct(x['r126'] or 0)})"))
+            if (x["r126"] or 0) > 0:
+                why.append((P["추세"], f"최근 3개월 지수보다 {x['rs63']:.0f}%p 강한 주도주 (6개월 {fmt_pct(x['r126'] or 0)})"))
+            else:
+                why.append((P["추세"] * 0.8, f"최근 3개월 지수보다 {x['rs63']:.0f}%p 강하게 반등 중 (6개월로는 아직 {fmt_pct(x['r126'] or 0)})"))
         elif x["above200"]:
             why.append((P["추세"] * 0.6, "200일선 위 상승 추세 유지"))
         if x["_setup"]:
@@ -645,18 +648,19 @@ def recommend(mkt, liq, uni, active):
         if q:
             why.append((P["재무"], "실적 좋은 회사: " + " · ".join(q)))
         if x.get("cycle") and x["cycle"]["label"] in ("확장", "회복 초기"):
-            why.append((P["업황"] + 2, f"업종({x.get('cycle_name')}) {x['cycle']['label']} 국면 · 업종 종목 {x['cycle']['breadth']}%가 200일선 위"))
+            why.append((P["업황"] + 2, f"{'업종(' + str(x.get('cycle_name')) + ')' if mkt == 'kr' else '속한 업종'} {x['cycle']['label']} 국면 · 업종 종목 {x['cycle']['breadth']}%가 200일선 위"))
         if x.get("upside") is not None and x["upside"] >= 15:
             why.append((P["촉매"] + 3, f"애널리스트 평균 목표가 {fmt_pct(x['upside'])}" + (" · 매수 의견" if fx.get("opinion") in ("매수", "강력매수") or (fx.get("rec") or 9) <= 2 else "")))
         why = [t for _, t in sorted(why, key=lambda z: -z[0])][:3]
         # 왜 저평가인지(아니면 아니라고)
         pe, pp, pb, peg = x["_pe"], v["pp"], v["pb"], v["peg"]
-        sec = x.get("cycle_name") or "같은 업종"
+        sec = (x.get("cycle_name") or "같은 업종") if mkt == "kr" else "같은 업종"
+        lo = lambda q: "가장 싼 편(하위 5% 안)" if q < 0.05 else f"하위 {q * 100:.0f}%"
         if pe is None:
             vt, cheap = "적자라 PER을 따질 수 없어요 · 성장성 때문에 추천", "n/a"
         elif pp is not None and pp <= 0.35:
-            vt = f"업종 안에서 싼 편: PER {pe:.1f}배로 {sec} 하위 {pp * 100:.0f}%"
-            if pb is not None and pb <= 0.35: vt += f", PBR {fx['pbr']:.2f}배도 하위 {pb * 100:.0f}%"
+            vt = f"업종 안에서 싼 편: PER {pe:.1f}배로 {sec} {lo(pp)}"
+            if pb is not None and pb <= 0.35: vt += f", PBR {fx['pbr']:.2f}배도 {lo(pb)}"
             if peg and peg < 1: vt += f" · 이익 성장 대비로도 싸요(PEG {peg:.2f})"
             cheap = "yes"
         elif peg and peg < 1:
