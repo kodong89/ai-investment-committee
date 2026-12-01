@@ -26,7 +26,7 @@ const code = (p, m) => m === "kr" ? p.code : p.ticker;
 const title = (p, m) => `<span class="nm">${esc(p.name)}${kind(p) ? ` <small>${esc(kind(p))}</small>` : ""} <small>${esc(code(p, m))}</small></span>`;
 const _unused = p => `<span class="bd ${p.verified ? "" : "ref"}">${esc(p.pattern)}${p.verified ? " · 검증됨" : " · 참고"}</span>`;
 
-let NEWS = store.get("aic-recnews", {});
+let NEWS = store.get("aic-recnews", {}), newsBusy = false; // 소식 검색은 뒤에서 따로 — 위원회 분석을 막지 않음
 function recCard(x, i, m) {
   const n = NEWS[`${m}:${J.markets[m].plans?.as_of || ""}`]?.[x.ticker];
   const tag = x.cheap === "yes" ? `<span class="bd go">저평가</span>` : x.cheap === "growth" ? `<span class="bd">성장 대비 저평가</span>` : x.cheap === "fair" ? `<span class="bd ref">적정 가격</span>` : `<span class="bd ref">비싼 편</span>`;
@@ -57,8 +57,8 @@ function render() {
 
 async function recNews(auto) {
   const m = S.mkt, R = J?.markets?.[m], L = R?.rec || [], key = `${m}:${R?.plans?.as_of || ""}`;
-  if (!L.length || A.busy || !A.cfg.key || (auto && NEWS[key])) return;
-  A.busy = true; const b = $("recNews"); if (b) { b.disabled = true; b.textContent = "최신 소식 찾는 중…"; }
+  if (!L.length || newsBusy || !A.cfg.key || (auto && NEWS[key])) return;
+  newsBusy = true; const b = $("recNews"); if (b) { b.disabled = true; b.textContent = "최신 소식 찾는 중…"; }
   try {
     const list = L.map(x => `${x.name}(${code(x, m)})`).join(", ");
     const d = (await A.gemini(`오늘은 ${A.today()}. 다음 ${m === "kr" ? "한국" : "미국"} 종목 각각의 최근 2주 안 주가에 영향을 줄 만한 공식 뉴스·공시(실적, 수주, 신제품, 가이던스, 목표가 변경, 증자 등)를 구글 검색으로 한 줄씩 찾아라. 날짜와 출처가 확인된 것만, 없으면 빈 문자열. 지어내지 말 것. 한국어.
@@ -68,7 +68,7 @@ async function recNews(auto) {
     for (const it of d.items || []) { const k = String(it.ticker || "").toUpperCase().replace(/\.(KS|KQ)$/, ""); const x = L.find(x => code(x, m).toUpperCase() === k); if (x && it.news) o[x.ticker] = it; }
     NEWS = { [key]: o, ...Object.fromEntries(Object.entries(NEWS).slice(0, 6)) }; store.set("aic-recnews", NEWS); render();
   } catch (e) { if (b) { b.disabled = false; b.textContent = "소식 확인 실패 · 다시"; } }
-  finally { A.busy = false; }
+  finally { newsBusy = false; }
 }
 $("sOut").addEventListener("click", e => { if (e.target.id === "recNews") { e.stopPropagation(); recNews(false); } }, true);
 
@@ -80,7 +80,8 @@ async function show(force) {
   } catch (e) { $("sStatus").textContent = ""; $("sOut").innerHTML = `<div class="sw-empty">스윙 찾기 오류: ${esc(e.message || e)}<br><small>계속 안 되면 이 화면을 캡처해서 알려주세요.</small></div>`; }
 }
 $("sOut").addEventListener("click", e => {
-  const b = e.target.closest(".pc[data-t]"); if (!b || A.busy) return;
+  const b = e.target.closest(".pc[data-t]"); if (!b) return;
+  if (A.busy) { $("sStatus").textContent = "다른 종목 분석이 진행 중이에요. 끝나면 다시 눌러주세요."; return; }
   document.querySelector('#tabs button[data-t="ana"]').click(); window.scrollTo({ top: 0, behavior: "smooth" }); A.convene(b.dataset.t, S.mkt);
 });
 window.AIC_SWING = { show: () => show(false) };
