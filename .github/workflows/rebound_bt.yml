@@ -1,0 +1,17 @@
+name: 급반등 신호 점검
+on:
+  push:
+    paths: ["scripts/rebound_bt.py"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install yfinance && python scripts/rebound_bt.py
+      - run: |
+          git config user.name "backtest-bot"; git config user.email "backtest-bot@users.noreply.github.com"
+          git add rebound_bt.json; git diff --cached --quiet || (git commit -m "급반등 점검 결과" && git pull --rebase -q && git push)

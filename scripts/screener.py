@@ -134,6 +134,18 @@ def download(tickers):
     return rows
 
 
+def drop_live_bar(data, mkt):
+    """장이 아직 열려 있으면 오늘 봉(미완성)을 버림 — 종가 기준으로만 계산"""
+    from zoneinfo import ZoneInfo
+    tz, close_hm = ("America/New_York", (16, 15)) if mkt == "us" else ("Asia/Seoul", (15, 45))
+    now = dt.datetime.now(ZoneInfo(tz)); today = now.date().isoformat()
+    if (now.hour, now.minute) >= close_hm or now.weekday() >= 5:
+        return data
+    out = {t: (b[:-1] if b and b[-1][0] == today else b) for t, b in data.items()}
+    print(mkt, "장중이라 오늘 미완성 봉 제외", sum(1 for t in data if data[t] and data[t][-1][0] == today))
+    return out
+
+
 def ret(c, k):
     return c[-1] / c[-1 - k] - 1 if len(c) > k and c[-1 - k] else None
 
@@ -175,7 +187,11 @@ def tech(t, b, idx_r63):
             "above200": px > s200, "s50_over_200": s50 > s200, "above200_prev": B.ok(s200p) and c[n - 40] > s200p,
             "ribbon": B.ok(e10, e20, e50) and e10 > e20 > e50, "above_e20": px > e20, "ud": None if ud is None else round(ud, 2),
             "rv5": None if rv5 is None else round(rv5, 2), "stop": round(stop, 2), "target": round(target, 2), "rr": None if rr is None else round(rr, 2),
-            "blue_sky": blue, "state": state, "state_rank": sk, "signal": sk == 0, "vol_ratio": None if vr is None else round(vr, 2), "ema20": round(e20, 2)}
+            "blue_sky": blue, "state": state, "state_rank": sk, "signal": sk == 0, "vol_ratio": None if vr is None else round(vr, 2), "ema20": round(e20, 2),
+            "r1": round((px / c[n - 1] - 1) * 100, 2), "r3": round((px / c[n - 3] - 1) * 100, 2),
+            "vr3": round(sum(v[n - 2:n + 1]) / 3 / I["v20"][n], 2) if B.ok(I["v20"][n]) and I["v20"][n] else None,
+            "reclaim20": px > e20 and any(c[k] < I["e20"][k] for k in range(n - 5, n) if B.ok(I["e20"][k])),
+            "ema10": round(e10, 2), "dd_before": round((min(l[n - 10:n + 1]) / max(h[n - 60:n + 1]) - 1) * 100, 1), "above50": px > s50}
 
 
 def cycle_map(rows, key):
@@ -678,13 +694,72 @@ def recommend(mkt, liq, uni, active):
     return out
 
 
+# ── 급반등 주도주: 눌렸던 주도주가 거래량과 함께 업종째 반등할 때 ─────────────
+def rebound(mkt, liq, uni):
+    def gkey(x):
+        return x.get("sector") or x.get("sector_big") or ""
+    groups = {}
+    for x in liq:
+        groups.setdefault(gkey(x), []).append(x)
+    if mkt == "us":  # 미국 세부업종이 너무 작으면 큰 섹터로
+        for k in [k for k, L in groups.items() if len(L) < 4]:
+            for x in groups.pop(k):
+                groups.setdefault(x.get("sector_big") or "", []).append(x)
+    heat = {}
+    for k, L in groups.items():
+        if len(L) >= 4 and k:
+            r3 = sorted(x["r3"] for x in L)
+            heat[k] = {"n": len(L), "up": sum(1 for x in L if x["r3"] > 0), "med": round(r3[len(r3) // 2], 2)}
+    hk = sorted(heat, key=lambda k: -heat[k]["med"])
+    hrank = {k: 1 - i / max(1, len(hk) - 1) for i, k in enumerate(hk)}
+    gof = {x["ticker"]: k for k, L in groups.items() for x in L}
+    th = 5 if mkt == "us" else 6
+    cands = []
+    for x in liq:
+        if not ((x["r3"] >= th or x["r1"] >= 3.5) and ((x.get("vr3") or 0) >= 1.2 or (x.get("vol_ratio") or 0) >= 1.5)):
+            continue
+        if not ((x["r126"] or -100) > 0 or x["above200"]) or x["dd_before"] > -8:
+            continue  # 장기 추세가 살아있는 주도주가 눌렸다가 반등할 때만
+        fx = (FC.get(x["ticker"]) or {}).get("fx") or {}
+        if ((fx.get("margin") or 0) < 0 or (mkt == "kr" and (fx.get("roe") or 0) < 0)) and (fx.get("rev_growth") or 0) < 0.15:
+            continue
+        cands.append(x)
+    if not cands:
+        return {"picks": [], "hot": [[k, heat[k]] for k in hk[:5]]}
+    def rk(key, rev=False):
+        L = sorted(cands, key=lambda x: (x.get(key) or -999))
+        return {x["ticker"]: (i + 1) / len(L) for i, x in enumerate(L)}
+    r3r, vrr, lr = rk("r3"), rk("vr3"), rk("r126")
+    for x in cands:
+        k = gof.get(x["ticker"]); h = heat.get(k)
+        room = -x["from_high"]
+        x["_rb"] = round(25 * r3r[x["ticker"]] + 15 * vrr[x["ticker"]] + 15 * lr[x["ticker"]] + (5 if x["above200"] else 0)
+                         + (20 * hrank.get(k, 0.3) if h else 6) + (10 if x["reclaim20"] else 0) + (10 if 3 <= room <= 25 else 5 if room < 3 else 2), 1)
+        x["_g"] = k
+    top = sorted(cands, key=lambda x: -x["_rb"])[:5]
+    picks = []
+    for x in top:
+        h = heat.get(x["_g"]); why = [f"3일 {x['r3']:+.1f}% 급반등 · 거래량 평소의 {x.get('vr3') or x.get('vol_ratio')}배"]
+        if h and h["up"] >= h["n"] * 0.6:
+            why.append(f"업종 동반 반등: 같은 업종 {h['n']}종목 중 {h['up']}개 상승(평균 {h['med']:+.1f}%)")
+        why.append(f"6개월 {x['r126']:+.0f}% 주도주가 고점 대비 {x['dd_before']:.0f}%까지 눌렸다가 반등" if (x["r126"] or 0) > 0 else f"200일선 위 추세에서 고점 대비 {x['dd_before']:.0f}% 눌렸다가 반등")
+        if x["reclaim20"]:
+            why.append("며칠 전까지 20일선 아래였다가 다시 올라섬")
+        room = -x["from_high"]
+        why.append(f"전고점까지 +{room:.0f}% 남음" if room >= 3 else "전고점 바로 아래 · 돌파 여부가 관건")
+        caution = f"3일 {x['r3']:+.0f}% 올라 단기 과열 · 추격보다 하루이틀 눌림(10일선 {x.get('ema10') or ''} 근처)이 유리" if x["r3"] >= 10 else ""
+        picks.append({"ticker": x["ticker"], "code": x.get("code", x["ticker"]), "name": x.get("name") or x["ticker"], "ind": x.get("sector"), "sec": x.get("sector_big"),
+                      "price": x["price"], "score": round(x["_rb"]), "r1": x["r1"], "r3": x["r3"], "why": why[:4], "caution": caution, "group": x["_g"]})
+    return {"picks": picks, "hot": [[k, heat[k]] for k in hk[:5]]}
+
+
 def run_market(mkt, uni, idx_t, min_val):
     idx = B.load(idx_t); ic = [r[4] for r in idx] if idx else []
     idx_r63 = ret(ic, 63); reg = None
     if len(ic) > 220:
         s200, s50 = B.sma(ic, 200), B.sma(ic, 50)
         reg = "상승장" if ic[-1] > s200[-1] else ("조정장" if s200[-1] > s200[-21] and s50[-1] > s200[-1] else "하락장")
-    data = download(list(uni))
+    data = drop_live_bar(download(list(uni)), mkt)
     rows = []
     for t, b in data.items():
         try:
@@ -775,8 +850,12 @@ def run_market(mkt, uni, idx_t, min_val):
         print(mkt, "추천", [(r["name"], r["score"], r["cheap"]) for r in rec])
     except Exception as e:
         import traceback; traceback.print_exc(); rec = None
+    try:
+        rb = rebound(mkt, liq, uni); print(mkt, "급반등", [(p["name"], p["score"], p["r3"]) for p in rb["picks"]], "강한 업종", [(k, v["med"]) for k, v in rb["hot"]])
+    except Exception as e:
+        import traceback; traceback.print_exc(); rb = None
     print(mkt, "계획", plans and {k: len(plans[k]) for k in ("entry", "entry_ref", "wait", "hold", "ended_today")})
-    return {"regime": reg, "plans": plans, "rec": rec, "universe_n": len(uni), "data_n": len(data), "swing_pass": len(sw), "long_pass": len(lg), "value": vtop, "value_pass": len(val),
+    return {"regime": reg, "plans": plans, "rec": rec, "rebound": rb, "universe_n": len(uni), "data_n": len(data), "swing_pass": len(sw), "long_pass": len(lg), "value": vtop, "value_pass": len(val),
             "fund_cover": sum(1 for x in liq if FC.get(x["ticker"])), "liq_n": len(liq),
             "as_of": max((x["date"] for x in rows), default=None), "swing": swing, "long": long_,
             "cycles_top": top_cycles[:6], "cycles_bottom": top_cycles[-4:][::-1] if len(top_cycles) > 6 else []}
