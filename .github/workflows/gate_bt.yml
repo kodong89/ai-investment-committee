@@ -1,0 +1,17 @@
+name: 매수 시점 규칙 비교
+on:
+  push:
+    paths: ["scripts/gate_bt.py"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install yfinance && python scripts/gate_bt.py
+      - run: |
+          git config user.name "backtest-bot"; git config user.email "backtest-bot@users.noreply.github.com"
+          git add gate_bt.json; git diff --cached --quiet || (git commit -m "매수 시점 비교 결과" && git pull --rebase -q && git push)
