@@ -26,4 +26,4 @@ jobs:
           git config user.name "screener-bot"
           git config user.email "screener-bot@users.noreply.github.com"
           git add screener.json fund_cache.json plans.json
-          git diff --cached --quiet || (git commit -m "종목 찾기 갱신" && git pull --rebase -q && git push)
+          git diff --cached --quiet || (git commit -m "종목 찾기 갱신" && git pull --rebase -X theirs -q && git push)
