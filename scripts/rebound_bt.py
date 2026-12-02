@@ -35,7 +35,7 @@ def trade(I, n, mkt, mode):
         if B.ok(e20[k]) and c[k] < e20[k] and k > j: px = c[k]; break
     else:
         px = c[min(j + 59, N - 1)]
-    return {"r": round((px - entry) / risk - COST[mkt] * entry / risk, 3), "end": k}
+    return {"r": round((px - entry) / risk - COST[mkt] * entry / risk, 3), "end": k, "days": k - j + 1, "ret": round((px / entry - 1) * 100, 2)}
 
 regs = {"us": E.regime_map("QQQ"), "kr": E.regime_map("^KS11")}
 groups = {"기존 종목": [(t, m) for t, nm, m, g in B.UNIVERSES["bigtech"]["list"] + B.UNIVERSES["vol"]["list"]], "처음 보는 미국 30종목": [(t, "us") for t in NEW]}
@@ -51,7 +51,7 @@ for gname, L in groups.items():
             if n < nxt or not sig(I, n, m): continue
             for mode in ("chase", "dip"):
                 tr = trade(I, n, m, mode)
-                if tr: res[mode].append({"r": tr["r"], "reg": reg[n], "in": b[n][0]})
+                if tr: res[mode].append({"r": tr["r"], "days": tr["days"], "ret": tr["ret"], "reg": reg[n], "in": b[n][0]})
             nxt = n + 10
     out[gname] = {mode: {"all": E.summ(T), **{rg: E.summ([x for x in T if x["reg"] == rg]) for rg in ("bull", "corr", "bear")}} for mode, T in res.items()}
     for mode in ("chase", "dip"):
