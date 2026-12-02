@@ -18,7 +18,7 @@ const money = (v, m) => v == null ? "—" : m === "kr" ? "₩" + Math.round(v).t
 const pc = (a, b) => b ? ((a / b - 1) * 100) : null;
 const sg = v => v == null ? "—" : (v > 0 ? "+" : "") + v.toFixed(1) + "%";
 const md = d => d ? `${+d.slice(5, 7)}/${+d.slice(8, 10)}` : "";
-const KIND = [[/semiconductor|반도체/i, "반도체"], [/aerospace|defense|우주항공|국방/i, "방산"], [/조선/, "조선"], [/software|소프트웨어/i, "소프트웨어"],
+const KIND = [[/semiconductor materials|semiconductor equip/i, "반도체 장비"], [/semiconductor|반도체/i, "반도체"], [/communications equip|통신장비/i, "통신장비"], [/hardware|storage|peripheral/i, "IT 하드웨어"], [/electronic comp|electronic equip|전자장비/i, "전자부품"], [/independent power|electric util|renewable/i, "전력"], [/heavy electrical|electrical comp/i, "전력기기"], [/aerospace|defense|우주항공|국방/i, "방산"], [/조선/, "조선"], [/software|소프트웨어/i, "소프트웨어"],
   [/biotech|생물공학|생명과학/i, "바이오"], [/pharma|제약/i, "제약"], [/bank|은행/i, "은행"], [/insurance|보험/i, "보험"], [/internet|interactive|양방향/i, "인터넷"],
   [/electrical|전기장비|전기제품/i, "전력기기"], [/oil|gas|에너지|석유/i, "에너지"], [/retail|유통|판매/i, "유통"], [/entertain|방송|엔터/i, "엔터"], [/cosmetic|화장품/i, "화장품"],
   [/auto|자동차/i, "자동차"], [/food|beverage|식품|음료/i, "식음료"], [/machinery|기계/i, "기계"], [/chemical|화학/i, "화학"], [/게임/, "게임"]];
@@ -49,13 +49,13 @@ function renderRebound(m, R) {
   const g = BTR?.["기존 종목"]?.chase, g2 = BTR?.["처음 보는 미국 30종목"]?.chase;
   let h = `<div class="rc" style="margin-top:10px"><div><b>🔥 ${m === "kr" ? "한국" : "미국"} 급반등 주도주</b> · ${md(R.plans?.as_of || R.as_of)} 종가 기준</div>
     <div style="font-size:12.5px;color:#5b6b66;margin-top:4px">6개월 추세가 살아있는 주도주가 눌렸다가 거래량과 함께 3일 +5% 넘게 반등한 종목 · 같은 업종이 같이 오를수록 점수↑</div>
-    ${!rg ? `<div style="font-size:13px;margin-top:6px;color:#8a2412"><b>지금은 ${esc(reg || "조정장")}이에요.</b> 지난 10년 조정·하락장에서 이런 급반등을 따라 산 거래는 평균 손실이었어요${g?.corr?.exp != null ? `(조정장 거래당 ${g.corr.exp}R)` : ""}. 지수가 200일선을 되찾은 뒤가 유리해요.</div>`
-      : `<div style="font-size:13px;margin-top:6px">상승장에서 이 신호는 거래당 ${g?.bull?.exp != null ? (g.bull.exp > 0 ? "+" : "") + g.bull.exp + "R" : "플러스"}였어요(지난 10년).</div>`}
+    ${!rg ? `<div style="font-size:13px;margin-top:6px;color:#8a2412"><b>지금은 ${esc(reg || "조정장")}이에요.</b> 지난 10년 조정·하락장에서 이런 급반등을 따라 산 거래는 평균 손실이었어요${g?.corr?.exp != null ? `(조정장 거래당 ${g.corr.exp.toFixed(1)}R)` : ""}. 지수가 200일선을 되찾은 뒤가 유리해요.</div>`
+      : `<div style="font-size:13px;margin-top:6px">상승장에서 이 신호는 거래당 ${g?.bull?.exp != null ? (g.bull.exp > 0 ? "+" : "") + g.bull.exp.toFixed(2) + "R" : "플러스"}였어요(지난 10년).</div>`}
     <div style="font-size:12px;color:#5b6b66;margin-top:4px">들어간다면: 눌림을 기다리기보다 다음 날 진입이 더 나았어요(기다리면 강한 종목을 놓침). 손절은 최근 10일 저점, 청산은 20일선 종가 이탈.</div>
     ${(RB?.hot || []).length ? `<div style="margin-top:8px">${RB.hot.map(([k, v]) => `<span class="tag2" style="margin:2px 4px 2px 0">${esc(kind({ ind: k, sec: k }) || k)} ${v.med > 0 ? "+" : ""}${v.med}% · ${v.up}/${v.n} 상승</span>`).join("")}</div><div style="font-size:11.5px;color:#5b6b66">최근 3일 가장 강하게 오른 업종</div>` : ""}</div>`;
   const LD = RB?.leaders || [];
   if (LD.length) h += `<div class="sw-h">🔥 강한 업종의 대장주 <small>업종이 통째로 오를 때 그 안에서 추세 좋은 종목</small></div>` + LD.map(g => `<div class="rc" style="margin-top:8px">
-    <div style="font-weight:800">${esc(kind({ ind: g.group, sec: g.group }) || g.group)} <small style="font-weight:400;color:#5b6b66">${esc(m === "us" ? g.group : "")} 3일 평균 ${g.heat.med > 0 ? "+" : ""}${g.heat.med}% · ${g.heat.up}/${g.heat.n} 상승</small></div>
+    <div style="font-weight:800">${esc(kind({ ind: g.group, sec: g.group }) || g.group)} <small style="font-weight:400;color:#5b6b66">3일 평균 ${g.heat.med > 0 ? "+" : ""}${g.heat.med}% · ${g.heat.up}/${g.heat.n} 상승</small></div>
     ${g.names.map(x => `<button type="button" class="pc mini" data-t="${esc(code(x, m))}"><div class="hd"><span class="nm">${esc(x.name)} <small>${esc(code(x, m))}</small></span><span class="bd go">3일 ${x.r3 > 0 ? "+" : ""}${x.r3.toFixed(1)}%</span></div>
       <div class="ln">6개월 ${x.r126 > 0 ? "+" : ""}${(x.r126 ?? 0).toFixed(0)}% · 전고점까지 ${(-x.from_high).toFixed(0)}%${x.vr3 ? ` · 거래량 ${x.vr3}배` : ""}</div></button>`).join("")}</div>`).join("");
   h += `<div class="sw-h">⚡ 눌렸다가 급반등 <small>고점 대비 8% 넘게 빠졌다가 거래량 실어 반등</small></div>`;
