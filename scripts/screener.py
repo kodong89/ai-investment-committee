@@ -724,8 +724,19 @@ def rebound(mkt, liq, uni):
         if ((fx.get("margin") or 0) < 0 or (mkt == "kr" and (fx.get("roe") or 0) < 0)) and (fx.get("rev_growth") or 0) < 0.15:
             continue
         cands.append(x)
+    # 강한 업종의 대장주: 업종이 같이 오를 때 그 안에서 추세 좋은 종목 (눌림 조건 없이)
+    lead = []
+    for k in [k for k in hk[:4] if heat[k]["med"] > 2]:
+        L = [x for x in groups[k] if ((x["r126"] or -100) > 0 or x["above200"]) and x["r3"] > 0]
+        if not L:
+            continue
+        rr3 = sorted(L, key=lambda x: x["r3"]); rr6 = sorted(L, key=lambda x: x["r126"] or -100)
+        sc = {x["ticker"]: 0.5 * (rr3.index(x) + 1) / len(L) + 0.35 * (rr6.index(x) + 1) / len(L) + 0.15 * min(1, (x.get("vr3") or 0) / 2) for x in L}
+        top3 = sorted(L, key=lambda x: -sc[x["ticker"]])[:3]
+        lead.append({"group": k, "heat": heat[k], "names": [{"ticker": x["ticker"], "code": x.get("code", x["ticker"]), "name": x.get("name") or x["ticker"],
+                     "r3": x["r3"], "r126": x["r126"], "from_high": x["from_high"], "vr3": x.get("vr3")} for x in top3]})
     if not cands:
-        return {"picks": [], "hot": [[k, heat[k]] for k in hk[:5]]}
+        return {"picks": [], "hot": [[k, heat[k]] for k in hk[:5]], "leaders": lead}
     def rk(key, rev=False):
         L = sorted(cands, key=lambda x: (x.get(key) or -999))
         return {x["ticker"]: (i + 1) / len(L) for i, x in enumerate(L)}
@@ -751,7 +762,7 @@ def rebound(mkt, liq, uni):
         caution = (f"손절 기준: 최근 10일 저점 {x['rb_stop']:,} (−{risk:.1f}%)" + (" · 손절폭이 12%를 넘어 비중을 줄이거나 패스" if risk and risk > 12 else "")) if risk else ""
         picks.append({"ticker": x["ticker"], "code": x.get("code", x["ticker"]), "name": x.get("name") or x["ticker"], "ind": x.get("sector"), "sec": x.get("sector_big"),
                       "price": x["price"], "score": round(x["_rb"]), "r1": x["r1"], "r3": x["r3"], "why": why[:4], "caution": caution, "group": x["_g"]})
-    return {"picks": picks, "hot": [[k, heat[k]] for k in hk[:5]]}
+    return {"picks": picks, "hot": [[k, heat[k]] for k in hk[:5]], "leaders": lead}
 
 
 def run_market(mkt, uni, idx_t, min_val):

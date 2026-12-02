@@ -53,6 +53,12 @@ function renderRebound(m, R) {
       : `<div style="font-size:13px;margin-top:6px">상승장에서 이 신호는 거래당 ${g?.bull?.exp != null ? (g.bull.exp > 0 ? "+" : "") + g.bull.exp + "R" : "플러스"}였어요(지난 10년).</div>`}
     <div style="font-size:12px;color:#5b6b66;margin-top:4px">들어간다면: 눌림을 기다리기보다 다음 날 진입이 더 나았어요(기다리면 강한 종목을 놓침). 손절은 최근 10일 저점, 청산은 20일선 종가 이탈.</div>
     ${(RB?.hot || []).length ? `<div style="margin-top:8px">${RB.hot.map(([k, v]) => `<span class="tag2" style="margin:2px 4px 2px 0">${esc(kind({ ind: k, sec: k }) || k)} ${v.med > 0 ? "+" : ""}${v.med}% · ${v.up}/${v.n} 상승</span>`).join("")}</div><div style="font-size:11.5px;color:#5b6b66">최근 3일 가장 강하게 오른 업종</div>` : ""}</div>`;
+  const LD = RB?.leaders || [];
+  if (LD.length) h += `<div class="sw-h">🔥 강한 업종의 대장주 <small>업종이 통째로 오를 때 그 안에서 추세 좋은 종목</small></div>` + LD.map(g => `<div class="rc" style="margin-top:8px">
+    <div style="font-weight:800">${esc(kind({ ind: g.group, sec: g.group }) || g.group)} <small style="font-weight:400;color:#5b6b66">${esc(m === "us" ? g.group : "")} 3일 평균 ${g.heat.med > 0 ? "+" : ""}${g.heat.med}% · ${g.heat.up}/${g.heat.n} 상승</small></div>
+    ${g.names.map(x => `<button type="button" class="pc mini" data-t="${esc(code(x, m))}"><div class="hd"><span class="nm">${esc(x.name)} <small>${esc(code(x, m))}</small></span><span class="bd go">3일 ${x.r3 > 0 ? "+" : ""}${x.r3.toFixed(1)}%</span></div>
+      <div class="ln">6개월 ${x.r126 > 0 ? "+" : ""}${(x.r126 ?? 0).toFixed(0)}% · 전고점까지 ${(-x.from_high).toFixed(0)}%${x.vr3 ? ` · 거래량 ${x.vr3}배` : ""}</div></button>`).join("")}</div>`).join("");
+  h += `<div class="sw-h">⚡ 눌렸다가 급반등 <small>고점 대비 8% 넘게 빠졌다가 거래량 실어 반등</small></div>`;
   const P = RB?.picks || [];
   h += P.length ? P.map((x, i) => `<button type="button" class="pc" data-t="${esc(code(x, m))}">
     <div class="hd"><span style="font:900 20px 'Inter Tight';color:#00463c;min-width:20px">${i + 1}</span>${title(x, m)}<span class="bd go">3일 ${x.r3 > 0 ? "+" : ""}${x.r3.toFixed(1)}%</span><span style="margin-left:auto;font:900 20px 'Inter Tight';color:#00463c">${x.score}<small style="font-size:12px;color:#5b6b66">점</small></span></div>
