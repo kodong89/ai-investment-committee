@@ -726,7 +726,7 @@ def rebound(mkt, liq, uni):
         cands.append(x)
     # 강한 업종의 대장주: 업종이 같이 오를 때 그 안에서 추세 좋은 종목 (눌림 조건 없이)
     lead = []
-    for k in [k for k in hk[:4] if heat[k]["med"] > 2]:
+    for k in [k for k in hk[:5] if heat[k]["med"] > 2]:
         L = [x for x in groups[k] if ((x["r126"] or -100) > 0 or x["above200"]) and x["r3"] > 0]
         if not L:
             continue
