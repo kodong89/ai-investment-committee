@@ -392,17 +392,19 @@ function renderAnalyst() {
   const kr = /KRW|원/.test(F.currency || ""), px = num(F.price), tg = num(an.target), tp = num(an.target_prev);
   const m = v => v == null ? "—" : kr ? Math.round(v).toLocaleString("ko-KR") + "원" : "$" + Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 });
   const up = px && tg ? (tg / px - 1) * 100 : null, chg = tg && tp ? (tg / tp - 1) * 100 : null;
-  const tr = an.trend || (chg == null ? "" : chg > 1 ? "상향" : chg < -1 ? "하향" : "유지");
-  const arrow = tr === "상향" ? `<span class="an-up">▲ 상향</span>` : tr === "하향" ? `<span class="an-dn">▼ 하향</span>` : tr ? "■ 유지" : "";
+  const tr = chg != null ? (chg > 1 ? "상향" : chg < -1 ? "하향" : "유지") : (an.trend || ""); // 숫자가 있으면 AI 말 대신 직접 계산
+  const arrow = tr === "상향" ? `<span class="an-up">▲ 목표가 상향</span>` : tr === "하향" ? `<span class="an-dn">▼ 목표가 하향</span>` : tr ? "■ 목표가 유지" : "";
   const rc = (an.recent || []).filter(r => r.firm || r.rating).slice(0, 4);
   box.innerHTML = `<div class="sh"><b>애널리스트 투자의견</b><small>${esc(an.source || "")}</small></div>
     <div style="display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-top:6px">
       <span class="an-big">${esc(an.rating || "—")}</span><span>평균 목표가 <b>${m(tg)}</b>${up != null ? ` <span class="${up >= 0 ? "an-up" : "an-dn"}">(현재가 대비 ${up >= 0 ? "+" : ""}${up.toFixed(1)}%)</span>` : ""}</span>
       ${an.count ? `<small style="opacity:.75">${esc(an.count)}명</small>` : ""}</div>
     ${arrow ? `<div class="wy" style="margin-top:4px">최근 3개월 ${arrow}${tp ? ` · 목표가 ${m(tp)} → ${m(tg)}${chg != null ? ` (${chg >= 0 ? "+" : ""}${chg.toFixed(1)}%)` : ""}` : ""}${an.rating_prev && an.rating_prev !== an.rating ? ` · 의견 ${esc(an.rating_prev)} → ${esc(an.rating)}` : ""}</div>` : ""}
-    ${rc.length ? rc.map(r => { const a = num(r.target), b = num(r.target_prev), d = a && b ? (a > b ? "an-up" : a < b ? "an-dn" : "") : "";
-      return `<div class="it"><div class="mt">${r.action ? `<span class="ef ${r.action === "상향" ? "up" : r.action === "하향" ? "dn" : ""}">${esc(r.action)}</span>` : ""}${esc(r.date || "")} · ${esc(r.firm || "")}</div>
-        <div class="wy">${esc(r.rating || "")}${a ? ` · 목표가 ${b ? `${m(b)} → ` : ""}<b class="${d}">${m(a)}</b>` : ""}</div></div>`; }).join("") : ""}
+    ${rc.length ? rc.map(r => { const a = num(r.target), b = num(r.target_prev);
+      const td = a && b ? (a > b ? ["up", "목표가 ▲"] : a < b ? ["dn", "목표가 ▼"] : ["", "목표가 유지"]) : null; // 목표가 방향은 숫자로 직접
+      const ra = String(r.rating_action || r.action || ""), rd = /등급 ?상향|upgrade/i.test(ra) ? "등급 상향" : /등급 ?하향|downgrade/i.test(ra) ? "등급 하향" : /신규|initiat/i.test(ra) ? "신규" : "";
+      return `<div class="it"><div class="mt">${td ? `<span class="ef ${td[0]}">${td[1]}</span>` : ""}${rd ? `<span class="ef ${rd === "등급 상향" ? "up" : rd === "등급 하향" ? "dn" : ""}">${rd}</span>` : ""}${esc(r.date || "")} · ${esc(r.firm || "")}</div>
+        <div class="wy">${esc(r.rating || "")}${a ? ` · 목표가 ${b ? `${m(b)} → ` : ""}<b class="${td ? "an-" + td[0] : ""}">${m(a)}</b>${b ? ` (${a >= b ? "+" : ""}${((a / b - 1) * 100).toFixed(1)}%)` : ""}` : ""}</div></div>`; }).join("") : ""}
     <div class="wy" style="font-size:11.5px;opacity:.6;margin-top:6px">AI가 검색해 정리한 값이라 틀릴 수 있어요. 중요한 결정 전엔 출처에서 확인하세요.</div>`;
 }
 document.addEventListener("aic:render", renderAnalyst);
