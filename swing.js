@@ -40,6 +40,7 @@ function recCard(x, i, m) {
     ${(x.why || []).map(w => `<div class="ln">• ${esc(w)}</div>`).join("")}
     <div style="font-weight:800;font-size:13px;color:#00463c;margin-top:6px">저평가?</div>
     <div class="ln">${esc(x.value_text)}</div>
+    ${x.stop_pct ? `<div class="ln" style="margin-top:6px;background:#f2f7f4;border-radius:8px;padding:4px 8px">손절 <b>${money(x.price * (1 - x.stop_pct / 100), m)}</b> (−${x.stop_pct}%) · 권장 비중 <b>${Math.min(30, (A.cfg.riskPct ?? 1.5) / x.stop_pct * 100).toFixed(0)}%</b> <small>(1회 손실 ${A.cfg.riskPct ?? 1.5}% 기준, 최대 30%)</small></div>` : ""}
     ${n?.news ? `<div class="ln" style="background:#fff8e1;border-radius:8px;padding:4px 8px;margin-top:6px">📰 ${esc(n.news)}${n.date ? ` <small>(${esc(n.date)}${n.source ? " · " + esc(n.source) : ""})</small>` : ""}</div>` : ""}
   </button>`;
 }
@@ -65,7 +66,18 @@ function renderRebound(m, R) {
     <div class="ln" style="color:#5b6b66;margin:2px 0 6px">${money(x.price, m)} · 오늘 ${x.r1 > 0 ? "+" : ""}${x.r1.toFixed(1)}%</div>
     ${x.why.map(w => `<div class="ln">• ${esc(w)}</div>`).join("")}${x.caution ? `<div class="ln" style="margin-top:4px;color:#8a2412">${esc(x.caution)}</div>` : ""}</button>`).join("")
     : `<div class="sw-empty">오늘은 조건에 맞는 급반등 주도주가 없어요.</div>`;
+  h += scoreHTML(R.scorecard?.rb, R.scorecard, "급반등");
   return h;
+}
+
+// 추천 성적표: 실제로 추천했던 종목의 1주·1개월 뒤 수익 vs 지수
+function scoreHTML(K, SC, label) {
+  const f = v => (v > 0 ? "+" : "") + v.toFixed(1) + "%";
+  const row = (t, a) => a?.n ? `<div class="ln">${t}: 평균 <b>${f(a.avg)}</b> (같은 기간 지수 ${f(a.idx)}) · 지수보다 나은 비율 <b>${a.beat}%</b> · ${a.n}건</div>` : "";
+  const body = K && (K.w1?.n || K.m1?.n) ? row("1주 뒤", K.w1) + row("1개월 뒤", K.m1)
+    + (K.recent?.length ? `<div class="ln" style="margin-top:4px;color:#5b6b66">${K.recent.slice(0, 5).map(r => `${md(r.d)} ${f(r.avg)}(지수 ${f(r.idx)})`).join(" · ")}</div>` : "")
+    : `<div class="ln">기록을 쌓는 중이에요${SC?.since ? ` (${md(SC.since)}부터 ${SC.days}일)` : ""}. 추천 1주 뒤부터 성적이 나와요.</div>`;
+  return `<div class="sw-h">📒 ${label} 성적표 <small>실제 추천 종목을 그대로 따라 샀다면</small></div><div class="pc" style="cursor:default">${body}</div>`;
 }
 
 function render() {
@@ -76,9 +88,11 @@ function render() {
   const bull = R.plans?.regime_bull;
   let h = `<div class="rc" style="margin-top:10px"><div><b>${m === "kr" ? "한국" : "미국"} 추천 종목 5</b> · ${md(R.plans?.as_of || R.as_of)} 종가 기준</div>
     <div style="font-size:13px;margin-top:4px">${bull ? "🟢 지수가 200일선 위 · 매수하기 괜찮은 시장" : "🔴 지수가 200일선 아래 · 백테스트상 신규 매수는 쉬는 구간이에요. 관심 목록으로 보고, 산다면 나눠서 조금씩"}</div>
-    <div style="font-size:12px;color:#5b6b66;margin-top:4px">대상 ${R.data_n}종목을 추세·돌파 셋업·수급·재무·저평가·업황·애널리스트 목표가로 점수 매겨 상위 5개</div></div>`;
+    <div style="font-size:12px;color:#5b6b66;margin-top:4px">대상 ${R.data_n}종목을 추세·돌파 셋업·수급·재무·저평가·업황·목표가·이익 전망 변화로 점수 매겨 상위 5개 (한 업종 최대 2개)</div>
+    <div style="font-size:12px;margin-top:2px">${R.regime === "상승장" ? "⚡ 상승장 모드: 추세·돌파 비중을 높였어요" : "🛡 방어 모드: 지수가 약해서 재무·저평가 비중을 높였어요"}</div></div>`;
   h += L.length ? L.map((x, i) => recCard(x, i, m)).join("") : `<div class="sw-empty">오늘은 기준을 통과한 종목이 없어요.</div>`;
   if (L.length) h += `<button id="recNews" type="button" class="ghost2">📰 AI로 최신 소식 확인 (API 1회)</button>`;
+  h += scoreHTML(R.scorecard?.rec, R.scorecard, "추천 5");
   h += `<p style="font-size:12px;color:var(--lime);opacity:.75;margin-top:12px">매일 장 마감 후 자동 계산(한국 16:40, 미국 07:30 무렵). 적자이면서 성장도 약한 기업, 6개월 −30% 넘게 빠진 종목, 실적 발표 직전 종목은 뺐어요. 종목을 누르면 위원회 분석으로 넘어가요. 투자 권유가 아니에요.</p>`;
   $("sOut").innerHTML = h;
 }

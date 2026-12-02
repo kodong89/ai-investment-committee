@@ -677,7 +677,11 @@ function renderMarketCard() {
     <div class="mgrid">${mk("us", "미국", M.regime_us, ["나스닥", "S&P500"])}${mk("kr", "한국", M.regime_kr, ["코스피", "코스닥"])}</div>
     ${M.evidence ? `<div style="font-size:12px;color:var(--lime);opacity:.65;margin-top:8px">지표 근거는 일봉 데이터로 코드가 계산했고, 뉴스 근거는 AI가 최근 7일 뉴스를 검색해 정리했어요(● 영향 크기). 종합은 둘을 합친 방향일 뿐 확정 예측이 아니에요.</div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px">${(M.news_sources || []).length ? `<details class="evd" style="flex:1"><summary>뉴스 출처 ${M.news_sources.length}개</summary>${M.news_sources.map(x => `<div><a href="${esc(x.uri)}" target="_blank" rel="noopener">${esc(x.title || "링크")}</a></div>`).join("")}</details>` : ""}<span class="newsAt">${newsAt()}</span><button type="button" id="newsRefresh" class="mini">뉴스 새로 분석</button></div>` : ""}
-    <div class="mmac">VIX <b>${esc(fmt(num(M.vix)))}</b> ${vixTag(num(M.vix))} · 달러 <b>${esc(M.dxy || "—")}</b> · 미 10년물 <b>${esc(fmt(num(M.us10y), "%"))}</b> · 원달러 <b>${esc(fmt(num(M.usdkrw)))}</b></div>`;
+    <div class="mmac">VIX <b>${esc(fmt(num(M.vix)))}</b> ${vixTag(num(M.vix))} · 달러 <b>${esc(M.dxy || "—")}</b> · 미 10년물 <b>${esc(fmt(num(M.us10y), "%"))}</b> · 원달러 <b>${esc(fmt(num(M.usdkrw)))}</b></div>`
+  // 공포 매수 신호(지수 자체): 지난 10년 VIX 30 이상일 때 나스닥100을 샀다면 6개월 평균 +23%(81% 수익) — 개별 종목 스윙과는 다름
+  ; { const v = num(M.vix); let fear = ""; if (v >= 30) fear = `<div class="mline" style="background:#fff4d6;color:#7a5200;border-radius:10px;padding:6px 10px;margin-top:6px">😱 <b>공포 매수 구간</b> · VIX ${fmt(v)} · 지난 10년 VIX 30 이상일 때 나스닥100을 샀다면 6개월 뒤 평균 +23%(81%가 수익). <b>미국 지수 ETF를 나눠서</b> 모으기 좋은 때예요. 개별 종목 스윙은 지수 200일선 회복 뒤가 유리해요. 한국은 이런 효과가 없었어요.</div>`;
+    else if (v >= 25) fear = `<div class="mline" style="opacity:.85;margin-top:4px">VIX ${fmt(v)} · 공포 구간(30)에 가까워요. 30을 넘으면 미국 지수 ETF 분할 매수 신호가 떠요.</div>`;
+    if (fear) el.insertAdjacentHTML("beforeend", fear); }
 }
 const renderAll = () => { renderHero(); renderMarketCard(); renderWeek(); paint(); renderExtra(); document.dispatchEvent(new Event("aic:render")); };
 

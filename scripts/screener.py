@@ -572,7 +572,52 @@ def fmt_pct(v, sign=True):
     return ("+" if sign and v > 0 else "") + (f"{v:.0f}" if abs(v) >= 10 else f"{v:.1f}") + "%"
 
 
-def recommend(mkt, liq, uni, active):
+EH_FILE = "est_hist.json"   # 한국 컨센서스 EPS 기록(추정치 변화 계산용, 매일 쌓임)
+try:
+    EH = json.load(open(EH_FILE, encoding="utf-8"))
+except Exception:
+    EH = {}
+
+
+def est_rev(x, mkt, meta):
+    """애널리스트 이익 전망 변화(약 3개월): 미국은 Yahoo EPS 추정 추이, 한국은 네이버 컨센서스 EPS를 매일 기록해 비교"""
+    t = x["ticker"]; today = dt.date.today().isoformat()
+    c = (FC.get(t) or {}).get("rev")
+    if c and c.get("at") == today:
+        return c.get("v"), c.get("note")
+    v, note = None, None
+    try:
+        if mkt == "us":
+            et = yf.Ticker(t).eps_trend
+            if et is not None and len(et):
+                for per in ("+1y", "0y"):
+                    if per in et.index:
+                        cur, old = float(et.loc[per, "current"]), float(et.loc[per, "90daysAgo"])
+                        if old and old > 0:
+                            v = cur / old - 1; note = "내년" if per == "+1y" else "올해"; break
+        else:
+            j = jget(f"{NM}/stock/{meta['code']}/integration")
+            eps = next((num(i.get("value")) for i in (j.get("totalInfos") or []) if i.get("code") == "cnsEps"), None)
+            if eps:
+                H = EH.setdefault(meta["code"], [])
+                if not H or H[-1][0] != today:
+                    H.append([today, eps]); del H[:-120]
+                old = [e for d, e in H if (dt.date.today() - dt.date.fromisoformat(d)).days >= 20]
+                if old and old[0] > 0:
+                    v = eps / old[0] - 1; note = f"{(dt.date.today() - dt.date.fromisoformat(H[0][0])).days}일"
+    except Exception as e:
+        print("est_rev", t, e)
+    FC.setdefault(t, {"at": today, "fx": {}})["rev"] = {"at": today, "v": v, "note": note}
+    return v, note
+
+
+W_BULL = {"추세": 24, "셋업": 12, "수급": 15, "재무": 15, "저평가": 12, "업황": 10, "촉매": 6, "추정치": 6}
+W_DEF = {"추세": 12, "셋업": 5, "수급": 12, "재무": 25, "저평가": 25, "업황": 8, "촉매": 6, "추정치": 7}
+RAW_MAX = {"추세": 20, "셋업": 10, "수급": 15, "재무": 20, "저평가": 20, "업황": 10, "촉매": 5, "추정치": 5}
+
+
+def recommend(mkt, liq, uni, active, reg=None):
+    W = W_BULL if reg == "상승장" else W_DEF  # 상승장은 추세·돌파, 그 외는 재무·저평가 비중↑ (백테스트상 국면마다 통하는 게 달랐음)
     plan_of = {p["ticker"]: p for p in active}
     pool = []
     for x in liq:
@@ -630,17 +675,28 @@ def recommend(mkt, liq, uni, active):
         up = x.get("upside") if x.get("upside") is not None else (round((fx["target"] / x["price"] - 1) * 100, 1) if fx.get("target") else None)
         x["upside"] = up
         cat = (3 if up is not None and up >= 20 else 2 if up is not None and up >= 10 else 0) + (2 if fx.get("opinion") in ("매수", "강력매수") or (fx.get("rec") or 9) <= 2 else 0)
-        x["_parts"] = {"추세": round(trend, 1), "셋업": setup, "수급": flow, "재무": round(qual, 1), "저평가": round(val, 1), "업황": round(cy, 1), "촉매": cat}
+        rv = x.get("_rev")
+        revp = 2 if rv is None else 5 if rv >= 0.10 else 4 if rv >= 0.03 else 3 if rv >= 0.01 else 2 if rv > -0.01 else 1 if rv > -0.03 else 0
+        raw = {"추세": trend, "셋업": setup, "수급": flow, "재무": qual, "저평가": val, "업황": cy, "촉매": cat, "추정치": revp}
+        x["_parts"] = {k: round(raw[k] / RAW_MAX[k] * W[k], 1) for k in raw}
         return sum(x["_parts"].values())
 
     for x in pool:
         x["_s"] = score(x)
-    top = sorted(pool, key=lambda x: -x["_s"])[:15]
-    for x in top:  # 상위 15개만 수급(한국 기관·외국인)·실적일·목표가 다시 조회해서 최종 점수
-        enrich(x, mkt, uni[x["ticker"]]); x["_s"] = score(x)
+    top = sorted(pool, key=lambda x: -x["_s"])[:20]
+    for x in top:  # 상위 20개만 수급(한국 기관·외국인)·실적일·목표가·이익 전망 변화 다시 조회해서 최종 점수
+        enrich(x, mkt, uni[x["ticker"]]); x["_rev"], x["_revn"] = est_rev(x, mkt, uni[x["ticker"]]); x["_s"] = score(x)
         if x.get("earn_days") is not None and 0 <= x["earn_days"] <= 3:
             x["_s"] -= 15  # 실적 발표 직전은 피함
-    top = sorted(top, key=lambda x: -x["_s"])[:5]
+    picked, cnt = [], {}
+    for x in sorted(top, key=lambda x: -x["_s"]):  # 한 업종은 최대 2개 (같이 빠지는 위험 줄이기)
+        g = (x.get("sector_big") if mkt == "us" else x.get("sector")) or x["ticker"]
+        if cnt.get(g, 0) >= 2:
+            continue
+        cnt[g] = cnt.get(g, 0) + 1; picked.append(x)
+        if len(picked) == 5:
+            break
+    top = picked
     out = []
     for x in top:
         fx, v, P = x["f"], x["_val"], x["_parts"]
@@ -667,6 +723,9 @@ def recommend(mkt, liq, uni, active):
             why.append((P["업황"] + 2, f"{'업종(' + str(x.get('cycle_name')) + ')' if mkt == 'kr' else '속한 업종'} {x['cycle']['label']} 국면 · 업종 종목 {x['cycle']['breadth']}%가 200일선 위"))
         if x.get("upside") is not None and x["upside"] >= 15:
             why.append((P["촉매"] + 3, f"애널리스트 평균 목표가 {fmt_pct(x['upside'])}" + (" · 매수 의견" if fx.get("opinion") in ("매수", "강력매수") or (fx.get("rec") or 9) <= 2 else "")))
+        if x.get("_rev") is not None and abs(x["_rev"]) >= 0.02:
+            why.append((P["추정치"] + 4, f"애널리스트 {x['_revn'] or ''} 이익 전망 {fmt_pct(x['_rev'] * 100)} {'상향' if x['_rev'] > 0 else '하향'}"
+                        + (" (3개월 새)" if mkt == "us" else " 사이")))
         why = [t for _, t in sorted(why, key=lambda z: -z[0])][:3]
         # 왜 저평가인지(아니면 아니라고)
         pe, pp, pb, peg = x["_pe"], v["pp"], v["pb"], v["peg"]
@@ -689,6 +748,7 @@ def recommend(mkt, liq, uni, active):
             vt += f" · 배당 {fx['div']:.1f}%"
         out.append({"ticker": x["ticker"], "code": x.get("code", x["ticker"]), "name": x["name"], "ind": x.get("sector"), "sec": x.get("sector_big"),
                     "price": x["price"], "score": round(x["_s"]), "parts": P, "why": why, "value_text": vt, "cheap": cheap,
+                    "stop_pct": round(min(2 * x["atr_pct"], 8.0), 1), "rev": None if x.get("_rev") is None else round(x["_rev"] * 100, 1),
                     "r126": x["r126"], "rs63": x["rs63"], "from_high": x["from_high"], "earn_days": x.get("earn_days"), "upside": x.get("upside"),
                     "fund": {"per": fx.get("per"), "fpe": fx.get("fpe"), "pbr": fx.get("pbr"), "roe": None if fx.get("roe") is None else round(fx["roe"] * 100, 1)}})
     return out
@@ -763,6 +823,56 @@ def rebound(mkt, liq, uni):
         picks.append({"ticker": x["ticker"], "code": x.get("code", x["ticker"]), "name": x.get("name") or x["ticker"], "ind": x.get("sector"), "sec": x.get("sector_big"),
                       "price": x["price"], "score": round(x["_rb"]), "r1": x["r1"], "r3": x["r3"], "why": why[:4], "caution": caution, "group": x["_g"]})
     return {"picks": picks, "hot": [[k, heat[k]] for k in hk[:5]], "leaders": lead}
+
+
+# ── 추천 성적표: 매일 추천을 저장하고 1주(5거래일)·1개월(21거래일) 뒤 수익을 지수와 비교 ─────────────
+RH_FILE = "rec_history.json"
+try:
+    RH = json.load(open(RH_FILE, encoding="utf-8"))
+except Exception:
+    RH = {}
+
+
+def scorecard(mkt, data, idx, rec, rb):
+    from collections import Counter
+    lastd = Counter(b[-1][0] for b in data.values())
+    as_of = lastd.most_common(1)[0][0] if lastd else None
+    M = RH.setdefault(mkt, {})
+    if as_of and as_of not in M and rec:  # 그날 첫 계산 결과만 기록 (같은 날 다시 돌아도 바꾸지 않음)
+        M[as_of] = {"rec": [[x["ticker"], x["name"], x["price"]] for x in rec],
+                    "rb": [[x["ticker"], x["name"], x["price"]] for x in ((rb or {}).get("picks") or [])]}
+    ic = {r[0]: r[4] for r in idx} if idx else {}
+    idates = [r[0] for r in idx] if idx else []
+    def fwd(closes_by_date, dates, d, h):
+        if d not in closes_by_date:
+            return None
+        k = dates.index(d)
+        return (closes_by_date[dates[k + h]] / closes_by_date[d] - 1) * 100 if k + h < len(dates) else None
+    out = {}
+    for kind in ("rec", "rb"):
+        S = {"w1": [], "m1": []}; recent = []
+        for d in sorted(M):
+            day = {"d": d, "w1": [], "iw1": None}
+            for h, key in ((5, "w1"), (21, "m1")):
+                ir = fwd(ic, idates, d, h)
+                for t, nm, px in M[d].get(kind, []):
+                    b = data.get(t)
+                    if not b or ir is None:
+                        continue
+                    cb = {r[0]: r[4] for r in b}; ds = [r[0] for r in b]
+                    r = fwd(cb, ds, d, h)
+                    if r is None:
+                        continue
+                    S[key].append((r, ir))
+                    if key == "w1":
+                        day["w1"].append(r); day["iw1"] = ir
+            if day["w1"]:
+                recent.append({"d": d, "avg": round(sum(day["w1"]) / len(day["w1"]), 2), "idx": round(day["iw1"], 2), "n": len(day["w1"])})
+        agg = lambda L: {"n": len(L), "avg": round(sum(a for a, _ in L) / len(L), 2), "idx": round(sum(b for _, b in L) / len(L), 2),
+                         "beat": round(sum(1 for a, b in L if a > b) / len(L) * 100), "win": round(sum(1 for a, _ in L if a > 0) / len(L) * 100)} if L else {"n": 0}
+        out[kind] = {"w1": agg(S["w1"]), "m1": agg(S["m1"]), "recent": recent[-8:][::-1]}
+    out["since"] = min(M) if M else None; out["days"] = len(M)
+    return out
 
 
 def run_market(mkt, uni, idx_t, min_val):
@@ -858,7 +968,7 @@ def run_market(mkt, uni, idx_t, min_val):
     except Exception as e:
         import traceback; traceback.print_exc(); plans = None
     try:
-        rec = recommend(mkt, liq, uni, (PL.get(mkt) or {}).get("active", []))
+        rec = recommend(mkt, liq, uni, (PL.get(mkt) or {}).get("active", []), reg)
         print(mkt, "추천", [(r["name"], r["score"], r["cheap"]) for r in rec])
     except Exception as e:
         import traceback; traceback.print_exc(); rec = None
@@ -866,8 +976,12 @@ def run_market(mkt, uni, idx_t, min_val):
         rb = rebound(mkt, liq, uni); print(mkt, "급반등", [(p["name"], p["score"], p["r3"]) for p in rb["picks"]], "강한 업종", [(k, v["med"]) for k, v in rb["hot"]])
     except Exception as e:
         import traceback; traceback.print_exc(); rb = None
+    try:
+        sc = scorecard(mkt, data, idx, rec, rb); print(mkt, "성적표", sc["days"], "일", sc["rec"]["w1"], sc["rec"]["m1"])
+    except Exception as e:
+        import traceback; traceback.print_exc(); sc = None
     print(mkt, "계획", plans and {k: len(plans[k]) for k in ("entry", "entry_ref", "wait", "hold", "ended_today")})
-    return {"regime": reg, "plans": plans, "rec": rec, "rebound": rb, "universe_n": len(uni), "data_n": len(data), "swing_pass": len(sw), "long_pass": len(lg), "value": vtop, "value_pass": len(val),
+    return {"regime": reg, "plans": plans, "rec": rec, "rebound": rb, "scorecard": sc, "universe_n": len(uni), "data_n": len(data), "swing_pass": len(sw), "long_pass": len(lg), "value": vtop, "value_pass": len(val),
             "fund_cover": sum(1 for x in liq if FC.get(x["ticker"])), "liq_n": len(liq),
             "as_of": max((x["date"] for x in rows), default=None), "swing": swing, "long": long_,
             "cycles_top": top_cycles[:6], "cycles_bottom": top_cycles[-4:][::-1] if len(top_cycles) > 6 else []}
@@ -914,6 +1028,9 @@ def main():
         compare(R, O)
     with open("screener.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
+    for fn, obj in ((RH_FILE, RH), (EH_FILE, EH)):
+        with open(fn, "w", encoding="utf-8") as f:
+            json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
     with open(PLAN_FILE, "w", encoding="utf-8") as f:
         json.dump(PL, f, ensure_ascii=False, separators=(",", ":"))
     with open(FC_FILE, "w", encoding="utf-8") as f:
