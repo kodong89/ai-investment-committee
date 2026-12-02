@@ -4,10 +4,13 @@
 const A = window.AIC; if (!A) throw new Error("app.js가 먼저 필요해요");
 const $ = id => document.getElementById(id);
 const { esc, store } = A;
-const S = Object.assign({ mkt: "kr" }, store.get("aic-swing", {}));
-let J = null;
+const S = Object.assign({ mkt: "kr", view: "rec" }, store.get("aic-swing", {}));
+let J = null, BTR = null;
 
 for (const b of $("sMkt").querySelectorAll("button")) b.classList.toggle("on", b.dataset.v === S.mkt);
+for (const b of $("sView").querySelectorAll("button")) b.classList.toggle("on", b.dataset.v === S.view);
+$("sView").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.view = b.dataset.v; store.set("aic-swing", S);
+  for (const x of $("sView").querySelectorAll("button")) x.classList.toggle("on", x === b); render(); };
 $("sMkt").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.mkt = b.dataset.v; store.set("aic-swing", S);
   for (const x of $("sMkt").querySelectorAll("button")) x.classList.toggle("on", x === b); render(); recNews(true); };
 
@@ -41,8 +44,27 @@ function recCard(x, i, m) {
   </button>`;
 }
 
+function renderRebound(m, R) {
+  const RB = R.rebound, rg = R.plans?.regime_bull, reg = R.regime;
+  const g = BTR?.["기존 종목"]?.chase, g2 = BTR?.["처음 보는 미국 30종목"]?.chase;
+  let h = `<div class="rc" style="margin-top:10px"><div><b>🔥 ${m === "kr" ? "한국" : "미국"} 급반등 주도주</b> · ${md(R.plans?.as_of || R.as_of)} 종가 기준</div>
+    <div style="font-size:12.5px;color:#5b6b66;margin-top:4px">6개월 추세가 살아있는 주도주가 눌렸다가 거래량과 함께 3일 +5% 넘게 반등한 종목 · 같은 업종이 같이 오를수록 점수↑</div>
+    ${!rg ? `<div style="font-size:13px;margin-top:6px;color:#8a2412"><b>지금은 ${esc(reg || "조정장")}이에요.</b> 지난 10년 조정·하락장에서 이런 급반등을 따라 산 거래는 평균 손실이었어요${g?.corr?.exp != null ? `(조정장 거래당 ${g.corr.exp}R)` : ""}. 지수가 200일선을 되찾은 뒤가 유리해요.</div>`
+      : `<div style="font-size:13px;margin-top:6px">상승장에서 이 신호는 거래당 ${g?.bull?.exp != null ? (g.bull.exp > 0 ? "+" : "") + g.bull.exp + "R" : "플러스"}였어요(지난 10년).</div>`}
+    <div style="font-size:12px;color:#5b6b66;margin-top:4px">들어간다면: 눌림을 기다리기보다 다음 날 진입이 더 나았어요(기다리면 강한 종목을 놓침). 손절은 최근 10일 저점, 청산은 20일선 종가 이탈.</div>
+    ${(RB?.hot || []).length ? `<div style="margin-top:8px">${RB.hot.map(([k, v]) => `<span class="tag2" style="margin:2px 4px 2px 0">${esc(kind({ ind: k, sec: k }) || k)} ${v.med > 0 ? "+" : ""}${v.med}% · ${v.up}/${v.n} 상승</span>`).join("")}</div><div style="font-size:11.5px;color:#5b6b66">최근 3일 가장 강하게 오른 업종</div>` : ""}</div>`;
+  const P = RB?.picks || [];
+  h += P.length ? P.map((x, i) => `<button type="button" class="pc" data-t="${esc(code(x, m))}">
+    <div class="hd"><span style="font:900 20px 'Inter Tight';color:#00463c;min-width:20px">${i + 1}</span>${title(x, m)}<span class="bd go">3일 ${x.r3 > 0 ? "+" : ""}${x.r3.toFixed(1)}%</span><span style="margin-left:auto;font:900 20px 'Inter Tight';color:#00463c">${x.score}<small style="font-size:12px;color:#5b6b66">점</small></span></div>
+    <div class="ln" style="color:#5b6b66;margin:2px 0 6px">${money(x.price, m)} · 오늘 ${x.r1 > 0 ? "+" : ""}${x.r1.toFixed(1)}%</div>
+    ${x.why.map(w => `<div class="ln">• ${esc(w)}</div>`).join("")}${x.caution ? `<div class="ln" style="margin-top:4px;color:#8a2412">${esc(x.caution)}</div>` : ""}</button>`).join("")
+    : `<div class="sw-empty">오늘은 조건에 맞는 급반등 주도주가 없어요.</div>`;
+  return h;
+}
+
 function render() {
   const m = S.mkt, R = J?.markets?.[m], L = R?.rec;
+  if (R && S.view === "rb") { $("sOut").innerHTML = renderRebound(m, R); return; }
   if (!R) { $("sOut").innerHTML = ""; return; }
   if (!L) { $("sOut").innerHTML = `<div class="sw-empty">⚠ 오늘 추천 계산에 실패했어요(데이터 수집 실패). 다음 자동 갱신 때 다시 계산돼요.</div>`; return; }
   const bull = R.plans?.regime_bull;
@@ -76,6 +98,7 @@ async function show(force) {
   $("sStatus").textContent = "불러오는 중…";
   try {
     if (!J || force) { const r = await fetch("screener.json?t=" + Math.floor(Date.now() / 6e5)); if (!r.ok) throw new Error(`HTTP ${r.status}`); J = await r.json(); }
+    if (!BTR) { try { const r = await fetch("rebound_bt.json?d=" + Math.floor(Date.now() / 864e5)); if (r.ok) BTR = await r.json(); } catch (e) {} }
     $("sStatus").textContent = `갱신 ${new Date(J.updated).toLocaleString("ko-KR")}`; render(); recNews(true);
   } catch (e) { $("sStatus").textContent = ""; $("sOut").innerHTML = `<div class="sw-empty">스윙 찾기 오류: ${esc(e.message || e)}<br><small>계속 안 되면 이 화면을 캡처해서 알려주세요.</small></div>`; }
 }

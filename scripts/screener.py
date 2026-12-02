@@ -191,7 +191,7 @@ def tech(t, b, idx_r63):
             "r1": round((px / c[n - 1] - 1) * 100, 2), "r3": round((px / c[n - 3] - 1) * 100, 2),
             "vr3": round(sum(v[n - 2:n + 1]) / 3 / I["v20"][n], 2) if B.ok(I["v20"][n]) and I["v20"][n] else None,
             "reclaim20": px > e20 and any(c[k] < I["e20"][k] for k in range(n - 5, n) if B.ok(I["e20"][k])),
-            "ema10": round(e10, 2), "dd_before": round((min(l[n - 10:n + 1]) / max(h[n - 60:n + 1]) - 1) * 100, 1), "above50": px > s50}
+            "rb_stop": round(min(l[n - 10:n + 1]) - 0.2 * atr, 2), "ema10": round(e10, 2), "dd_before": round((min(l[n - 10:n + 1]) / max(h[n - 60:n + 1]) - 1) * 100, 1), "above50": px > s50}
 
 
 def cycle_map(rows, key):
@@ -747,7 +747,8 @@ def rebound(mkt, liq, uni):
             why.append("며칠 전까지 20일선 아래였다가 다시 올라섬")
         room = -x["from_high"]
         why.append(f"전고점까지 +{room:.0f}% 남음" if room >= 3 else "전고점 바로 아래 · 돌파 여부가 관건")
-        caution = f"3일 {x['r3']:+.0f}% 올라 단기 과열 · 추격보다 하루이틀 눌림(10일선 {x.get('ema10') or ''} 근처)이 유리" if x["r3"] >= 10 else ""
+        risk = (1 - x["rb_stop"] / x["price"]) * 100 if x.get("rb_stop") else None
+        caution = (f"손절 기준: 최근 10일 저점 {x['rb_stop']:,} (−{risk:.1f}%)" + (" · 손절폭이 12%를 넘어 비중을 줄이거나 패스" if risk and risk > 12 else "")) if risk else ""
         picks.append({"ticker": x["ticker"], "code": x.get("code", x["ticker"]), "name": x.get("name") or x["ticker"], "ind": x.get("sector"), "sec": x.get("sector_big"),
                       "price": x["price"], "score": round(x["_rb"]), "r1": x["r1"], "r3": x["r3"], "why": why[:4], "caution": caution, "group": x["_g"]})
     return {"picks": picks, "hot": [[k, heat[k]] for k in hk[:5]]}
