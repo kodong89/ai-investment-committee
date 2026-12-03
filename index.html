@@ -270,6 +270,12 @@ details.x .in{padding-bottom:14px;font-size:15px}
 .over{margin:12px 18px 0;background:#3a1612;color:#ffc7bc;border:1px solid #ff6f59;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:700}
 .pl{max-height:none}
 @media(max-width:760px){.tools{grid-template-columns:minmax(0,1fr)}.pfb2{grid-template-columns:minmax(0,1fr)}.donut{width:180px;height:180px}}
+#stCard{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);font-size:12.5px;color:#cfe3da;line-height:1.6}
+#stCard .stH{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}#stCard .stH b{font-size:14px;color:#fff}
+#stCard .stT{font-weight:700;padding:2px 8px;border-radius:999px;font-size:12px}#stCard .stT.g{background:rgba(46,224,138,.18);color:#2ee08a}#stCard .stT.r{background:rgba(255,92,92,.18);color:#ff7a7a}
+#stCard .stEs{display:flex;gap:6px;margin:6px 0;flex-wrap:wrap}#stCard .stE{padding:3px 9px;border-radius:8px;background:rgba(255,255,255,.07);opacity:.55;font-size:12px}#stCard .stE.on{opacity:1;background:rgba(46,224,138,.22);color:#2ee08a;font-weight:700}
+#stCard .stZ{width:100%;border-collapse:collapse;margin:6px 0;font-size:12px}#stCard .stZ td{padding:3px 4px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}#stCard .stZ tr.now td{background:rgba(255,255,255,.08);color:#fff}
+#stCard .stL{margin-top:2px}#stCard .stZ .rg{font-size:10.5px;color:#9fb8ae;font-weight:400}
 </style>
 </head>
 <body>
@@ -307,9 +313,10 @@ details.x .in{padding-bottom:14px;font-size:15px}
     <div class="main">
       <div class="hero" id="hero"></div>
       <div class="mkt" id="mkt"></div>
-      <div class="tvw" id="tvw"><div class="tvh"><b>차트</b><small>최근 6개월 · EMA 20·50·200 · CCI(20)</small></div>
+      <div class="tvw" id="tvw"><div class="tvh"><b>차트</b><small>최근 6개월 · 슈퍼트렌드 · EMA 20·50·200 · 지지·저항 · CCI(20)</small></div>
         <div id="ncBox" style="display:none"><div id="ncPrice" style="height:250px;margin-top:8px"></div><div id="ncCci" style="height:90px"></div>
-          <div id="ncInfo" style="font-size:12.5px;line-height:1.7;color:#cfe3da;margin-top:6px"></div></div>
+          <div id="ncInfo" style="font-size:12.5px;line-height:1.7;color:#cfe3da;margin-top:6px"></div>
+          <div id="stCard" style="display:none"></div></div>
         <button type="button" id="tvOpen" class="mini" style="margin-top:10px">트레이딩뷰로 크게 보기</button><div id="tvBox"></div></div>
       <div class="snews" id="snews"></div>
       <div class="snews" id="sanal"></div>
@@ -358,8 +365,9 @@ details.x .in{padding-bottom:14px;font-size:15px}
 <section class="band"><div class="wrap" id="extra"></div>
 <p class="note">각 위원은 실제 투자자 본인이 아니라 공개된 투자 철학을 바탕으로 한 AI 분석 역할입니다. 점수는 채점 기준 충족도이며 상승 확률이 아닙니다. 수치는 검색 결과를 AI가 정리한 것이라 틀릴 수 있어요. 투자 권유가 아닙니다.</p>
 </section>
-<script src="app.js?v=12021624"></script>
-<script src="features.js?v=12021624"></script>
-<script src="swing.js?v=12021624"></script>
+<script src="st.js?v=12030930"></script>
+<script src="app.js?v=12030930"></script>
+<script src="features.js?v=12030930"></script>
+<script src="swing.js?v=12030930"></script>
 </body>
 </html>

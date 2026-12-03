@@ -59,16 +59,16 @@ function volRule(F, T) {
   return { v: x >= 1.2, n: `장중 예상 ${x.toFixed(1)}배${x >= 1 && x < 1.4 ? " · 경계" : ""} (마감 시 확정)` };
 }
 const AG = [
-  { id: "mine", n: "내 매매법", role: "추세 · 진입 신호", w: 25, color: "#00463c", gate: "trend",
-    q: "내 차트 기준(EMA 리본·CCI·거래량·매물대)으로 지금 들어갈 자리인가?",
-    p: "EMA 10·20·50·200 리본으로 추세 방향을 보고(게이트), CCI(20)가 -100 아래에서 올라오는 반등 또는 0선·+100 상향 돌파를 진입 신호로 쓴다. 거래량이 20일 평균보다 늘어야 신호를 믿고, 위쪽 매물대(PVP)까지 여유가 있어야 한다. 손절은 ATR, 추세가 꺾이면(EMA20 종가 이탈) 청산한다. 하락 추세에서 나온 CCI 반등은 역추세라 신뢰하지 않는다.",
+  { id: "mine", n: "내 매매법", role: "슈퍼트렌드 · 진입 타점", w: 25, color: "#00463c", gate: "trend",
+    q: "내 슈퍼트렌드 매매법(녹색 + 3가지 타점 + 손익비 2:1) 기준으로 지금 들어갈 자리인가?",
+    p: "일봉 슈퍼트렌드(ATR 10, 배수 3.5)가 녹색일 때만 산다(빨강이면 다른 신호가 좋아도 매수 금지). 게이트는 EMA50>EMA200·ADX 20 초과·녹색. 타점은 ① 눌림: EMA20이나 슈퍼트렌드 선 근처까지 내려와 CCI(20)가 -100~0에서 다시 고개 드는 날(가장 추천) ② 돌파: CCI 100 초과 + 저항 구간 위쪽 끝을 거래량 실어 종가로 넘는 날 ③ 전환: 빨강→녹색 막 바뀐 날, EMA 정배열과 ADX 20 초과가 같이 있을 때만. 손절은 슈퍼트렌드 선 바로 아래(선이 ATR 3배 가까이 멀면 처음엔 최근 저점·EMA20으로 잡고 선이 올라오면 교체), 2R에서 절반 익절, 나머지는 선이 꺾일 때까지 보유. 2R 목표가 바로 위 저항(매물대·전고점)보다 아래여야 하고, 아니면 눌림을 기다린다. 지지·저항은 실제로 반응한 고점·저점을 묶은 구간(꼬리+몸통)으로 보고, 저항 구간 아래쪽 끝은 매도 물량이 나오는 자리, 구간 위쪽 끝을 종가로 넘어야 돌파로 본다.",
     checks: [
-      { id: "ribbon", t: "추세 게이트: 주가 > EMA20 > EMA50, EMA10 > EMA20", pts: 20, rule: (F, T) => { const p = num(F.price), e10 = num(T.ema10), e20 = num(T.ema20), e50 = num(T.ema50); return (p && e10 && e20 && e50) ? (p > e20 && e20 > e50 && e10 > e20) : null; } },
-      { id: "e200", t: "주가가 EMA200 위", pts: 10, rule: (F, T) => gt(num(F.price), num(T.ema200)) },
-      { id: "brk", t: "돌파 확인: 직전 20일 고점 위 종가 또는 52주 고점 5% 이내", pts: 20, rule: (F, T) => { const p = num(F.price), h52 = num(T.high_52w), h20 = num(T.high_20d_prev); if (!p) return null; if (h52 && p >= h52 * 0.95) return true; if (h20) return p > h20; return null; /* Worker v5 이하는 20일 고점이 없어 판단 보류 */ } },
-      { id: "cci", t: "CCI(20) 신호: -100 상향 반등 또는 0·+100 상향 돌파", pts: 20, rule: (F, T) => { const c = num(T.cci20), p = num(T.cci20_prev); if (c == null || p == null) return null; return (p < -100 && c >= -100) || (p < 0 && c >= 0) || (p < 100 && c >= 100) || (c > p && c > -100 && c < 100 && p < c - 30); } },
-      { id: "vol", t: "거래량이 20일 평균의 1.2배 이상", pts: 10, rule: (F, T) => volRule(F, T) },
-      { id: "pvp", t: "위쪽 매물대(PVP)까지 손절폭 2배 이상 여유", pts: 10, rule: (F, T, M, P) => { const poc = num(T.overhead_poc), e = P?.entry, r = P ? P.entry - P.stop : null; if (!e || !r) return null; if (!poc || poc <= e) return true; return (poc - e) >= 2 * r; } },
+      { id: "st", t: "슈퍼트렌드(일봉 ATR10×3.5) 녹색", pts: 20, rule: (F, T) => T.st ? { v: T.st.green, n: `${T.st.trend} ${T.st.days}일째 · 선 ${fmt(r2(T.st.line))}` } : null },
+      { id: "e200", t: "EMA50 > EMA200 · 주가가 EMA200 위", pts: 10, rule: (F, T) => { const p = num(F.price), e50 = num(T.ema50), e200 = num(T.ema200); return p && e200 ? (p > e200 && (e50 == null || e50 > e200)) : null; } },
+      { id: "ribbon", t: "EMA 정배열 10 > 20 > 50", pts: 10, rule: (F, T) => { const e10 = num(T.ema10), e20 = num(T.ema20), e50 = num(T.ema50); return (e10 && e20 && e50) ? (e10 > e20 && e20 > e50) : null; } },
+      { id: "entry", t: "진입 타점: ① 눌림 ② 돌파 ③ 전환 중 하나", pts: 25, rule: (F, T) => T.st ? { v: T.st.entries.length > 0, n: T.st.entries.length ? T.st.entries.join("·") + " 신호" : (T.st.wait[0] || "").split(" · ")[0] } : null },
+      { id: "adx", t: "ADX(14) 20 초과 · 추세 있음", pts: 10, rule: (F, T) => num(T.adx14) == null ? null : num(T.adx14) > 20 },
+      { id: "rr", t: "2R 목표가 바로 위 저항 구간보다 아래 (손익비 2:1)", pts: 15, rule: (F, T, M, P) => P?.st ? { v: P.ok2R !== false, n: P.res ? `저항까지 ${P.rr.toFixed(1)}R` : "위쪽 저항 없음" } : null },
       { id: "liq", t: "거래대금 충분 (미국 2천만$·한국 100억원 이상)", pts: 10, rule: (F, T) => { const v = num(T.avg_volume_20), p = num(F.price); if (!v || !p) return null; return /KRW|원/.test(F.currency || "") ? v * p >= 1e10 : v * p >= 2e7; } } ] },
   { id: "druck", n: "스탠리 드러켄밀러", role: "시장 방향", w: 20, color: "#b08a22",
     q: "좋은 기업인지를 떠나, 지금 돈이 이 종목으로 들어오고 있는가?",
@@ -384,6 +384,7 @@ ${TECH}`, { search: true, label: "기술적 지표 수집" });
   } catch (e) { if (/한도를 다 썼/.test(e.message) || e.status === 401 || e.status === 403) throw e; }
   const F = f.data, T = t.data, sources = [...f.sources, ...t.sources];
   { const hd = halfDay(f.data, T); if (hd) T.volume_note = `${T.date}은 ${hd}(조기 폐장)이라 거래량이 원래 평소의 절반 수준. 이날 거래량으로 돌파·수급을 판단하지 말 것`; }
+  if (T.series && window.STX) try { T.st = window.STX.analyze(T, F); } catch (e) { T.st = null; }
   T._src = t.computed ? `일봉으로 직접 계산 · ${CT.source} · ${CT.date}` : (cfg.worker ? "계산 서버 연결 실패 → AI 검색값(부정확할 수 있음)" : "AI 검색값(부정확할 수 있음)");
   const miss = [...KEYF.filter(k => isEmpty(F[k])), ...KEYT.filter(k => isEmpty(T[k]))];
   if (miss.length >= 4) {
@@ -413,6 +414,8 @@ function makePlan(F, T) {
   // 지지선 손절이 ATR 손절보다 가깝고(손실 작고) 진입가 아래면 지지선 방식 채택, 아니면 2ATR
   const useSup = supStop != null && supStop > atrStop && supStop < entry;
   const lev = F.is_leveraged_etf === true || /3x|2x|레버리지|leveraged|ultra|bull|bear/i.test(String(F.name || ""));
+  const st = T.st || (T.series && window.STX ? window.STX.analyze(T, F) : null);
+  if (st && !lev) return stPlan(F, T, st, entry, atr, atrEst);
   // 백테스트와 같은 규칙: 손절은 최대 -8%까지 (변동성 큰 종목은 2ATR이 -20%까지 벌어져 스윙에 맞지 않음)
   const stop = lev ? entry * 0.93 : Math.max(useSup ? supStop : atrStop, entry * 0.92);
   const risk = entry - stop;
@@ -439,6 +442,28 @@ function makePlan(F, T) {
   return { entry, atr, atrEst, atrPct: atr / entry, atrStop, supStop, useSup, stop, riskPct, target, far, rr, target2R, levels: levels.slice(0, 5), size, acct, cap, base, lev, breakout, exitEma: num(T.ema20) };
 }
 
+// 내 슈퍼트렌드 매매법: 손절은 슈퍼트렌드 선(멀면 처음엔 최근 저점·EMA20), 2R에서 절반 익절, 나머지는 선이 꺾일 때까지
+// 진입 전 확인: 2R 목표가 바로 위 저항 구간(아래쪽 끝, 매도 물량이 나오는 자리)보다 아래여야 함
+function stPlan(F, T, st, entry, atr, atrEst) {
+  const z = st.zones || { above: [], below: [] };
+  const fallback = entry - 2 * atr;
+  const stop = st.green && st.stop && st.stop < entry ? st.stop : Math.max(fallback, entry * 0.85);
+  const risk = entry - stop, riskPct = risk / entry, target2R = entry + 2 * risk;
+  // 바로 위 저항 구간의 아래쪽 끝 = 지금 사면 먼저 만나는 매도 자리. ATR 1개 안이면 먼저 뚫어야 할 벽(② 돌파 대기)
+  const rz = z.above[0] || null, res = rz ? rz.lo : null;
+  const wall = rz && rz.lo - entry < atr ? rz : null;
+  const rr = res ? Math.max(0, (res - entry) / risk) : null;
+  const ok2R = res == null ? null : target2R <= res;
+  const sup = z.below[0] || null;
+  const acct = clamp(num($("riskPct").value) ?? num(cfg.riskPct) ?? 1.5, 0.1, 5);
+  const cap = clamp(num($("maxPos").value) ?? num(cfg.maxPos) ?? 30, 5, 100);
+  const size = clamp(acct / 100 / riskPct * 100, 0, cap);
+  const levels = z.above.map(x => x.lo);
+  return { st: true, entry, atr, atrEst, atrPct: atr / entry, stop, stopWhy: st.green ? st.stopWhy : "ATR 2배(참고)", stopFar: st.stopFar, stLine: st.line,
+    riskPct, target: target2R, target2R, res, resZone: rz, ok2R, rr, size, acct, cap, levels, far: null, lev: false,
+    breakout: wall ? wall.hi : null, supZone: sup, base: sup?.lo ?? null, exitEma: num(T.ema20), noBuy: !st.green };
+}
+
 // ── 4. 위원 분석 ──────────────────────────────────────────
 function userCtx() {
   return "";
@@ -455,10 +480,14 @@ function ctxBlock(tk, S, M, P) {
 펀더멘털: ${JSON.stringify(S.F)}
 기술적 지표: ${JSON.stringify(S.T, (k, v) => k === "series" ? undefined : v)}
 시장 국면: ${JSON.stringify({ ...M, sources: undefined })}
-코드가 계산한 매매 계획: ${P ? JSON.stringify({ 진입: r2(P.entry), 손절: r2(P.stop), 손절폭_pct: r2(P.riskPct * 100), 목표_저항선: r2(P.target), 먼_저항: r2(P.far), 손익비: r2(P.rr), ATR_pct: r2(P.atrPct * 100), 돌파_대기_저항: r2(P.breakout) }) : "계산 불가"}
+코드가 계산한 매매 계획: ${P ? JSON.stringify(P.st ? { 방식: "슈퍼트렌드(ATR10×3.5)", 진입: r2(P.entry), 손절: r2(P.stop), 손절_근거: P.stopWhy, 손절폭_pct: r2(P.riskPct * 100), 목표_2R_절반익절: r2(P.target2R), 바로위_저항구간_아래끝: r2(P.res), 저항까지_손익비: r2(P.rr), "2R이_저항_아래": P.ok2R, 돌파해야할_벽: r2(P.breakout), 나머지: "슈퍼트렌드 선 종가 이탈까지 보유" }
+  : { 진입: r2(P.entry), 손절: r2(P.stop), 손절폭_pct: r2(P.riskPct * 100), 목표_저항선: r2(P.target), 먼_저항: r2(P.far), 손익비: r2(P.rr), ATR_pct: r2(P.atrPct * 100), 돌파_대기_저항: r2(P.breakout) }) : "계산 불가"}
+${S.T.st ? `슈퍼트렌드·지지저항 판정(코드 계산): ${JSON.stringify(stBrief(S.T.st))}` : ""}
 ${userCtx()}`;
 }
 const r2 = v => v == null ? null : Math.round(v * 100) / 100;
+const stBrief = s => ({ 슈퍼트렌드: s.trend, 며칠째: s.days, 선: r2(s.line), 선까지_ATR배: r2(s.distAtr), 정배열: s.ribbon, ADX: s.adx, CCI: s.cci, 거래량배수: r2(s.volRatio),
+  진입신호: s.entries, 대기: s.wait, 구간읽기: s.read?.t, 저항구간: s.zones.above.map(z => `${r2(z.lo)}~${r2(z.hi)} ★${z.stars} 반응${z.touches}회`), 지지구간: s.zones.below.map(z => `${r2(z.lo)}~${r2(z.hi)} ★${z.stars} 반응${z.touches}회`) });
 
 async function analyzeFull(tk, S, M, P, onEach) {
   const out = {};
@@ -523,7 +552,7 @@ function finalVerdict(scores, S, M, P, ptjRes) {
   let total = 0; for (const a of AG) total += (scores[a.id]?.score ?? 50) * a.w / 100;
   total = Math.round(total);
   const veto = [];
-  if (P?.rr != null && P.rr < 1.5) veto.push(`손익비 ${P.rr.toFixed(2)}:1로 1.5 미만`);
+  if (!P?.st && P?.rr != null && P.rr < 1.5) veto.push(`손익비 ${P.rr.toFixed(2)}:1로 1.5 미만`);
   const d = daysTo(S.F.next_earnings_date); if (d != null && d >= 0 && d <= 3) veto.push(`실적 발표 ${d}일 전 · 갭 위험`);
   const rg = regimeFor(S.F, M), bear = !!rg && rg !== "상승장"; // 상승장이 아니면 상한 79점(관심까지만): 매수 검토는 막고 강한 종목은 관심으로 남김
   if (num(M?.vix) > 30) veto.push(`VIX ${num(M.vix)} · 시장 급락 위험`);
@@ -532,13 +561,21 @@ function finalVerdict(scores, S, M, P, ptjRes) {
   if (bear) capped = Math.min(capped, 79);
   // 백테스트 결과: 200일선 위 + 돌파(20일 고점·신고가 5% 이내)가 겹칠 때 성과가 가장 좋음 → 둘 중 하나라도 아니면 매수 검토 대신 관심
   const mi = scores.mine?.items || [], fail = id => mi.find(x => x.id === id)?.r === "fail";
-  const setup = fail("e200") ? "200일선 아래 · 200일선 회복 후 재검토" : fail("brk") ? "돌파 대기 · 직전 20일 고점을 종가로 넘으면 재검토" : null;
+  // 내 매매법: 슈퍼트렌드 빨강이면 매수 금지, 타점(눌림·돌파·전환)이 안 나왔거나 2R이 저항에 막히면 관심까지
+  const st = S.T?.st, wait0 = (st?.wait?.[0] || "").replace(/^[①②③] /, "");
+  const setup = fail("e200") ? ["200일선 아래 · 200일선 회복 후 재검토", "관심 · 200일선 회복 대기"]
+    : fail("st") ? ["슈퍼트렌드 빨강 · 매수 금지 (녹색으로 바뀌면 재검토)", "관심 · 슈퍼트렌드 녹색 대기"]
+    : fail("entry") ? [`타점 대기 · ${wait0}`, "관심 · 타점 대기"]
+    : P?.st && P.ok2R === false ? [`손익비 부족 · 2R(${fmt(r2(P.target2R))})이 저항 구간 ${fmt(r2(P.res))}보다 위 → 눌림이나 저항 돌파 후`, "관심 · 손익비 대기"]
+    : null;
   if (setup) capped = Math.min(capped, 79);
+  if (st && !st.green) capped = Math.min(capped, 64); // 빨강 = 매수하지 않음
   const market = bear ? `${isKR(S.F) ? "한국" : "미국"} 시장 ${rg === "하락장" ? "하락장 · 신규 매수 중지" : "조정장 · 신규 매수 쉬기 (지수 200일선 회복 시 재개)"}` : null;
   const warn = [];
   for (const a of AG) if (a.warnOnly && scores[a.id] && scores[a.id].score < 45) warn.push(`${a.n.split(" ").pop()} 경고 · ${R.agents?.[a.id]?.cons?.[0] || "큰 손실 위험 요인 있음"}`);
-  const band = capped >= 80 ? ["매수 검토", "buy"] : capped >= 65 ? [bear ? (rg === "하락장" ? "관심 · 시장 회복 대기" : "관심 · 지수 200일선 회복 대기") : setup && total >= 80 ? (fail("e200") ? "관심 · 200일선 회복 대기" : "관심 · 돌파 대기") : "관심 종목", "watch"] : ["매수 제외", "out"];
-  return { raw: total, score: capped, veto, band, warn, market, setup };
+  const band = capped >= 80 ? ["매수 검토", "buy"] : capped >= 65 ? [bear ? (rg === "하락장" ? "관심 · 시장 회복 대기" : "관심 · 지수 200일선 회복 대기") : setup && total >= 80 ? setup[1] : "관심 종목", "watch"] : ["매수 제외", "out"];
+  if (st && !st.green && capped < 65) band[0] = "매수 제외 · 슈퍼트렌드 빨강";
+  return { raw: total, score: capped, veto, band, warn, market, setup: setup?.[0] || null };
 }
 
 // ── 렌더링: 결론 카드 → 위원 7줄 → 접힌 상세 ───────────────
@@ -560,20 +597,33 @@ function renderHero() {
       <div><div class="band2">${V ? V.band[0] : "심사 중"}</div>
         <div class="vd">${D ? esc(D.verdict) : V ? "80점 이상 매수 검토 · 65~79 관심 · 65 미만 제외" : "위원들이 채점하고 있어요"}</div>
         ${V?.veto.length ? `<div class="veto">리스크 거부권 · ${esc(V.veto.join(" / "))}</div>` : ""}
-        ${P?.breakout ? `<div class="veto" style="background:#fff4d6;color:#7a5200">돌파 대기 · 바로 위 저항 ${fmt(r2(P.breakout))}(+${pct((P.breakout - P.entry) / P.entry)})을 종가로 넘으면 재검토</div>` : ""}
-        ${V?.setup && !V?.market && V.raw >= 80 ? `<div class="veto" style="background:#fff4d6;color:#7a5200">${esc(V.setup)} · 점수 ${V.raw}점이지만 최대 79점(관심)까지</div>` : ""}
+        ${P?.noBuy ? `<div class="veto">슈퍼트렌드 빨강 · 매수하지 않아요 (종가가 ${fmt(r2(S.T.st?.line))} 위로 올라 녹색이 되면 재검토)</div>` : ""}
+        ${P?.breakout ? `<div class="veto" style="background:#fff4d6;color:#7a5200">돌파 대기 · 바로 위 저항${P.resZone ? ` 구간 ${fmt(r2(P.resZone.lo))}~` : " "}${fmt(r2(P.breakout))}${P.resZone ? "의 위쪽 끝" : ""}(+${pct((P.breakout - P.entry) / P.entry)})을 종가로 넘으면 재검토</div>` : ""}
+        ${V?.setup && !V?.market && V.raw >= 80 && !P?.noBuy ? `<div class="veto" style="background:#fff4d6;color:#7a5200">${esc(V.setup)} · 점수 ${V.raw}점이지만 최대 79점(관심)까지</div>` : ""}
         ${V?.market ? `<div class="veto" style="background:#eef2f0;color:#33433e">${esc(V.market)} · 최대 79점(관심)까지${V.raw !== V.score ? ` · 시장 반영 전 ${V.raw}점` : ""}</div>` : ""}
         ${V?.warn?.length ? `<div class="veto" style="background:#fff4d6;color:#7a5200">${esc(V.warn.join(" / "))}</div>` : ""}</div></div>
-    ${P ? `<div class="pg"><div>진입<span>${fmt(r2(P.entry))}</span></div><div>손절<span>${fmt(r2(P.stop))}</span><em style="font-style:normal;font-size:12px;color:#d9472f">-${pct(P.riskPct)}</em></div>
+    ${P?.st ? stPlanHTML(P) : P ? `<div class="pg"><div>진입<span>${fmt(r2(P.entry))}</span></div><div>손절<span>${fmt(r2(P.stop))}</span><em style="font-style:normal;font-size:12px;color:#d9472f">-${pct(P.riskPct)}</em></div>
       <div>목표${P.far ? " (3R)" : P.target ? "" : " (2R)"}<span>${fmt(r2(P.target ?? P.target2R))}</span><em style="font-style:normal;font-size:12px;color:#1d9a64">+${pct(((P.target ?? P.target2R) - P.entry) / P.entry)}</em></div>
       <div>손익비<span style="color:${P.rr == null ? "inherit" : P.rr >= 2 ? "#1d9a64" : "#d9472f"}">${P.rr == null ? "2.0R" : P.rr.toFixed(1) + " : 1"}</span></div>
       <div>권장 비중<span>${P.size.toFixed(1)}%</span></div></div>` : ""}
-    ${P ? `<div class="mline" style="color:#0f1a17"><b>청산 규칙</b> · ${P.lev ? `레버리지 ETF: -7% 손절, 최대 2주 보유` : `익절 없이 보유 · EMA20${P.exitEma ? "(" + fmt(r2(P.exitEma)) + ")" : ""} 종가 이탈 시 전량 청산 · 목표가는 참고용`}</div>` : ""}
-    ${P?.levels?.length ? `<div class="mline">위쪽 저항 ${P.levels.map(v => `${fmt(r2(v))}(+${pct((v - P.entry) / P.entry)})`).join(" · ")}</div>` : ""}
+    ${P && !P.st ? `<div class="mline" style="color:#0f1a17"><b>청산 규칙</b> · ${P.lev ? `레버리지 ETF: -7% 손절, 최대 2주 보유` : `익절 없이 보유 · EMA20${P.exitEma ? "(" + fmt(r2(P.exitEma)) + ")" : ""} 종가 이탈 시 전량 청산 · 목표가는 참고용`}</div>` : ""}
+    ${P?.levels?.length && !P.st ? `<div class="mline">위쪽 저항 ${P.levels.map(v => `${fmt(r2(v))}(+${pct((v - P.entry) / P.entry)})`).join(" · ")}</div>` : ""}
     ${P?.far ? `<div class="mline">다음 저항 ${fmt(r2(P.far))}(+${pct((P.far - P.entry) / P.entry)})은 너무 멀어서 목표를 3R로 잡았어요</div>` : ""}
     ${F.next_earnings_date ? `<div class="mline">다음 실적 발표 ${esc(F.next_earnings_date)}</div>` : ""}`;
 }
 
+function stPlanHTML(P) {
+  const tp = (v, c) => `<em style="font-style:normal;font-size:12px;color:${c}">${v >= P.entry ? "+" : ""}${pct((v - P.entry) / P.entry)}</em>`;
+  const z = P.resZone;
+  return `<div class="pg"><div>진입<span>${fmt(r2(P.entry))}</span></div>
+      <div>손절<span>${fmt(r2(P.stop))}</span>${tp(P.stop, "#d9472f")}</div>
+      <div>1차 2R<span>${fmt(r2(P.target2R))}</span>${tp(P.target2R, "#1d9a64")}</div>
+      <div>저항까지<span style="color:${P.ok2R === false ? "#d9472f" : "#1d9a64"}">${P.res ? P.rr.toFixed(1) + "R" : "—"}</span>${P.res ? tp(P.res, "#5b6b66") : ""}</div>
+      <div>권장 비중<span>${P.size.toFixed(1)}%</span></div></div>
+    <div class="mline" style="color:#0f1a17"><b>내 매매법</b> · 손절은 ${esc(P.stopWhy || "")}${P.stopFar ? ` (슈퍼트렌드 선 ${fmt(r2(P.stLine))}이 ATR 2.5배 넘게 멀어서 처음엔 가깝게 → 선이 이 위로 올라오면 선으로 교체)` : ""} · 2R에서 절반 익절 · 나머지는 슈퍼트렌드 선 종가 이탈까지 보유</div>
+    ${P.ok2R === false ? `<div class="mline" style="color:#d9472f">2R 목표 ${fmt(r2(P.target2R))}가 바로 위 저항 구간 ${fmt(r2(z.lo))}~${fmt(r2(z.hi))}보다 위예요 → 손익비가 안 나와요. 눌림을 기다리거나 구간 위쪽 끝을 종가로 넘은 뒤에</div>` : ""}
+    <div class="mline">수량 = 계좌 ${P.acct}% ÷ 손절폭 ${pct(P.riskPct)} → 계좌의 ${P.size.toFixed(1)}%${P.size >= P.cap ? ` (종목당 최대 ${P.cap}%)` : ""}</div>`;
+}
 function agentRow(a) {
   const res = R.agents?.[a.id], sc = R.scores?.[a.id], st = R.state?.[a.id];
   const s = sc ? SIG[sc.sig] : null;

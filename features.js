@@ -4,7 +4,7 @@ const A = window.AIC; if (!A) throw new Error("app.js가 먼저 필요해요");
 const $ = id => document.getElementById(id);
 const { esc, num, clamp, store } = A;
 const f2 = v => v == null ? "—" : Number(v).toLocaleString("ko-KR", { maximumFractionDigits: 2 });
-const RULES = () => `사용자 매매규칙: 수일~수개월 스윙, 최대 4종목, 1회 손실은 계좌의 ${A.cfg.riskPct ?? 1.5}% 이내, 종목당 최대 ${A.cfg.maxPos ?? 30}%, 손절은 기계적으로, 근거 없는 물타기 금지, 익절 없이 보유하다 EMA20 종가 이탈 시 전량 청산, 상승장(지수 200일선 위)에서만 신규 매수.`;
+const RULES = () => `사용자 매매규칙: 수일~수개월 스윙, 최대 4종목, 1회 손실은 계좌의 ${A.cfg.riskPct ?? 1.5}% 이내, 종목당 최대 ${A.cfg.maxPos ?? 30}%, 손절은 기계적으로, 근거 없는 물타기 금지, 슈퍼트렌드(일봉 ATR10×3.5) 녹색일 때만 매수(빨강이면 매수 금지), 타점은 ① EMA20·슈퍼트렌드 선 근처 눌림 후 CCI 반등 ② CCI 100 초과 + 저항 구간 종가 돌파 + 거래량 ③ 녹색 전환 + 정배열 + ADX 20 초과, 손절은 슈퍼트렌드 선 아래, 2R에서 절반 익절 후 나머지는 선 종가 이탈까지 보유, 2R 목표가 바로 위 저항보다 아래일 때만 진입, 상승장(지수 200일선 위)에서만 신규 매수.`;
 const lock = async (btn, fn) => {
   if (A.busy) return; if (!A.cfg.key) { alertBox("먼저 설정에서 Gemini API 키를 저장해 주세요."); return; }
   A.busy = true; btn.disabled = true;
@@ -326,21 +326,61 @@ async function drawNative(T, P, F) {
   const line = (key, color, w) => { const ls = a.addLineSeries({ color, lineWidth: w, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, priceFormat: fmtp });
     ls.setData(S.t.map((t, i) => S[key][i] == null ? null : { time: t, value: S[key][i] }).filter(Boolean)); };
   line("e20", "#f5c542", 2); line("e50", "#4aa3ff", 2); line("e200", "#c77dff", 2);
+  // 슈퍼트렌드(ATR10×3.5): 녹색/빨강, 색이 바뀌는 날로 이어지는 구간은 투명하게 해서 선이 끊겨 보이게
+  const stc = window.STX ? window.STX.supertrend(S) : null;
+  if (stc) {
+    const ls = a.addLineSeries({ color: "#2ee08a", lineWidth: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, priceFormat: fmtp });
+    ls.setData(S.t.map((t, i) => stc.line[i] == null ? null : { time: t, value: stc.line[i],
+      color: i > 0 && stc.trend[i - 1] !== stc.trend[i] ? "rgba(0,0,0,0)" : stc.trend[i] === 1 ? "#2ee08a" : "#ff5c5c" }).filter(Boolean));
+  }
+  const pl = (price, color, title, style = 0, ax = true) => price && cs.createPriceLine({ price, color, lineWidth: 1, lineStyle: style, axisLabelVisible: ax, title });
+  // 자동 지지·저항: 가장 가까운 저항 1개·지지 1개 구간(위·아래 끝 점선, 가운데 실선)
+  const zs = T.st?.zones;
+  if (zs) for (const [z, col, nm] of [[zs.above[0], "rgba(255,120,120,", "저항"], [zs.below[0], "rgba(110,170,255,", "지지"]]) if (z) {
+    pl(z.hi, col + ".55)", "", 2, false); pl(z.lo, col + ".55)", "", 2, false); pl(z.price, col + ".95)", `${nm} ${"★".repeat(z.stars)}`, 0, true);
+  }
   if (P) {
-    const pl = (price, color, title, style = 0) => price && cs.createPriceLine({ price, color, lineWidth: 1, lineStyle: style, axisLabelVisible: true, title });
-    pl(P.entry, "#cfe3da", "진입", 2); pl(P.stop, "#ff6b57", "손절"); pl(P.target ?? P.target2R, "#4fd08f", "목표"); if (P.breakout) pl(P.breakout, "#f5a524", "돌파", 2);
+    pl(P.entry, "#cfe3da", "진입", 2); pl(P.stop, "#ff6b57", "손절"); pl(P.st ? P.target2R : (P.target ?? P.target2R), "#4fd08f", P.st ? "2R" : "목표");
+    if (P.breakout && !zs) pl(P.breakout, "#f5a524", "돌파", 2);
   }
   const cc = b.addLineSeries({ color: "#e6f5c8", lineWidth: 2, priceLineVisible: false, lastValueVisible: true });
   cc.setData(S.t.map((t, i) => S.cci[i] == null ? null : { time: t, value: S.cci[i] }).filter(Boolean));
   for (const [v, c] of [[100, "rgba(79,208,143,.6)"], [0, "rgba(255,255,255,.25)"], [-100, "rgba(255,107,87,.6)"]]) cc.createPriceLine({ price: v, color: c, lineWidth: 1, lineStyle: 2, axisLabelVisible: false, title: "" });
-  a.timeScale().fitContent(); b.timeScale().fitContent();
+  const nb = S.t.length, vis = { from: Math.max(0, nb - 130), to: nb + 3 }; // 최근 6개월만 보이게 (앞쪽은 구간 계산용, 왼쪽으로 밀면 보임)
+  a.timeScale().setVisibleLogicalRange(vis); b.timeScale().setVisibleLogicalRange(vis);
   let sync = false; const link = (x, y) => x.timeScale().subscribeVisibleLogicalRangeChange(r => { if (sync || !r) return; sync = true; y.timeScale().setVisibleLogicalRange(r); sync = false; });
   link(a, b); link(b, a);
   NC = { a, b };
+  renderStCard(T, P, F);
   const atr = num(T.atr14), px = num(F?.price);
-  $("ncInfo").innerHTML = `<span style="color:#f5c542">━ EMA20 ${f2(T.ema20)}</span> <span style="color:#4aa3ff">━ EMA50 ${f2(T.ema50)}</span> <span style="color:#c77dff">━ EMA200 ${f2(T.ema200)}</span><br>`
+  const sl = T.st ? `<span style="color:${T.st.green ? "#2ee08a" : "#ff5c5c"}">━ 슈퍼트렌드 ${f2(r2(T.st.line))}</span> ` : "";
+  $("ncInfo").innerHTML = sl + `<span style="color:#f5c542">━ EMA20 ${f2(T.ema20)}</span> <span style="color:#4aa3ff">━ EMA50 ${f2(T.ema50)}</span> <span style="color:#c77dff">━ EMA200 ${f2(T.ema200)}</span><br>`
     + `CCI(20) <b>${f2(T.cci20)}</b> · ATR(14) <b>${f2(atr)}</b>${atr && px ? ` (하루 ${(atr / px * 100).toFixed(1)}%)` : ""}${P ? ` · 손절 −${(P.riskPct * 100).toFixed(1)}%` : ""}`;
   return true;
+}
+const r2 = v => v == null ? null : Math.round(v * 100) / 100;
+// ── 내 매매법 판정 카드: 슈퍼트렌드 상태 · 3가지 타점 · 지지·저항 구간(★) · 구간 읽기 ──
+function renderStCard(T, P, F) {
+  const box = $("stCard"), s = T?.st; if (!box) return;
+  if (!s) { box.style.display = "none"; return; }
+  box.style.display = "block";
+  const px = num(F?.price) ?? T.price, pc = v => px ? `${v >= px ? "+" : ""}${((v / px - 1) * 100).toFixed(1)}%` : "";
+  const ent = [["눌림", "① 눌림", "EMA20·선 근처 + CCI 반등"], ["돌파", "② 돌파", "CCI>100 + 구간 위 종가 + 거래량"], ["전환", "③ 전환", "녹색 전환 + 정배열 + ADX>20"]]
+    .map(([k, n, d]) => `<span class="stE ${s.entries.includes(k) ? "on" : ""}" title="${d}">${n}${s.entries.includes(k) ? " ✓" : ""}</span>`).join("");
+  const zr = (z, up) => `<tr><td style="color:${up ? "#ff8a8a" : "#7fb2ff"}">${up ? "저항" : "지지"}${(up ? z.lows > z.highs : z.highs > z.lows) ? '<small style="opacity:.7" title="예전 지지·저항이 역할을 바꾼 구간"> 전환</small>' : ""}</td><td><b>${f2(r2(z.price))}</b><div class="rg">${f2(r2(z.lo))}~${f2(r2(z.hi))}</div></td><td>${pc(z.price)}</td>
+    <td style="color:#ffca28">${"★".repeat(z.stars)}<span style="opacity:.3">${"★".repeat(5 - z.stars)}</span></td><td>${z.touches}회</td></tr>`;
+  const zA = [...s.zones.above].reverse(), zB = s.zones.below, R0 = s.zones.above[0], S0 = s.zones.below[0];
+  const zrr = R0 && S0 && px ? (R0.price - px) / (px - S0.price) : null;
+  const g = s.gate, ok = v => v == null ? "?" : v ? "○" : "×";
+  box.innerHTML = `<div class="stH"><b>내 매매법 판정</b><span class="stT ${s.green ? "g" : "r"}">슈퍼트렌드 ${s.trend} ${s.days}일째</span></div>
+    <div class="stL">${s.green ? `선 ${f2(r2(s.line))} · 현재가에서 ATR ${s.distAtr.toFixed(1)}배 아래${s.distAtr > 2.5 ? " (멀어요 · 눌림 기다리기)" : s.distAtr < 1 ? " (가까움)" : " (적당)"}` : `빨강 · <b>매수하지 않아요</b> · 녹색 전환선 ${f2(r2(s.line))}`}</div>
+    <div class="stL">게이트 EMA50>200 ${ok(g.ema)} · ADX>20 ${ok(g.adx)}${s.adx ? `(${s.adx.toFixed(0)})` : ""} · 녹색 ${ok(g.st)} &nbsp;|&nbsp; CCI ${s.cci == null ? "—" : s.cci.toFixed(0)}${s.cciPrev != null && s.cci != null ? (s.cci > s.cciPrev ? " ↑" : " ↓") : ""}${s.volRatio ? ` · 거래량 평균의 ${s.volRatio.toFixed(1)}배` : ""}</div>
+    <div class="stEs">${ent}</div>
+    ${s.entries.length ? `<div class="stL" style="color:#2ee08a"><b>진입 신호 · ${s.entries.join("·")}</b>${P?.st ? ` · 손절 ${f2(r2(P.stop))}, 2R ${f2(r2(P.target2R))}에서 절반` : ""}</div>` : s.wait.map(w => `<div class="stL" style="color:#f5c542">${esc(w)}</div>`).join("")}
+    ${zA.length || zB.length ? `<table class="stZ">${zA.map(z => zr(z, true)).join("")}<tr class="now"><td>현재가</td><td><b>${f2(px)}</b></td><td colspan="3"></td></tr>${zB.map(z => zr(z, false)).join("")}</table>` : ""}
+    ${s.read ? `<div class="stL"><b>구간 읽기</b> · ${esc(s.read.t)}</div>` : ""}
+    ${zrr != null ? `<div class="stL">구간 손익비 (저항까지 % ÷ 지지까지 %) <b style="color:${zrr >= 2 ? "#2ee08a" : "#ff8a8a"}">${zrr.toFixed(1)} : 1</b>${zrr < 2 ? " · 2:1 미만" : ""}</div>` : ""}
+    <div class="stL" style="opacity:.65;font-size:11.5px">강도 ★ = 반응 횟수 × 반응한 날 거래량(20일 평균 대비) × 최근일수록 가중${s.zones.volume ? "" : " · 계산 서버가 거래량을 안 줘서 거래량 가중은 빠짐"} · 최근 ${s.zones.bars || "—"}봉 기준</div>`;
 }
 $("tvOpen").addEventListener("click", () => { const box = $("tvBox"); if (box.classList.contains("on")) { box.classList.remove("on"); box.innerHTML = ""; $("tvOpen").textContent = "트레이딩뷰로 크게 보기"; } else { openTV(); $("tvOpen").textContent = "트레이딩뷰 닫기"; } });
 document.addEventListener("aic:render", async () => {

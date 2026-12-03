@@ -3,7 +3,7 @@
 // 사용: https://<worker 주소>/?s=TSLA            (미국)
 //       https://<worker 주소>/?s=005930&m=kr     (한국 종목·ETF 코드)
 
-const VERSION = "8";
+const VERSION = "9";
 const ALLOW_ORIGIN = "*"; // 필요하면 "https://kodong89.github.io" 로 제한
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36";
 
@@ -179,9 +179,10 @@ function compute(b, idx) {
     return_1m_pct: pc(price, c[n - 22]), return_3m_pct: pc(price, c[n - 64]),
     index_return_3m_pct: ic && ic.length > 64 ? pc(ic[ic.length - 1], ic[ic.length - 64]) : null,
     bars: n, computed: true,
-    // 페이지 안 차트용: 최근 130거래일(약 6개월) 일봉 + EMA 20·50·200 + CCI(20)
-    series: (() => { const k0 = Math.max(0, n - 130), S = { t: [], o: [], h: [], l: [], c: [], e20: [], e50: [], e200: [], cci: [] };
-      for (let k = k0; k < n; k++) { const x = b[k]; S.t.push(new Date(x.t).toISOString().slice(0, 10)); S.o.push(r2(x.o)); S.h.push(r2(x.h)); S.l.push(r2(x.l)); S.c.push(r2(x.c));
+    // 페이지 안 차트용: 최근 330거래일 일봉·거래량 + EMA 20·50·200 + CCI(20)
+    // (차트는 최근 6개월만 보여주고, 앞쪽은 슈퍼트렌드·자동 지지저항(300봉) 계산용)
+    series: (() => { const k0 = Math.max(0, n - 330), S = { t: [], o: [], h: [], l: [], c: [], v: [], e20: [], e50: [], e200: [], cci: [] };
+      for (let k = k0; k < n; k++) { const x = b[k]; S.t.push(new Date(x.t).toISOString().slice(0, 10)); S.o.push(r2(x.o)); S.h.push(r2(x.h)); S.l.push(r2(x.l)); S.c.push(r2(x.c)); S.v.push(Math.round(x.v || 0));
         S.e20.push(r2(e20[k])); S.e50.push(r2(e50[k])); S.e200.push(r2(e200[k])); S.cci.push(k >= 19 ? r2(cci(b, 20, k)) : null); }
       return S; })(),
   };
