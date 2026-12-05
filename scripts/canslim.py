@@ -1,0 +1,140 @@
+"""윌리엄 오닐 컵 위드 핸들(컵과 손잡이) 패턴 찾기 + CAN SLIM 점검
+
+패턴 (일봉)
+  사전 상승   왼쪽 고점 전 6개월 안에 +25% 이상 오른 상태에서 조정 시작
+  컵          왼쪽 고점 → 바닥 → 오른쪽 고점. 길이 6주~1년, 깊이 12~38%, 바닥이 가운데쯤(U자), 오른쪽이 왼쪽 고점의 90~105%까지 회복
+  손잡이      오른쪽 고점 뒤 1~8주 짧은 흔들림. 깊이 15% 이내, 컵 위쪽 절반에서 형성, 거래량은 줄어드는 게 좋음
+  매수점(피벗) 손잡이 최고가. 종가로 넘고 거래량이 50일 평균의 1.4배 이상이면 돌파, 피벗 +5%까지가 매수 범위
+  손절        매수가 −7~8% (오닐 규칙)
+"""
+
+
+def mean(x):
+    x = [v for v in x if v is not None]
+    return sum(x) / len(x) if x else None
+
+
+def _cup_at(h, l, c, r, n):
+    """오른쪽 고점 r에 대해 가장 가까운 왼쪽 고점을 찾아 컵 모양을 확인. 맞으면 dict, 아니면 None"""
+    if r < 60:
+        return None
+    running = max(h[r - 24:r])  # 컵 안쪽 최고가 (왼쪽 고점 후보 바로 뒤 ~ 오른쪽 고점 앞)
+    for iL in range(r - 25, max(30, r - 260), -1):
+        peak = h[iL] >= max(h[iL - 5:iL]) and h[iL] >= max(h[iL + 1:iL + 6])
+        L = h[iL]; inner = running; running = max(running, h[iL])
+        if not peak or L < 0.97 * inner:   # 왼쪽 고점 = 컵 안쪽보다 높은(3% 오차) 국지 고점
+            continue
+        if h[r] > L * 1.05:   # 오른쪽이 더 높으면 더 앞의 높은 고점을 찾음
+            continue
+        if h[r] < L * 0.90:   # 오른쪽이 아직 덜 올라옴
+            return None
+        seg = l[iL:r + 1]; bottom = min(seg); ib = iL + seg.index(bottom)
+        depth = 1 - bottom / L
+        if depth < 0.12:      # 얕으면 더 앞에서 시작한 컵인지 계속 찾음
+            continue
+        if depth > 0.38:
+            return None
+        span = r - iL; pos = (ib - iL) / span
+        if not (0.15 <= pos <= 0.85):
+            return None
+        pre = min(c[max(0, iL - 130):iL + 1])
+        if pre > L / 1.25:   # 사전 상승 +25% 미만
+            return None
+        low_band = bottom + (L - bottom) / 3
+        u = sum(1 for k in range(iL, r + 1) if c[k] <= low_band) / (span + 1)  # 아래 1/3에 머문 시간: 직선 V자 ≈ 0.33, 둥근 U자 ≈ 0.5
+        if u < 0.38:
+            return None
+        return {"iL": iL, "ib": ib, "r": r, "L": L, "bottom": bottom, "depth": depth, "weeks": round(span / 5), "u": u, "pre": L / pre - 1}
+    return None
+
+
+def find_cup(b, n=None):
+    """b = [(날짜, 시가, 고가, 저가, 종가, 거래량)], n = 판단 기준 봉(기본 마지막). 가장 최근 컵·손잡이 1개"""
+    h = [x[2] for x in b]; l = [x[3] for x in b]; c = [x[4] for x in b]; v = [x[5] for x in b]
+    n = len(b) - 1 if n is None else n
+    if n < 200:
+        return None
+    v50 = mean(v[n - 50:n]) or 0
+    best = None
+    for r in range(n - 1, n - 41, -1):
+        brk = c[n] > h[r]
+        m = n - 1 if brk else n
+        if r > m or (r < m and max(h[r + 1:m + 1]) > h[r]):
+            continue
+        cup = _cup_at(h, l, c, r, n)
+        if not cup:
+            continue
+        hlen = m - r
+        hl = min(l[r + 1:m + 1]) if hlen else None
+        hdepth = 1 - hl / h[r] if hl else 0.0
+        if hdepth > 0.15 or (hl and hl < cup["bottom"] + 0.5 * (cup["L"] - cup["bottom"])):
+            continue  # 손잡이가 너무 깊거나 컵 아래쪽 절반까지 빠짐
+        if hlen > 40:
+            continue
+        cand = dict(cup, pivot=h[r], hlen=hlen, hdepth=hdepth, hl=hl, brk=brk and hlen >= 5,
+                    hvol=(mean(v[r + 1:m + 1]) / v50) if hlen and v50 else None, vr=(v[n] / v50) if v50 else None, n=n)
+        # 손잡이가 5일 이상인 것 우선, 그중 가장 높은 고점(= 손잡이 시작점, 진짜 오른쪽 고점)
+        if best is None or (best["hlen"] < 5 <= hlen) or ((hlen >= 5) == (best["hlen"] >= 5) and h[r] > best["pivot"]):
+            best = cand
+    return best
+
+
+def quality(p):
+    """패턴 품질 25점"""
+    d = p["depth"]
+    s = 7 if 0.15 <= d <= 0.33 else 4
+    if p["hlen"] >= 5:
+        s += 6 if p["hdepth"] <= 0.10 else 3
+    if p["hvol"] is not None:
+        s += 4 if p["hvol"] < 0.9 else 2 if p["hvol"] < 1.0 else 0
+    s += 4 if p["u"] >= 0.5 else 2
+    if p["hl"]:
+        s += 4 if p["hl"] >= p["bottom"] + 0.67 * (p["L"] - p["bottom"]) else 2
+    return s
+
+
+def status(b, p):
+    """오늘 종가 기준 상태. (등급, 문구) 등급 0=오늘 돌파 1=돌파 후 매수 범위 2=돌파 임박 3=손잡이 완성 4=손잡이 만드는 중 9=제외"""
+    c = b[-1][4]; piv = p["pivot"]
+    if p.get("after"):
+        k = p["after"]
+        if c < piv * 0.93:
+            return 9, "돌파 실패 (피벗 −7% 아래)"
+        if c > piv * 1.05:
+            return 9, f"돌파 {k}일째 · 매수 범위(+5%) 넘음"
+        return 1, f"{k}일 전 돌파 · 아직 매수 범위 (피벗 {(c / piv - 1) * 100:+.1f}%)"
+    if p["brk"]:
+        if c > piv * 1.05:
+            return 9, "오늘 돌파했지만 피벗 +5% 넘음 (추격 금지)"
+        if (p["vr"] or 0) >= 1.4:
+            return 0, f"오늘 돌파 · 거래량 {p['vr']:.1f}배"
+        return 2, f"피벗 위 마감했지만 거래량 {p['vr'] or 0:.1f}배 (1.4배 미만 · 확인 필요)"
+    gap = piv / c - 1
+    if p["hlen"] >= 5:
+        return (2, f"돌파 임박 · 피벗까지 +{gap * 100:.1f}%") if gap <= 0.05 else (3, f"손잡이 완성 · 피벗까지 +{gap * 100:.1f}%")
+    return 4, f"손잡이 만드는 중 ({p['hlen']}일째) · 1주 이상 쉬어야 완성"
+
+
+def scan(b):
+    """오늘 기준 패턴 + 최근 5일 안에 돌파한 패턴. 없으면 None"""
+    n = len(b) - 1
+    p = find_cup(b, n)
+    if not (p and p["brk"]):
+        for k in range(1, 6):
+            q = find_cup(b, n - k)
+            if q and q["brk"] and all(b[j][4] >= q["pivot"] * 0.93 for j in range(n - k + 1, n + 1)):
+                q["after"] = k; q["vr_brk"] = q["vr"]; p = q
+                break
+    if not p:
+        return None
+    g, txt = status(b, p)
+    p["grade"], p["state"] = g, txt
+    return p
+
+
+def spark(b, p, pts=90):
+    """컵 시작 약간 앞부터 오늘까지 종가(최대 pts개) + 왼쪽 고점·바닥·오른쪽 고점 위치"""
+    s = max(0, p["iL"] - 15); c = [x[4] for x in b[s:]]
+    step = max(1, -(-len(c) // pts))
+    pos = lambda i: round((i - s) / step)
+    return {"c": [round(v, 4) for v in c[::step]], "iL": pos(p["iL"]), "ib": pos(p["ib"]), "r": pos(p["r"]), "pivot": round(p["pivot"], 4)}
