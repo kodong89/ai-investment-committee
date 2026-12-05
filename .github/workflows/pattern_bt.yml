@@ -1,0 +1,20 @@
+name: 차트 패턴 백테스트
+on:
+  workflow_dispatch:
+  push:
+    paths: ["scripts/pattern_bt.py", "scripts/canslim.py", ".github/workflows/pattern_bt.yml"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install yfinance lxml requests pandas
+      - run: python scripts/pattern_bt.py
+      - run: |
+          git config user.name "backtest-bot"; git config user.email "backtest-bot@users.noreply.github.com"
+          git add pattern_bt.json; git diff --cached --quiet || (git commit -m "패턴 백테스트 결과" && git pull --rebase -X theirs -q && git push)
