@@ -293,7 +293,7 @@ def cs_card(t, b, p, meta, mkt, rs, reg, flow):
     r1 = lambda v: None if v is None else round(v * 100, 1)
     return {"ticker": t, "code": meta.get("code", t), "name": (f.get("name") if mkt == "us" and f.get("name") else meta["name"]), "ind": meta.get("sub") if mkt == "us" else meta.get("sector"),
             "sec": meta.get("sector"), "price": round(px, 2), "date": b[-1][0], "grade": p["grade"], "state": p["state"], "verdict": verdict, "good": good,
-            "pivot": round(p["pivot"], 2), "gap": round((p["pivot"] / px - 1) * 100, 1), "buy": round(buy, 2), "stop": round(buy * 0.93, 2), "take": [round(buy * 1.20, 2), round(buy * 1.25, 2)],
+            "pivot": round(p["pivot"], 2), "gap": round((p["pivot"] / px - 1) * 100, 1), "buy": round(buy, 2), "stop": round(buy * 0.93, 2), "sma50": round(sum(c[-50:]) / 50, 2),
             "cup": {"depth": r1(p["depth"]), "weeks": p["weeks"], "hdays": p["hlen"], "hdepth": r1(p["hdepth"]), "hvol": None if p["hvol"] is None else round(p["hvol"], 2),
                     "vr": None if brk_vr is None else round(brk_vr, 2), "pre": r1(p["pre"]), "after": p.get("after")},
             "rs": rs, "fund": {"c_eps": r1(gC), "c_basis": f.get("c_basis"), "c_rev": r1(f["c_rev"]), "a_eps": [r1(g) for g in f["a_eps"]], "roe": r1(f["roe"]), "inst": r1(f["inst"])},

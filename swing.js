@@ -50,7 +50,7 @@ function card(x, i, m) {
     <div class="ln" style="color:${x.grade <= 1 ? "#1d9a64" : "#7a5200"};font-weight:700;margin-top:2px">${esc(x.state)}</div>
     ${spark(x.spark, x.grade)}
     <div class="grid"><div>${x.grade === 4 ? "예상 매수점" : "매수점(피벗)"}<b>${money(x.pivot, m)}</b></div><div>현재가<b>${money(x.price, m)}</b></div>
-      <div>손절 −7%<b style="color:#d9472f">${money(x.stop, m)}</b></div><div>익절 +20~25%<b style="color:#1d9a64">${money(x.take[0], m)}~</b></div></div>
+      <div>손절 −7%<b style="color:#d9472f">${money(x.stop, m)}</b></div><div>매도: 50일선 종가 이탈<b style="color:#33433e">${x.sma50 ? money(x.sma50, m) : "—"}${x.sma50 && x.sma50 > x.stop ? "" : x.sma50 ? ' <small style="font-size:11px;color:#5b6b66">(손절선 아래)</small>' : ""}</b></div></div>
     <div class="cls">${chk}<small>CAN SLIM</small></div>
     <div class="ln" style="font-size:12.5px;color:#33433e">컵 −${cu.depth}% · ${cu.weeks}주 · ${cu.hdays ? `손잡이 ${cu.hdays}일 −${cu.hdepth}%` : "손잡이 없음"}${cu.hvol != null ? ` · 손잡이 거래량 ${cu.hvol}배` : ""}${cu.vr != null ? ` · 돌파 거래량 ${cu.vr}배` : ""}</div>
     <div class="ln" style="font-size:12.5px;color:#33433e">분기 ${esc(f.c_basis || "EPS")} ${sg(f.c_eps)}${f.c_rev != null ? ` · 매출 ${sg(f.c_rev)}` : ""} · 연간 EPS ${aeps.length ? aeps.map(sg).join("→") : "?"} · 상대강도 ${x.rs}${f.roe != null ? ` · ROE ${f.roe}%` : ""}${x.flow20 != null ? ` · 기관·외국인 ${x.flow20 > 0 ? "순매수" : "순매도"}` : ""}</div>
@@ -81,7 +81,8 @@ function render() {
     • 손잡이: 컵 위쪽 절반에서 1주 이상, 15% 이내로 짧게 쉼. 거래량이 줄수록 좋음<br>
     • 매수점: 손잡이 최고가. 종가로 넘고 거래량이 50일 평균 1.4배 이상이면 돌파, 피벗 +5%까지만 매수<br>
     • C 최근 분기 이익 +20% 이상 · A 연간 EPS 계속 증가 · N 52주 고점 근처 · S 돌파 거래량 · L 상대강도 70 이상(전체 종목 대비 1년 수익률 순위) · I 기관·외국인 매수 · M 지수 200일선 위<br>
-    • 매도: 매수가 −7%면 손절, +20~25%면 일부 익절(오닐 규칙). 종목을 누르면 7인 위원회와 내 슈퍼트렌드 판정도 볼 수 있어요.</div></details>
+    • 매도: 매수가 −7%면 손절, 그 뒤로는 익절 없이 들고 가다가 종가가 50일선 아래로 내려가면 매도. 10년 백테스트(한국 상승장)에서 +20% 익절보다 거래당 수익이 훨씬 컸어요(+1.6% → +11.2%). 대신 승률은 약 30%라 손절이 자주 나와요.<br>
+    • 종목을 누르면 7인 위원회와 내 슈퍼트렌드 판정도 볼 수 있어요.</div></details>
     <p style="font-size:12px;color:var(--lime);opacity:.75;margin-top:12px">매일 장 마감 후 자동 계산(한국 16:40, 미국 07:30 무렵).</p>`;
   $("sOut").innerHTML = h;
 }
