@@ -145,7 +145,21 @@ def brk20(h, l, c, v, i):
     return hi if c[i] > hi else None
 
 
-PAT = {"컵 위드 핸들": cup, "VCP": vcp, "평평한 바닥": flat, "하이 타이트 플래그": htf, "그냥 20일 고점 돌파": brk20}
+def variant(fit, pre, right, strict):
+    def fn(h, l, c, v, i):
+        old = (CS.FIT_MAX, CS.PRE_MIN, CS.RIGHT_MAX, CS.HANDLE_STRICT)
+        CS.FIT_MAX, CS.PRE_MIN, CS.RIGHT_MAX, CS.HANDLE_STRICT = fit, pre, right, strict
+        try:
+            return cup(h, l, c, v, i)
+        finally:
+            CS.FIT_MAX, CS.PRE_MIN, CS.RIGHT_MAX, CS.HANDLE_STRICT = old
+    return fn
+
+
+# 컵 위드 핸들 기준별 비교: 지금(엄격) / 모양 비교만 / 손잡이 규칙만 / 중간 / 예전(느슨)
+PAT = {"컵 위드 핸들": cup, "컵: 모양 비교만": variant(0.13, 1.25, 9, False), "컵: 손잡이 규칙만": variant(9, 1.25, 9, True),
+       "컵: 중간(모양 0.16·오른쪽 꺾임 40%)": variant(0.16, 1.25, 0.40, False), "컵: 예전(느슨)": variant(9, 1.25, 9, False),
+       "그냥 20일 고점 돌파": brk20}
 
 
 def trade(o, h, l, c, s50, e, mode):

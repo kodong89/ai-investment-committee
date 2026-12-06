@@ -15,7 +15,11 @@ def mean(x):
     return sum(x) / len(x) if x else None
 
 
-FIT_MAX = 0.13
+# 기준값 (백테스트에서 바꿔 가며 비교)
+FIT_MAX = 0.13       # 교과서 U자와의 차이 상한
+PRE_MIN = 1.30       # 사전 상승 배수
+RIGHT_MAX = 0.30     # 오른쪽에서 다시 꺾이는 폭 상한(컵 높이 대비)
+HANDLE_STRICT = True # 손잡이: 살짝 흘러내림(2% 이상)·거래량 감소·컵 위쪽 40% 필수
 
 
 def shape_fit(c, iL, r):
@@ -41,6 +45,8 @@ def handle_ok(cup, piv, hl, hlen, hvol):
     if not hlen:
         return True
     hd = 1 - hl / piv
+    if not HANDLE_STRICT:
+        return hd <= 0.15 and hl >= cup["bottom"] + 0.5 * (cup["L"] - cup["bottom"])
     if hd > 0.12 or hl < cup["bottom"] + 0.6 * (cup["L"] - cup["bottom"]):
         return False
     if hlen >= 5 and (hd < 0.02 or (hvol is not None and hvol > 1.0)):
@@ -72,13 +78,13 @@ def _cup_at(h, l, c, r, n):
         if not (0.15 <= pos <= 0.85):
             return None
         pre = min(c[max(0, iL - 130):iL + 1])
-        if pre > L / 1.30:   # 사전 상승 +30% 미만
+        if pre > L / PRE_MIN:   # 사전 상승 부족
             return None
         # 오른쪽이 꾸준히 올라와야 컵: 바닥 이후 올라오다 컵 높이의 30% 넘게 다시 꺾이면 울퉁불퉁한 바닥(W자 등)이라 제외
         rm, dd = 0.0, 0.0
         for k in range(ib, r + 1):
             rm = max(rm, h[k]); dd = max(dd, rm - l[k])
-        if dd > 0.30 * (L - bottom):
+        if dd > RIGHT_MAX * (L - bottom):
             return None
         low_band = bottom + (L - bottom) / 3
         u = sum(1 for k in range(iL, r + 1) if c[k] <= low_band) / (span + 1)  # 아래 1/3에 머문 시간: 직선 V자 ≈ 0.33, 둥근 U자 ≈ 0.5
