@@ -78,20 +78,21 @@ function bigCard(x, m) {
     <div class="ln" style="font-size:13px;font-weight:700;color:${s.entries.length ? "#1d9a64" : "#7a5200"}">${s.entries.length ? `진입 신호 · ${s.entries.map(e => ({ 눌림: "① 눌림", 돌파: "② 돌파", 전환: "③ 전환" })[e]).join(" ")}` : esc(s.wait || "")}</div>
     <div class="grid"><div>현재가<b>${money(px, m)}</b></div><div>손절${s.stop_why ? ` <small style="font-size:11px">${esc(s.stop_why)}</small>` : ""}<b style="color:#d9472f">${s.stop ? money(s.stop, m) + pc(s.stop) : "—"}</b></div>
       <div>바로 위 저항<b>${s.res ? money(s.res, m) + pc(s.res) : "없음(신고가권)"}</b></div><div>애널리스트 목표가<b style="color:#1d9a64">${f.target ? money(f.target, m) + pc(f.target) : "—"}</b></div></div>
-    <div class="ln" style="font-size:12.5px;color:#33433e">분기 이익 ${sg(f.c_eps)}${f.c_rev != null ? ` · 매출 ${sg(f.c_rev)}` : ""} · 예상 PER ${f.fpe ?? "—"} · 예상 이익 성장 ${sg(f.fg)}${f.peg != null ? ` · PEG ${f.peg}` : ""}${s.rr != null && s.entries.length ? ` · 저항까지 손익비 ${s.rr}` : ""}</div>
+    <div class="ln" style="font-size:12.5px;color:#33433e">분기 이익 ${sg(f.c_eps)}${f.c_rev != null ? ` · 매출 ${sg(f.c_rev)}` : ""} · 예상 PER ${f.fpe ?? "—"} · 예상 이익 성장 ${sg(f.fg)}${f.peg != null ? ` · PEG ${f.peg}` : ""}</div>
+    ${s.entries.length && s.res && s.rr != null && s.rr < 2 ? `<div class="ln" style="font-size:12.5px;color:#8a2412">⚠ 바로 위 저항 ${money(s.res, m)}까지 ${pc(s.res).replace(/[()\s]/g, "")} · 손익비 ${s.rr} : 1 → 저항에서 밀릴 수 있어요. 종가로 넘는 걸 보고 사면 더 안전해요</div>` : ""}
     <div class="pts">${chips}</div>
   </button>`;
 }
 function renderBig(m, R) {
   const L = R.big20 || [], bull = R.regime === "상승장";
   if (!L.length) { $("sOut").innerHTML = `<div class="sw-empty">시가총액 상위 20 점검을 처음 계산하는 중이에요. 몇 분 뒤 다시 열어주세요.</div>`; return; }
-  const G = [[0, "🟢 매수 타점", ""], [1, "🟡 좋은 종목 · 대기", "점수는 좋지만 오늘은 타점이 아니거나, 저항이 가깝거나, 시장이 약함"],
+  const G = [[0, "🟢 매수 타점", ""], [1, "🟡 좋은 종목 · 대기", "점수는 좋지만 오늘은 타점이 아니거나, 시장이 약하고 정배열도 아님"],
     [2, "⚪ 관망", "녹색이지만 실적·가격·목표가 점수가 낮음"], [3, "🔴 매수 금지", "슈퍼트렌드 빨강 · 내 매매법상 사지 않음"]];
   let h = `<div class="rc" style="margin-top:10px"><div><b>${m === "kr" ? "한국" : "미국"} 시가총액 상위 20</b> · ${md(R.as_of)} 종가 기준</div>
     <div style="font-size:13px;margin-top:4px">${bull ? "🟢 시장: 지수가 200일선 위" : `🔴 시장: ${esc(R.regime || "약세")} · 종목이 정배열일 때만 비중 절반으로`}</div>
     <div style="font-size:12px;color:#5b6b66;margin-top:4px">추세 25 · 타점 25(내 슈퍼트렌드 매매법) · 실적 20 · 가격(PEG) 15 · 애널리스트 목표가 15. 손절은 슈퍼트렌드 선(멀면 최근 저점·EMA20).</div></div>`;
   const BUY = L.filter(x => x.tier === 0), REST = L.filter(x => x.tier !== 0);
-  h += BUY.length ? `<div class="sw-h">🟢 지금 매수해도 되는 종목 ${BUY.length}개 <small>슈퍼트렌드 녹색 + 타점 + 60점 이상 + 손익비 2:1 + (상승장 또는 종목 정배열)</small></div>` + BUY.map(x => bigCard(x, m)).join("")
+  h += BUY.length ? `<div class="sw-h">🟢 지금 매수해도 되는 종목 ${BUY.length}개 <small>슈퍼트렌드 녹색 + 타점 + 60점 이상 + (상승장 또는 종목 정배열) · 저항이 가까우면 ⚠ 표시</small></div>` + BUY.map(x => bigCard(x, m)).join("")
     : `<div class="sw-empty"><b>오늘은 매수해도 되는 종목이 없어요.</b><br>${bull ? "타점이 나온 종목이 없어요." : "시장이 약해서 정배열(EMA 10>20>50>200)인 종목만 보는데, 그중 오늘 타점이 나온 종목이 없어요."}</div>`;
   if (REST.length) h += `<details class="ngw"><summary>나머지 ${REST.length}개 보기 <small>대기 ${REST.filter(x => x.tier === 1).length} · 관망 ${REST.filter(x => x.tier === 2).length} · 매수 금지 ${REST.filter(x => x.tier === 3).length}</small></summary>`
     + G.slice(1).map(([t, nm, sub]) => { const P = REST.filter(x => x.tier === t); return P.length ? `<div class="sw-h">${nm} <small>${sub}</small></div>` + P.map(x => bigCard(x, m)).join("") : ""; }).join("") + `</details>`;

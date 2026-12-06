@@ -381,8 +381,7 @@ def big20(mkt, data, uni, reg, idx):
             parts = BC.score(stc, f, idx_r3); sc = sum(parts.values())
             if not stc["green"]:
                 verdict, tier = "매수 금지 · 슈퍼트렌드 빨강", 3
-            elif stc["entries"] and sc >= 60 and stc["rr"] is not None and stc["rr"] < 2:
-                verdict, tier = "타점이지만 저항이 가까움 · 돌파 확인", 1
+            # 손익비 2:1은 차단하지 않고 카드에 주의로만 표시 (대형주 3년 점검: 신호만 1/10로 줄고 수익은 나아지지 않음)
             elif stc["entries"] and sc >= 60:
                 # 상승장이면 매수. 시장이 약해도 종목 자체가 정배열(EMA 10>20>50>200)이면 비중 절반으로 매수
                 verdict, tier = ("매수 타점", 0) if reg == "상승장" else ("매수 타점 · 시장 약세라 비중 절반", 0) if stc["ribbon"] else ("타점이지만 시장 약세 · 정배열 아님", 1)
