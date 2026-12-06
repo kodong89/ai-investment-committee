@@ -93,7 +93,7 @@ def kr_universe():
                 code, name = it.get("itemCode"), it.get("stockName", "")
                 if got >= take or not code or NOT_STOCK.search(name) or it.get("stockEndType") not in (None, "stock"):
                     continue
-                out[code + suf] = {"name": name, "code": code, "sector": ""}; got += 1
+                out[code + suf] = {"name": name, "code": code, "sector": "", "mcap": num(it.get("marketValue"))}; got += 1
     code2t = {v["code"]: k for k, v in out.items()}
     groups = jget(f"{NM}/stocks/industry?page=1&pageSize=100").get("groups", [])
     for g in groups:
@@ -300,6 +300,86 @@ def cs_card(t, b, p, meta, mkt, rs, reg, flow):
             "flow20": flow.get("flow20"), "earn_days": earn, "chk": chk, "parts": parts, "score": sum(parts.values()), "spark": CS.spark(b, p)}
 
 
+
+# ── 시가총액 상위 20 매수 점검 ──────────────────────────────
+import bigcap as BC
+
+
+def kr_val(code):
+    """한국: 예상 PER·PBR·애널리스트 목표가(네이버), 예상 EPS 성장(연간 컨센서스 ÷ 최근 실적)"""
+    d = {}
+    it = jget(f"{NM}/stock/{code}/integration")
+    for x in it.get("totalInfos", []) or []:
+        k, v = str(x.get("key", "")), num(x.get("value"))
+        if k.startswith("추정PER") or x.get("code") == "cnsPer":
+            d["fpe"] = v
+        elif k == "PER" or x.get("code") == "per":
+            d["pe"] = v
+        elif k == "PBR" or x.get("code") == "pbr":
+            d["pbr"] = v
+    ci = it.get("consensusInfo") or {}
+    d["target"] = num(ci.get("priceTargetMean")); d["rec"] = num(ci.get("recommMean"))
+    a = jget(f"{NM}/stock/{code}/finance/annual").get("financeInfo") or {}
+    keys = [(k["key"], k.get("isConsensus") == "Y") for k in a.get("trTitleList", [])]
+    rows = {r.get("title", "").strip(): r.get("columns", {}) for r in a.get("rowList", [])}
+    col = next((v for k, v in rows.items() if k.startswith("EPS")), {}) or {}
+    act = [num((col.get(k) or {}).get("value")) for k, e in keys if not e]; cns = [num((col.get(k) or {}).get("value")) for k, e in keys if e]
+    act = [x for x in act if x is not None]; cns = [x for x in cns if x is not None]
+    if act and cns and act[-1] > 0:
+        d["fg"] = cns[0] / act[-1] - 1
+    return d
+
+
+def big20(mkt, data, uni, reg, idx):
+    if mkt == "us":
+        caps = BC.us_caps()
+    else:
+        caps = {t: v.get("mcap") for t, v in uni.items() if v.get("mcap")}
+    top = sorted(caps, key=caps.get, reverse=True)[:20]
+    miss = [t for t in top if t not in data]
+    if miss:
+        data.update(drop_live_bar(download(miss), mkt))
+    idx_r3 = idx[-1][4] / idx[-64][4] - 1 if idx and len(idx) > 64 else None
+    out = []
+    for rank, t in enumerate(top, 1):
+        b = data.get(t)
+        if not b:
+            continue
+        try:
+            stc = BC.st_check(b); px = b[-1][4]
+            meta = uni.get(t, {"name": t, "code": t, "sector": "", "sub": ""})
+            if mkt == "us":
+                f0 = info(t); fe, te = fnum(f0, "forwardEps"), fnum(f0, "trailingEps")
+                f = {"name": f0.get("shortName") or meta["name"], "fpe": fnum(f0, "forwardPE"), "pe": fnum(f0, "trailingPE"), "c_eps": fnum(f0, "earningsQuarterlyGrowth"),
+                     "c_rev": fnum(f0, "revenueGrowth"), "target": fnum(f0, "targetMeanPrice"), "n_an": fnum(f0, "numberOfAnalystOpinions"),
+                     "fg": (fe / te - 1) if fe and te and te > 0 else None}
+                time.sleep(0.2)
+            else:
+                cf = cs_fund(t, mkt, meta); f = dict(kr_val(meta["code"]), name=meta["name"], c_eps=cf.get("c_eps"), c_rev=cf.get("c_rev"))
+            f["peg"] = f["fpe"] / (f["fg"] * 100) if f.get("fpe") and f.get("fg") and f["fg"] > 0.02 else None
+            f["upside"] = f["target"] / px - 1 if f.get("target") else None
+            parts = BC.score(stc, f, idx_r3); sc = sum(parts.values())
+            if not stc["green"]:
+                verdict, tier = "매수 금지 · 슈퍼트렌드 빨강", 3
+            elif stc["entries"] and sc >= 60 and stc["rr"] is not None and stc["rr"] < 2:
+                verdict, tier = "타점이지만 저항이 가까움 · 돌파 확인", 1
+            elif stc["entries"] and sc >= 60:
+                verdict, tier = ("매수 타점" if reg == "상승장" else "매수 타점 · 시장 약세라 비중 줄여서"), 0
+            elif sc >= 60:
+                verdict, tier = "좋은 종목 · 타점 대기", 1
+            else:
+                verdict, tier = "관망", 2
+            r1 = lambda v: None if v is None else round(v * 100, 1)
+            out.append({"rank": rank, "ticker": t, "code": meta.get("code", t), "name": f.get("name") or meta["name"], "ind": meta.get("sub") if mkt == "us" else meta.get("sector"),
+                        "sec": meta.get("sector"), "mcap": caps[t], "price": round(px, 2), "verdict": verdict, "tier": tier, "score": sc, "parts": parts, "st": {k: v for k, v in stc.items() if k != "r3"},
+                        "r3": r1(stc["r3"]), "fund": {"c_eps": r1(f.get("c_eps")), "c_rev": r1(f.get("c_rev")), "fpe": None if f.get("fpe") is None else round(f["fpe"], 1),
+                        "fg": r1(f.get("fg")), "peg": None if f.get("peg") is None else round(f["peg"], 2), "upside": r1(f.get("upside")), "target": f.get("target")}})
+        except Exception as e:
+            print("big20 err", t, e)
+    out.sort(key=lambda x: (x["tier"], -x["score"]))
+    print(mkt, "시총20", [(x["name"][:10], x["verdict"], x["score"]) for x in out[:6]])
+    return out
+
 def run_market(mkt, uni, idx_t, min_val):
     idx = B.load(idx_t); ic = [r[4] for r in idx] if idx else []
     reg = None
@@ -331,7 +411,11 @@ def run_market(mkt, uni, idx_t, min_val):
             print("cup err", t, e)
     cards.sort(key=lambda x: (x["grade"] if x["grade"] < 4 else 4, not x["good"], -x["score"]))
     print(mkt, "대상", len(uni), "데이터", len(data), "검사", scanned, "패턴", found, [(x["name"], x["state"], x["score"]) for x in cards[:8]])
-    return {"regime": reg, "dist_days": dist_days(idx), "universe_n": len(uni), "data_n": len(data), "scanned": scanned, "found": found,
+    try:
+        top20 = big20(mkt, data, uni, reg, idx)
+    except Exception as e:
+        print("시총20 실패", e); top20 = []
+    return {"regime": reg, "dist_days": dist_days(idx), "universe_n": len(uni), "data_n": len(data), "scanned": scanned, "found": found, "big20": top20,
             "as_of": max((b[-1][0] for b in data.values()), default=None), "cups": cards[:30]}
 
 

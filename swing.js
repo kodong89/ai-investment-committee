@@ -4,7 +4,11 @@
 const A = window.AIC; if (!A) throw new Error("app.js가 먼저 필요해요");
 const $ = id => document.getElementById(id);
 const { esc, store } = A;
-const S = Object.assign({ mkt: "kr" }, store.get("aic-swing", {}));
+const S = Object.assign({ mkt: "kr", view: "big" }, store.get("aic-swing", {}));
+if (!["big", "cup"].includes(S.view)) S.view = "big";
+for (const b of $("sView").querySelectorAll("button")) b.classList.toggle("on", b.dataset.v === S.view);
+$("sView").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.view = b.dataset.v; store.set("aic-swing", S);
+  for (const x of $("sView").querySelectorAll("button")) x.classList.toggle("on", x === b); render(); };
 let J = null;
 
 for (const b of $("sMkt").querySelectorAll("button")) b.classList.toggle("on", b.dataset.v === S.mkt);
@@ -58,8 +62,41 @@ function card(x, i, m) {
   </button>`;
 }
 
+// ── 시가총액 상위 20: 내 슈퍼트렌드 매매법 + 실적 + 가격(PEG) + 애널리스트 목표가 ──
+const capTxt = (v, m) => v == null ? "" : m === "kr" ? (v >= 10000 ? `${(v / 10000).toFixed(v >= 1e5 ? 0 : 1)}조원` : `${Math.round(v).toLocaleString()}억원`) : v >= 1e12 ? `${(v / 1e12).toFixed(2)}조 달러` : `${Math.round(v / 1e8).toLocaleString()}억 달러`;
+const PMAX = { 추세: 25, 타점: 25, 실적: 20, 가격: 15, 목표가: 15 };
+function bigCard(x, m) {
+  const s = x.st, f = x.fund, px = x.price, pc = v => v == null ? "" : ` (${v >= px ? "+" : ""}${((v / px - 1) * 100).toFixed(1)}%)`;
+  const vcls = x.tier === 0 ? "go" : x.tier === 3 ? "ref" : x.tier === 1 ? "" : "ref";
+  const chips = Object.entries(x.parts).map(([k, v]) => `<span class="pt ${v >= PMAX[k] * 0.66 ? "y" : v === 0 ? "n" : ""}">${k} ${v}/${PMAX[k]}</span>`).join("");
+  const stTxt = s.green ? `<span style="color:#1d9a64;font-weight:700">슈퍼트렌드 녹색 ${s.days}일째</span> · 선 ${money(s.line, m)} (ATR ${s.dist}배 아래)` : `<span style="color:#d9472f;font-weight:700">슈퍼트렌드 빨강 ${s.days}일째</span>`;
+  return `<button type="button" class="pc" data-t="${esc(code(x, m))}">
+    <div class="hd"><span style="font:900 13px 'Inter Tight';color:#5b6b66;min-width:22px">#${x.rank}</span><span class="nm">${esc(x.name)}${kind(x) ? ` <small>${esc(kind(x))}</small>` : ""} <small>${esc(code(x, m))}</small></span>
+      <span class="bd ${vcls}">${esc(x.verdict)}</span><span style="margin-left:auto;font:900 18px 'Inter Tight';color:#00463c">${x.score}<small style="font-size:12px;color:#5b6b66">점</small></span></div>
+    <div class="ln" style="font-size:12.5px;color:#5b6b66">시총 ${capTxt(x.mcap, m)} · 3개월 ${sg(x.r3)}</div>
+    <div class="ln" style="font-size:13px">${stTxt}</div>
+    <div class="ln" style="font-size:13px;font-weight:700;color:${s.entries.length ? "#1d9a64" : "#7a5200"}">${s.entries.length ? `진입 신호 · ${s.entries.map(e => ({ 눌림: "① 눌림", 돌파: "② 돌파", 전환: "③ 전환" })[e]).join(" ")}` : esc(s.wait || "")}</div>
+    <div class="grid"><div>현재가<b>${money(px, m)}</b></div><div>손절${s.stop_why ? ` <small style="font-size:11px">${esc(s.stop_why)}</small>` : ""}<b style="color:#d9472f">${s.stop ? money(s.stop, m) + pc(s.stop) : "—"}</b></div>
+      <div>바로 위 저항<b>${s.res ? money(s.res, m) + pc(s.res) : "없음(신고가권)"}</b></div><div>애널리스트 목표가<b style="color:#1d9a64">${f.target ? money(f.target, m) + pc(f.target) : "—"}</b></div></div>
+    <div class="ln" style="font-size:12.5px;color:#33433e">분기 이익 ${sg(f.c_eps)}${f.c_rev != null ? ` · 매출 ${sg(f.c_rev)}` : ""} · 예상 PER ${f.fpe ?? "—"} · 예상 이익 성장 ${sg(f.fg)}${f.peg != null ? ` · PEG ${f.peg}` : ""}${s.rr != null && s.entries.length ? ` · 저항까지 손익비 ${s.rr}` : ""}</div>
+    <div class="pts">${chips}</div>
+  </button>`;
+}
+function renderBig(m, R) {
+  const L = R.big20 || [], bull = R.regime === "상승장";
+  if (!L.length) { $("sOut").innerHTML = `<div class="sw-empty">시가총액 상위 20 점검을 처음 계산하는 중이에요. 몇 분 뒤 다시 열어주세요.</div>`; return; }
+  const G = [[0, "🟢 매수 타점", "슈퍼트렌드 녹색 + 타점(눌림·돌파·전환) + 60점 이상"], [1, "🟡 좋은 종목 · 타점 대기", "녹색이고 점수는 좋지만 오늘은 타점이 아니거나 저항이 가까움"],
+    [2, "⚪ 관망", "녹색이지만 실적·가격·목표가 점수가 낮음"], [3, "🔴 매수 금지", "슈퍼트렌드 빨강 · 내 매매법상 사지 않음"]];
+  let h = `<div class="rc" style="margin-top:10px"><div><b>${m === "kr" ? "한국" : "미국"} 시가총액 상위 20</b> · ${md(R.as_of)} 종가 기준</div>
+    <div style="font-size:13px;margin-top:4px">${bull ? "🟢 시장: 지수가 200일선 위" : `🔴 시장: ${esc(R.regime || "약세")} · 타점이 나와도 비중을 줄이세요`}</div>
+    <div style="font-size:12px;color:#5b6b66;margin-top:4px">추세 25 · 타점 25(내 슈퍼트렌드 매매법) · 실적 20 · 가격(PEG) 15 · 애널리스트 목표가 15. 손절은 슈퍼트렌드 선(멀면 최근 저점·EMA20).</div></div>`;
+  for (const [t, nm, sub] of G) { const P = L.filter(x => x.tier === t); if (P.length) h += `<div class="sw-h">${nm} <small>${sub}</small></div>` + P.map(x => bigCard(x, m)).join(""); }
+  $("sOut").innerHTML = h + `<p style="font-size:12px;color:var(--lime);opacity:.75;margin-top:12px">매일 장 마감 후 자동 계산. 종목을 누르면 7인 위원회 분석으로 이어져요.</p>`;
+}
+
 function render() {
   const m = S.mkt, R = J?.markets?.[m];
+  if (R && S.view === "big") return renderBig(m, R);
   if (!R) { $("sOut").innerHTML = J && J.kind !== "cup" ? `<div class="sw-empty">새 종목 찾기(컵 위드 핸들)를 처음 계산하는 중이에요. 몇 분 뒤 다시 열어주세요.</div>` : ""; return; }
   const L = R.cups || [], bull = R.regime === "상승장", dd = R.dist_days;
   let h = `<div class="rc" style="margin-top:10px"><div><b>${m === "kr" ? "한국" : "미국"} 컵 위드 핸들</b> · ${md(R.as_of)} 종가 기준</div>
