@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T03:12:52Z",
+ "updated": "2026-12-06T03:27:28Z",
  "period": "2022-01-03 ~ 2022-12-31",
  "rules": {
   "진입": "신호가 난 다음 날 시가 (라쉬키는 신호 봉 고가 돌파 시)",
@@ -9398,7 +9398,7 @@
       "avg_invested_pct": 27
      },
      "strong_share_pct": 66.7,
-     "strong_exp_r": -0.872,
+     "strong_exp_r": -0.871,
      "normal_exp_r": 1.412
     },
     "AVGO": {
