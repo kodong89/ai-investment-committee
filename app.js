@@ -589,45 +589,63 @@ const fmt = (v, s = "") => v === null || v === undefined || v === "" ? "—" : (
 const pct = v => (v * 100).toFixed(1) + "%";
 let R = {};
 
+// 결론 카드: 점수 + 판정 + 이유 최대 3줄. 매매 계획은 접어두기
+const cut = (t, n = 34) => { t = String(t || "").replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
+function heroReasons(S, P, V) {
+  const out = [], add = (k, t) => { if (t && !out.some(x => x.t === t)) out.push({ k, t }); };
+  const st = S.T?.st, mi = R.scores?.mine?.items || [], fail = id => mi.find(x => x.id === id)?.r === "fail";
+  const pc = v => `${v >= P.entry ? "+" : ""}${pct((v - P.entry) / P.entry)}`;
+  if (st && !st.green) add("bad", `슈퍼트렌드 빨강 → 매수 금지 (${fmt(r2(st.line))} 위로 올라와야)`);
+  if (fail("e200")) add("bad", "200일선 아래 · 장기 추세가 꺾임");
+  if (P?.st && P.breakout) add("wait", `바로 위 저항 ${fmt(r2(P.breakout))}(${pc(P.breakout)}) · 종가로 넘으면 재검토`);
+  else if (P?.st && P.ok2R === false) add("wait", `저항까지 ${pc(P.res)}뿐 · 손익비 ${P.rr.toFixed(1)} → 눌림 대기`);
+  if (st?.green && fail("entry")) add("wait", `오늘은 타점 아님 · ${cut((st.wait?.[0] || "").split(" · ").pop(), 30)}`);
+  for (const v of V?.veto || []) if (!/손익비|저항/.test(v) || !out.some(x => /손익비|저항/.test(x.t))) add("bad", cut(v));
+  if (V?.market) add("wait", cut(V.market.split(" · ")[0] + " · 신규 매수 쉬기"));
+  if (V?.half) add("wait", "시장은 약하지만 종목이 정배열 → 비중 절반");
+  if (V && V.raw < 65) {
+    const low = AG.filter(a => !a.warnOnly && R.scores?.[a.id]).map(a => [a.n.split(" ").pop(), R.scores[a.id].score]).sort((x, y) => x[1] - y[1]).slice(0, 2);
+    add("bad", `위원 점수 ${V.raw}점 · 낮은 위원 ${low.map(([n, s]) => `${n} ${s}`).join(", ")}`);
+  }
+  for (const w of V?.warn || []) if (!/비중 절반/.test(w)) add("wait", cut(w));
+  if (V?.band[1] === "buy") {
+    if (st?.entries?.length) add("ok", `슈퍼트렌드 녹색 · ${st.entries.join("·")} 타점`);
+    if (P?.st && P.rr != null && P.res) add("ok", `저항까지 손익비 ${P.rr.toFixed(1)}`);
+  }
+  const ord = { bad: 0, wait: 1, ok: 2 };
+  return out.sort((a, b) => ord[a.k] - ord[b.k]).slice(0, 3);
+}
 function renderHero() {
-  const S = R.S, P = R.P, V = R.verdict, M = R.M, D = R.D;
+  const S = R.S, P = R.P, V = R.verdict;
   if (!S) { $("hero").style.display = "none"; return; }
   const F = S.F, up = num(F.change_pct) >= 0;
   const col = !V ? "#a9b8b2" : V.band[1] === "buy" ? "#1d9a64" : V.band[1] === "watch" ? "#d99a00" : "#d9472f";
+  const rs = V ? heroReasons(S, P, V) : [];
+  const ic = { bad: ["✕", "#d9472f"], wait: ["…", "#b07a00"], ok: ["✓", "#1d9a64"] };
   $("hero").style.display = "block";
   $("hero").innerHTML = `<div class="hh"><b>${esc(F.name || R.tk)} <span style="font-size:13px;color:#5b6b66">${esc(F.ticker || "")}</span></b>
       <span class="px">${esc(fmt(num(F.price)))} ${esc(F.currency || "")} <span style="color:${up ? "#1d9a64" : "#d9472f"};font-size:15px">${F.change_pct == null ? "" : (up ? "+" : "") + esc(fmt(num(F.change_pct), "%"))}</span></span></div>
     <div class="hs" style="--c:${col};--v:${V ? V.score : 0}">
       <div class="ring"><span>${V ? V.score : "…"}</span></div>
-      <div><div class="band2">${V ? V.band[0] : "심사 중"}</div>
-        <div class="vd">${D ? esc(D.verdict) : V ? "80점 이상 매수 검토 · 65~79 관심 · 65 미만 제외" : "위원들이 채점하고 있어요"}</div>
-        ${V?.veto.length ? `<div class="veto">리스크 거부권 · ${esc(V.veto.join(" / "))}</div>` : ""}
-        ${P?.noBuy ? `<div class="veto">슈퍼트렌드 빨강 · 매수하지 않아요 (종가가 ${fmt(r2(S.T.st?.line))} 위로 올라 녹색이 되면 재검토)</div>` : ""}
-        ${P?.breakout ? `<div class="veto" style="background:#fff4d6;color:#7a5200">돌파 대기 · 바로 위 저항${P.resZone ? ` 구간 ${fmt(r2(P.resZone.lo))}~` : " "}${fmt(r2(P.breakout))}${P.resZone ? "의 위쪽 끝" : ""}(+${pct((P.breakout - P.entry) / P.entry)})을 종가로 넘으면 재검토</div>` : ""}
-        ${V?.setup && !V?.market && V.raw >= 80 && !P?.noBuy ? `<div class="veto" style="background:#fff4d6;color:#7a5200">${esc(V.setup)} · 점수 ${V.raw}점이지만 최대 79점(관심)까지</div>` : ""}
-        ${V?.market ? `<div class="veto" style="background:#eef2f0;color:#33433e">${esc(V.market)} · 최대 79점(관심)까지${V.raw !== V.score ? ` · 시장 반영 전 ${V.raw}점` : ""}</div>` : ""}
-        ${V?.warn?.length ? `<div class="veto" style="background:#fff4d6;color:#7a5200">${esc(V.warn.join(" / "))}</div>` : ""}</div></div>
-    ${P?.st ? stPlanHTML(P) : P ? `<div class="pg"><div>진입<span>${fmt(r2(P.entry))}</span></div><div>손절<span>${fmt(r2(P.stop))}</span><em style="font-style:normal;font-size:12px;color:#d9472f">-${pct(P.riskPct)}</em></div>
-      <div>목표${P.far ? " (3R)" : P.target ? "" : " (2R)"}<span>${fmt(r2(P.target ?? P.target2R))}</span><em style="font-style:normal;font-size:12px;color:#1d9a64">+${pct(((P.target ?? P.target2R) - P.entry) / P.entry)}</em></div>
-      <div>손익비<span style="color:${P.rr == null ? "inherit" : P.rr >= 2 ? "#1d9a64" : "#d9472f"}">${P.rr == null ? "2.0R" : P.rr.toFixed(1) + " : 1"}</span></div>
-      <div>권장 비중<span>${P.size.toFixed(1)}%</span></div></div>` : ""}
-    ${P && !P.st ? `<div class="mline" style="color:#0f1a17"><b>청산 규칙</b> · ${P.lev ? `레버리지 ETF: -7% 손절, 최대 2주 보유` : `익절 없이 보유 · EMA20${P.exitEma ? "(" + fmt(r2(P.exitEma)) + ")" : ""} 종가 이탈 시 전량 청산 · 목표가는 참고용`}</div>` : ""}
-    ${P?.levels?.length && !P.st ? `<div class="mline">위쪽 저항 ${P.levels.map(v => `${fmt(r2(v))}(+${pct((v - P.entry) / P.entry)})`).join(" · ")}</div>` : ""}
-    ${P?.far ? `<div class="mline">다음 저항 ${fmt(r2(P.far))}(+${pct((P.far - P.entry) / P.entry)})은 너무 멀어서 목표를 3R로 잡았어요</div>` : ""}
-    ${F.next_earnings_date ? `<div class="mline">다음 실적 발표 ${esc(F.next_earnings_date)}</div>` : ""}`;
+      <div><div class="band2">${V ? esc(V.band[0]) : "심사 중"}</div>
+        ${V ? (rs.length ? `<ul class="why">${rs.map(x => `<li><i style="color:${ic[x.k][1]}">${ic[x.k][0]}</i>${esc(x.t)}</li>`).join("")}</ul>` : "")
+          : `<div class="vd">위원들이 채점하고 있어요</div>`}
+        ${V && V.raw !== V.score ? `<div class="vsub">위원 점수 ${V.raw}점 → 규칙 상한 적용 ${V.score}점</div>` : ""}</div></div>
+    ${P ? `<details class="plan"${V?.band[1] === "buy" ? " open" : ""}><summary>매매 계획 <small>진입 ${fmt(r2(P.entry))} · 손절 ${fmt(r2(P.stop))} · 비중 ${(V?.half ? P.size / 2 : P.size).toFixed(1)}%</small></summary>
+      ${P.st ? stPlanHTML(P) : `<div class="pg"><div>진입<span>${fmt(r2(P.entry))}</span></div><div>손절<span>${fmt(r2(P.stop))}</span><em style="font-style:normal;font-size:12px;color:#d9472f">-${pct(P.riskPct)}</em></div>
+        <div>목표<span>${fmt(r2(P.target ?? P.target2R))}</span></div><div>손익비<span>${P.rr == null ? "2.0R" : P.rr.toFixed(1) + " : 1"}</span></div><div>권장 비중<span>${P.size.toFixed(1)}%</span></div></div>
+        <div class="mline">${P.lev ? "레버리지 ETF: -7% 손절, 최대 2주 보유" : `EMA20${P.exitEma ? "(" + fmt(r2(P.exitEma)) + ")" : ""} 종가 이탈 시 청산`}</div>`}
+      ${F.next_earnings_date ? `<div class="mline">다음 실적 발표 ${esc(F.next_earnings_date)}</div>` : ""}</details>` : ""}`;
 }
 
 function stPlanHTML(P) {
   const tp = (v, c) => `<em style="font-style:normal;font-size:12px;color:${c}">${v >= P.entry ? "+" : ""}${pct((v - P.entry) / P.entry)}</em>`;
-  const z = P.resZone;
   return `<div class="pg"><div>진입<span>${fmt(r2(P.entry))}</span></div>
       <div>손절<span>${fmt(r2(P.stop))}</span>${tp(P.stop, "#d9472f")}</div>
       <div>1차 2R<span>${fmt(r2(P.target2R))}</span>${tp(P.target2R, "#1d9a64")}</div>
-      <div>저항까지<span style="color:${P.ok2R === false ? "#d9472f" : "#1d9a64"}">${P.res ? P.rr.toFixed(1) + "R" : "—"}</span>${P.res ? tp(P.res, "#5b6b66") : ""}</div>
+      <div>저항<span>${P.res ? fmt(r2(P.res)) : "—"}</span>${P.res ? tp(P.res, "#5b6b66") : ""}</div>
       <div>권장 비중<span>${P.size.toFixed(1)}%</span></div></div>
-    <div class="mline" style="color:#0f1a17"><b>내 매매법</b> · 손절은 ${esc(P.stopWhy || "")}${P.stopFar ? ` (슈퍼트렌드 선 ${fmt(r2(P.stLine))}이 ATR 2.5배 넘게 멀어서 처음엔 가깝게 → 선이 이 위로 올라오면 선으로 교체)` : ""} · 2R에서 절반 익절 · 나머지는 슈퍼트렌드 선 종가 이탈까지 보유</div>
-    ${P.ok2R === false ? `<div class="mline" style="color:#d9472f">2R 목표 ${fmt(r2(P.target2R))}가 바로 위 저항 구간 ${fmt(r2(z.lo))}~${fmt(r2(z.hi))}보다 위예요 → 손익비가 안 나와요. 눌림을 기다리거나 구간 위쪽 끝을 종가로 넘은 뒤에</div>` : ""}
-    <div class="mline">수량 = 계좌 ${P.acct}% ÷ 손절폭 ${pct(P.riskPct)} → 계좌의 ${P.size.toFixed(1)}%${P.size >= P.cap ? ` (종목당 최대 ${P.cap}%)` : ""}</div>`;
+    <div class="mline">손절 기준: ${esc(P.stopWhy || "")} · 2R에서 절반 익절 · 나머지는 슈퍼트렌드 선 종가 이탈까지</div>`;
 }
 function agentRow(a) {
   const res = R.agents?.[a.id], sc = R.scores?.[a.id], st = R.state?.[a.id];

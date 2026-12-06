@@ -1,10 +1,10 @@
-// 추가 기능: 매수 근거 검증 · 보유 종목 점검 · 뉴스 수혜주 · 내 포트폴리오
+// 추가 기능: 차트 · 뉴스 · 애널리스트 · 내 포트폴리오
 {
 const A = window.AIC; if (!A) throw new Error("app.js가 먼저 필요해요");
 const $ = id => document.getElementById(id);
 const { esc, num, clamp, store } = A;
 const f2 = v => v == null ? "—" : Number(v).toLocaleString("ko-KR", { maximumFractionDigits: 2 });
-const RULES = () => `사용자 매매규칙: 수일~수개월 스윙, 최대 4종목, 1회 손실은 계좌의 ${A.cfg.riskPct ?? 1.5}% 이내, 종목당 최대 ${A.cfg.maxPos ?? 30}%, 손절은 기계적으로, 근거 없는 물타기 금지, 슈퍼트렌드(일봉 ATR10×3.5) 녹색일 때만 매수(빨강이면 매수 금지), 타점은 ① EMA20·슈퍼트렌드 선 근처 눌림 후 CCI 반등 ② CCI 100 초과 + 저항 구간 종가 돌파 + 거래량 ③ 녹색 전환 + 정배열 + ADX 20 초과, 손절은 슈퍼트렌드 선 아래, 2R에서 절반 익절 후 나머지는 선 종가 이탈까지 보유, 2R 목표가 바로 위 저항보다 아래일 때만 진입, 상승장(지수 200일선 위)에서만 신규 매수.`;
+const RULES = () => `사용자 매매규칙: 수일~수개월 스윙, 최대 4종목, 1회 손실은 계좌의 ${A.cfg.riskPct ?? 1.5}% 이내, 종목당 최대 ${A.cfg.maxPos ?? 30}%, 손절은 기계적으로, 근거 없는 물타기 금지, 슈퍼트렌드(일봉 ATR10×3.5) 녹색일 때만 매수(빨강이면 매수 금지), 타점은 ① EMA20·슈퍼트렌드 선 근처 눌림 후 CCI 반등 ② CCI 100 초과 + 저항 구간 종가 돌파 + 거래량 ③ 녹색 전환 + 정배열 + ADX 20 초과, 손절은 슈퍼트렌드 선 아래, 2R에서 절반 익절 후 나머지는 선 종가 이탈까지 보유, 2R 목표가 바로 위 저항보다 아래일 때만 진입, 상승장(지수 200일선 위)에서만 신규 매수(시장이 약해도 종목이 정배열 + 슈퍼트렌드 녹색이면 비중 절반으로 허용).`;
 const lock = async (btn, fn) => {
   if (A.busy) return; if (!A.cfg.key) { alertBox("먼저 설정에서 Gemini API 키를 저장해 주세요."); return; }
   A.busy = true; btn.disabled = true;
@@ -33,35 +33,6 @@ function tab(t) {
 $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) tab(b.dataset.t); });
 
 // 분석 결과가 있을 때만 추가 점검 카드 보이기
-document.addEventListener("aic:render", () => {
-  const R = A.R; $("tools").style.display = R?.S && R.verdict ? "grid" : "none";
-  if (R?.tk !== $("tools").dataset.tk) { $("vOut").innerHTML = ""; $("tools").dataset.tk = R?.tk || ""; }
-});
-
-// ── 1. 내 매수 근거 검증 ─────────────────────────────────
-$("vGo").addEventListener("click", () => lock($("vGo"), async () => {
-  const R = A.R, why = $("vText").value.trim();
-  if (!why) { $("vOut").innerHTML = `<div class="rc">매수하려는 이유를 먼저 적어 주세요.</div>`; return; }
-  $("vOut").innerHTML = `<div class="rc"><span class="dots"></span></div>`;
-  try {
-    const d = (await A.gemini(`너는 냉철하고 객관적인 월스트리트 리스크 분석가다. 사용자가 매수하려는 종목과 근거를 비판적으로 검증하라.
-무조건 동의하지 말고, 근거에 문제가 있으면 돌려 말하지 말고 명확하게 지적하라. 감정이나 낙관론이 아닌 아래 데이터로만 판단하라. 한국어, 짧게.
-${RULES()}
-${ctx(R)}
-사용자의 매수 근거: "${why.replace(/"/g, "'")}"
-JSON 하나만:
-{"logic":"타당|부분 타당|부실","logic_note":"근거가 맞는 부분과 틀린 부분 2문장","positives":["실제 투자 매력 1(25자)","2"],"missed_risks":["놓친 위험·악재 1(25자)","2","3"],"expectation_gap":"시장 기대와 실제 가치의 괴리 한 줄","biases":[{"name":"확증편향","detected":true|false,"why":"20자"},{"name":"군중심리·FOMO","detected":true|false,"why":"20자"},{"name":"본전 심리·손실 회피","detected":true|false,"why":"20자"}],"decision":"매수|관망|매도","blunt":"직설적인 한 마디(40자)"}`, { label: "매수 근거 검증" })).data;
-    $("vOut").innerHTML = `<div class="rc">
-      <div class="dec"><b>${esc(d.decision)}</b><span class="tag2 ${d.logic === "타당" ? "g" : d.logic === "부실" ? "r" : "y"}">근거 ${esc(d.logic)}</span></div>
-      <div>${esc(d.logic_note)}</div>
-      <h4>놓친 위험</h4><ul>${(d.missed_risks || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      <h4>그래도 매력적인 점</h4><ul>${(d.positives || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      <h4>기대와 가치의 괴리</h4><div>${esc(d.expectation_gap)}</div>
-      <h4>심리 점검</h4><div>${(d.biases || []).map(b => `<div><span class="tag2 ${b.detected ? "r" : "g"}">${esc(b.name)} ${b.detected ? "의심" : "없음"}</span> <small style="color:#5b6b66">${esc(b.why)}</small></div>`).join("")}</div>
-      <div class="blunt">${esc(d.blunt)}</div></div>`;
-  } catch (e) { $("vOut").innerHTML = errHTML(e); }
-}));
-
 // ── 4. 내 포트폴리오 (보유 주수 → 시세로 비중 자동 계산) ──────
 const COLORS = ["#e25b4b", "#f0a033", "#6a4fd8", "#3a6fd1", "#2fbf7f", "#e05fa8", "#20a4c4", "#9a7b4f", "#8fb339", "#c0392b"], CASH = "#f5d35b";
 const MAXIN = 10, RULE_N = 4;

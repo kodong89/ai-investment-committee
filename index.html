@@ -137,6 +137,9 @@ tr.pick td{font-weight:700}
 .ring span{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .band2{font:900 26px "Noto Sans KR";color:var(--c)}
 .vd{margin-top:4px;font-size:15px}
+.why{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px;line-height:1.45}.why li{display:flex;gap:7px;margin-top:5px}.why li i{font-style:normal;font-weight:900;flex:none;width:14px;text-align:center}
+.vsub{font-size:12px;color:#7d8c86;margin-top:8px}
+.plan{margin-top:6px;border-top:1px solid #e6ece9;padding-top:10px}.plan>summary{cursor:pointer;font-weight:800;font-size:14px;color:#0f1a17}.plan>summary small{font-weight:500;color:#5b6b66;margin-left:6px;font-size:12.5px}
 .veto{background:#fde6e1;color:#8a2412;border-radius:10px;padding:8px 12px;font-size:14px;margin-top:8px}
 .pg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;border-top:1px solid #e3e9e6;padding-top:12px}
 .pg div{font-size:12px;color:#5b6b66}.pg span{display:block;font:800 17px "Inter Tight","Noto Sans KR";color:#0f1a17;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -353,14 +356,6 @@ details.x .in{padding-bottom:14px;font-size:15px}
       <div class="snews" id="sanal"></div>
       <div class="board" id="board"><div class="bh"><span>7인 위원 의견</span><span>눌러서 채점표 보기</span></div><div id="rows"></div></div>
       <div class="board floor" id="floor" style="display:none"></div>
-      <div class="tools" id="tools">
-        <div class="tool">
-          <div class="tt">내 매수 근거 검증 <small>무조건 동의하지 않는 리스크 분석가</small></div>
-          <textarea id="vText" rows="3" placeholder="왜 사려고 하나요? 예: CCI가 -100을 뚫고 올라왔고 AI 수요가 계속 늘 것 같아서"></textarea>
-          <button type="button" id="vGo">검증하기</button>
-          <div class="tout" id="vOut"></div>
-        </div>
-      </div>
     </div>
     <aside class="side"><div class="week" id="week"></div></aside>
   </div>
@@ -398,8 +393,8 @@ details.x .in{padding-bottom:14px;font-size:15px}
 <p class="note">각 위원은 실제 투자자 본인이 아니라 공개된 투자 철학을 바탕으로 한 AI 분석 역할입니다. 점수는 채점 기준 충족도이며 상승 확률이 아닙니다. 수치는 검색 결과를 AI가 정리한 것이라 틀릴 수 있어요. 투자 권유가 아닙니다.</p>
 </section>
 <script src="st.js?v=12052330"></script>
-<script src="app.js?v=12062040"></script>
-<script src="features.js?v=12052330"></script>
+<script src="app.js?v=12070100"></script>
+<script src="features.js?v=12070100"></script>
 <script src="swing.js?v=12062145"></script>
 </body>
 </html>
