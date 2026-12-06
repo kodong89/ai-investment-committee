@@ -37,7 +37,7 @@ def run(mkt, top, idx_t):
                 ret = b[min(len(b), i + 250) - 1][4] / en - 1
             sig.append({"t": t, "d": b[i][0], "rr": s["rr"], "bull": bool(bull.get(b[i][0])), "ret": ret, "e": s["entries"]})
     res = {}
-    days = sorted({x["d"] for x in sig}); total_days = sum(1 for d in bull if d >= start)
+    total_days = sum(1 for d in bull if d >= start)
     for name, cut in (("2:1", 2), ("1.5:1", 1.5), ("1:1", 1), ("손익비 안 봄", None)):
         L = [x for x in sig if cut is None or x["rr"] is None or x["rr"] >= cut]
         r = [x["ret"] for x in L]; dd = {x["d"] for x in L}

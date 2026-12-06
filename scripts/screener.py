@@ -134,13 +134,19 @@ def download(tickers):
 
 def download_long(tickers, period="5y"):
     rows = {}
-    df = yf.download(tickers, period=period, interval="1d", group_by="ticker", auto_adjust=True, progress=False, threads=True)
-    for t in tickers:
-        try:
-            d = (df[t] if len(tickers) > 1 else df).dropna(subset=["Close"])
-            rows[t] = [(ix.strftime("%Y-%m-%d"), float(r.Open), float(r.High), float(r.Low), float(r.Close), float(r.Volume or 0)) for ix, r in d.iterrows()]
-        except Exception:
-            pass
+    for _ in range(3):   # 빠진 종목만 다시 받기 (yfinance 캐시 잠김 오류 대비, 스레드 끔)
+        miss = [t for t in tickers if t not in rows]
+        if not miss:
+            break
+        df = yf.download(miss, period=period, interval="1d", group_by="ticker", auto_adjust=True, progress=False, threads=False)
+        for t in miss:
+            try:
+                d = (df[t] if len(miss) > 1 else df).dropna(subset=["Close"])
+                if len(d) >= 300:
+                    rows[t] = [(ix.strftime("%Y-%m-%d"), float(r.Open), float(r.High), float(r.Low), float(r.Close), float(r.Volume or 0)) for ix, r in d.iterrows()]
+            except Exception:
+                pass
+        time.sleep(2)
     return rows
 
 
