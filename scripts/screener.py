@@ -279,7 +279,7 @@ def cs_card(t, b, p, meta, mkt, rs, reg, flow):
     c = [x[4] for x in b]; px = c[-1]; hi52 = max(x[2] for x in b[-252:])
     gC, gA = f["c_eps"], [g for g in f["a_eps"] if g is not None]
     def pts_c(g):
-        return 6 if g is None else 20 if g >= 0.25 else 12 if g >= 0.15 else 5 if g > 0 else 0
+        return 6 if g is None else 20 if g >= 0.25 else 14 if g >= 0.10 else 5 if g > 0 else 0
     def pts_a(L):
         if not L:
             return 5
@@ -292,12 +292,15 @@ def cs_card(t, b, p, meta, mkt, rs, reg, flow):
     else:
         i_ok = None if p.get("ud") is None else p["ud"] >= 1.0
     parts = {"패턴": CS.quality(p), "C 분기 이익": pts_c(gC), "A 연간 이익": pts_a(gA), "N 신고가": 10 if nh >= 0.95 else 6 if nh >= 0.85 else 2,
-             "S 거래량": s_pts, "L 상대강도": 15 if rs >= 90 else 12 if rs >= 80 else 8 if rs >= 70 else 3, "I 수급": 5 if i_ok else 2 if i_ok is None else 0}
-    chk = {"C": None if gC is None else gC >= 0.20, "A": None if not gA else all(g > 0 for g in gA), "N": nh >= 0.9, "S": None if brk_vr is None else brk_vr >= 1.4,
-           "L": rs >= 70, "I": i_ok, "M": reg == "상승장"}
+             "S 거래량": s_pts, "L 상대강도": 15 if rs >= 90 else 12 if rs >= 80 else 8 if rs >= 60 else 3, "I 수급": 5 if i_ok else 2 if i_ok is None else 0}
+    # 기준 완화(12/7): C 분기 이익 +10% 이상 또는 매출 +15% 이상 · A 최근 1년 이익 증가 · L 상대강도 60 이상
+    gR = f["c_rev"]
+    c_ok = None if gC is None and gR is None else (gC is not None and gC >= 0.10) or (gR is not None and gR >= 0.15)
+    chk = {"C": c_ok, "A": None if not gA else gA[-1] > 0, "N": nh >= 0.9, "S": None if brk_vr is None else brk_vr >= 1.4,
+           "L": rs >= 60, "I": i_ok, "M": reg == "상승장"}
     good = chk["C"] is not False and chk["A"] is not False and chk["L"] and (gC is not None or bool(gA))
     I = B.indicators(b); ribbon = I["e10"][-1] > I["e20"][-1] > I["e50"][-1] > I["e200"][-1]   # 종목 자체 정배열
-    why = "실적 자료 없음 · 직접 확인" if gC is None and not gA else "분기 이익 약함" if chk["C"] is False else "연간 이익 감소" if chk["A"] is False else "상대강도 70 미만" if not chk["L"] else ""
+    why = "실적 자료 없음 · 직접 확인" if gC is None and not gA else "분기 이익 약함" if chk["C"] is False else "연간 이익 감소" if chk["A"] is False else "상대강도 60 미만" if not chk["L"] else ""
     if p["grade"] in (0, 1):
         verdict = ("매수 후보" if chk["M"] else "매수 후보 · 시장 약세라 비중 절반" if ribbon else "시장 약함 · 정배열 아님 보류") if good else f"돌파 · {why}"
     elif p["grade"] in (2, 3):
