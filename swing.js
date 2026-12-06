@@ -44,7 +44,7 @@ function spark(sp, grade) {
 
 const LET = [["C", "분기 이익"], ["A", "연간 이익"], ["N", "신고가"], ["S", "거래량"], ["L", "주도주"], ["I", "기관"], ["M", "시장"]];
 function card(x, i, m) {
-  const cu = x.cup, f = x.fund, good = x.verdict === "매수 후보";
+  const cu = x.cup, f = x.fund, good = x.verdict.startsWith("매수 후보");
   const vcls = good ? "go" : /대기|OK/.test(x.verdict) && x.good ? "" : "ref";
   const chk = LET.map(([k, n]) => { const v = x.chk[k]; return `<span class="cl ${v === true ? "y" : v === false ? "n" : "u"}" title="${n}">${k}</span>`; }).join("");
   const aeps = (f.a_eps || []).filter(v => v != null);
@@ -88,11 +88,11 @@ function renderBig(m, R) {
   const G = [[0, "🟢 매수 타점", ""], [1, "🟡 좋은 종목 · 대기", "점수는 좋지만 오늘은 타점이 아니거나, 저항이 가깝거나, 시장이 약함"],
     [2, "⚪ 관망", "녹색이지만 실적·가격·목표가 점수가 낮음"], [3, "🔴 매수 금지", "슈퍼트렌드 빨강 · 내 매매법상 사지 않음"]];
   let h = `<div class="rc" style="margin-top:10px"><div><b>${m === "kr" ? "한국" : "미국"} 시가총액 상위 20</b> · ${md(R.as_of)} 종가 기준</div>
-    <div style="font-size:13px;margin-top:4px">${bull ? "🟢 시장: 지수가 200일선 위" : `🔴 시장: ${esc(R.regime || "약세")} · 신규 매수는 쉬어요`}</div>
+    <div style="font-size:13px;margin-top:4px">${bull ? "🟢 시장: 지수가 200일선 위" : `🔴 시장: ${esc(R.regime || "약세")} · 종목이 정배열일 때만 비중 절반으로`}</div>
     <div style="font-size:12px;color:#5b6b66;margin-top:4px">추세 25 · 타점 25(내 슈퍼트렌드 매매법) · 실적 20 · 가격(PEG) 15 · 애널리스트 목표가 15. 손절은 슈퍼트렌드 선(멀면 최근 저점·EMA20).</div></div>`;
   const BUY = L.filter(x => x.tier === 0), REST = L.filter(x => x.tier !== 0);
-  h += BUY.length ? `<div class="sw-h">🟢 지금 매수해도 되는 종목 ${BUY.length}개 <small>슈퍼트렌드 녹색 + 타점 + 60점 이상 + 손익비 2:1 + 상승장</small></div>` + BUY.map(x => bigCard(x, m)).join("")
-    : `<div class="sw-empty"><b>오늘은 매수해도 되는 종목이 없어요.</b><br>${bull ? "타점이 나온 종목이 없어요." : "시장이 상승장(지수 200일선 위)이 아니라서 신규 매수를 쉬어요."}</div>`;
+  h += BUY.length ? `<div class="sw-h">🟢 지금 매수해도 되는 종목 ${BUY.length}개 <small>슈퍼트렌드 녹색 + 타점 + 60점 이상 + 손익비 2:1 + (상승장 또는 종목 정배열)</small></div>` + BUY.map(x => bigCard(x, m)).join("")
+    : `<div class="sw-empty"><b>오늘은 매수해도 되는 종목이 없어요.</b><br>${bull ? "타점이 나온 종목이 없어요." : "시장이 약해서 정배열(EMA 10>20>50>200)인 종목만 보는데, 그중 오늘 타점이 나온 종목이 없어요."}</div>`;
   if (REST.length) h += `<details class="ngw"><summary>나머지 ${REST.length}개 보기 <small>대기 ${REST.filter(x => x.tier === 1).length} · 관망 ${REST.filter(x => x.tier === 2).length} · 매수 금지 ${REST.filter(x => x.tier === 3).length}</small></summary>`
     + G.slice(1).map(([t, nm, sub]) => { const P = REST.filter(x => x.tier === t); return P.length ? `<div class="sw-h">${nm} <small>${sub}</small></div>` + P.map(x => bigCard(x, m)).join("") : ""; }).join("") + `</details>`;
   $("sOut").innerHTML = h + `<p style="font-size:12px;color:var(--lime);opacity:.75;margin-top:12px">매일 장 마감 후 자동 계산. 종목을 누르면 7인 위원회 분석으로 이어져요.</p>`;
@@ -104,16 +104,16 @@ function render() {
   if (!R) { $("sOut").innerHTML = J && J.kind !== "cup" ? `<div class="sw-empty">새 종목 찾기(컵 위드 핸들)를 처음 계산하는 중이에요. 몇 분 뒤 다시 열어주세요.</div>` : ""; return; }
   const L = R.cups || [], bull = R.regime === "상승장", dd = R.dist_days;
   let h = `<div class="rc" style="margin-top:10px"><div><b>${m === "kr" ? "한국" : "미국"} 컵 위드 핸들</b> · ${md(R.as_of)} 종가 기준</div>
-    <div style="font-size:13px;margin-top:4px">${bull ? "🟢 M 시장: 지수가 200일선 위 · 돌파 매수 가능" : `🔴 M 시장: ${esc(R.regime || "약세")} · 오닐은 이럴 때 돌파의 대부분이 실패한다고 봤어요. 신규 매수는 쉬고 목록만 지켜보세요.`}${dd != null ? ` · 최근 25일 분산일 ${dd}일${dd >= 5 ? " (매도 압력 큼)" : ""}` : ""}</div>
+    <div style="font-size:13px;margin-top:4px">${bull ? "🟢 M 시장: 지수가 200일선 위 · 돌파 매수 가능" : `🔴 M 시장: ${esc(R.regime || "약세")} · 돌파 실패가 많은 때라 종목 자체가 정배열일 때만, 비중 절반으로`}${dd != null ? ` · 최근 25일 분산일 ${dd}일${dd >= 5 ? " (매도 압력 큼)" : ""}` : ""}</div>
     <div style="font-size:12px;color:#5b6b66;margin-top:4px">${R.data_n}종목 중 200일선 위·고점 근처 ${R.scanned}종목을 검사 → 컵·손잡이 ${R.found}개. 실적(C·A)·상대강도(L)·수급(I)까지 점수로 정렬했어요.</div></div>`;
   const G = [[[0, 1], "🟢 매수 범위", "피벗을 거래량 실어 넘었고 아직 +5% 안 · 오닐의 매수 자리"], [[2, 3], "🟡 돌파 대기", "손잡이 완성 · 피벗을 종가로, 거래량 1.4배 이상으로 넘는 날이 매수"],
     [[4], "⚪ 손잡이 만드는 중", "컵은 거의 완성 · 1주 이상 짧게 쉬면서 거래량이 줄면 손잡이 완성, 그 최고가가 매수점"]];
   // 패턴 + 실적(C·A)·상대강도(L)까지 통과한 종목만 본 목록에. 패턴만 있는 종목은 접어서 참고로
   // 지금 매수해도 되는 것만: 돌파(매수 범위) + 실적·상대강도 통과 + 상승장
-  const BUY = L.filter(x => x.verdict === "매수 후보"), OK = L.filter(x => x.good && !BUY.includes(x)), NG = L.filter(x => !x.good);
+  const BUY = L.filter(x => x.verdict.startsWith("매수 후보")), OK = L.filter(x => x.good && !BUY.includes(x)), NG = L.filter(x => !x.good);
   let k = 0;
-  h += BUY.length ? `<div class="sw-h">🟢 지금 매수해도 되는 종목 ${BUY.length}개 <small>피벗 돌파 · 매수 범위 안 · 실적 OK · 상승장</small></div>` + BUY.map(x => card(x, k++, m)).join("")
-    : `<div class="sw-empty"><b>오늘은 매수해도 되는 종목이 없어요.</b><br>${bull ? "실적까지 갖춘 종목 중 오늘 매수 범위에 있는 게 없어요." : "시장이 상승장이 아니라서 오닐 기준으로는 신규 매수를 쉬어요."}</div>`;
+  h += BUY.length ? `<div class="sw-h">🟢 지금 매수해도 되는 종목 ${BUY.length}개 <small>피벗 돌파 · 매수 범위 안 · 실적 OK · 상승장 (시장이 약하면 종목 정배열일 때만, 비중 절반)</small></div>` + BUY.map(x => card(x, k++, m)).join("")
+    : `<div class="sw-empty"><b>오늘은 매수해도 되는 종목이 없어요.</b><br>${bull ? "실적까지 갖춘 종목 중 오늘 매수 범위에 있는 게 없어요." : "시장이 약하고, 돌파한 종목 중 정배열인 것도 없어요."}</div>`;
   if (OK.length) h += `<details class="ngw"><summary>대기 중인 종목 ${OK.length}개 <small>실적 OK · 돌파나 시장 회복 대기</small></summary>` +
     G.map(([gs, t, sub]) => { const P = OK.filter(x => gs.includes(x.grade)); return P.length ? `<div class="sw-h">${t} <small>${sub}</small></div>` + P.map(x => card(x, k++, m)).join("") : ""; }).join("") + `</details>`;
   if (NG.length) h += `<details class="ngw"><summary>패턴만 있는 종목 ${NG.length}개 <small>실적·상대강도 미달 · 참고용</small></summary>${NG.map(x => card(x, k++, m)).join("")}</details>`;

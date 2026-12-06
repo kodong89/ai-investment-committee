@@ -278,9 +278,10 @@ def cs_card(t, b, p, meta, mkt, rs, reg, flow):
     chk = {"C": None if gC is None else gC >= 0.20, "A": None if not gA else all(g > 0 for g in gA), "N": nh >= 0.9, "S": None if brk_vr is None else brk_vr >= 1.4,
            "L": rs >= 70, "I": i_ok, "M": reg == "상승장"}
     good = chk["C"] is not False and chk["A"] is not False and chk["L"] and (gC is not None or bool(gA))
+    I = B.indicators(b); ribbon = I["e10"][-1] > I["e20"][-1] > I["e50"][-1] > I["e200"][-1]   # 종목 자체 정배열
     why = "실적 자료 없음 · 직접 확인" if gC is None and not gA else "분기 이익 약함" if chk["C"] is False else "연간 이익 감소" if chk["A"] is False else "상대강도 70 미만" if not chk["L"] else ""
     if p["grade"] in (0, 1):
-        verdict = ("매수 후보" if chk["M"] else "시장 약함 · 매수 보류") if good else f"돌파 · {why}"
+        verdict = ("매수 후보" if chk["M"] else "매수 후보 · 시장 약세라 비중 절반" if ribbon else "시장 약함 · 정배열 아님 보류") if good else f"돌파 · {why}"
     elif p["grade"] in (2, 3):
         verdict = "돌파 대기 · 실적 OK" if good else f"패턴만 · {why}"
     else:
@@ -296,7 +297,7 @@ def cs_card(t, b, p, meta, mkt, rs, reg, flow):
             "pivot": round(p["pivot"], 2), "gap": round((p["pivot"] / px - 1) * 100, 1), "buy": round(buy, 2), "stop": round(buy * 0.93, 2), "sma50": round(sum(c[-50:]) / 50, 2),
             "cup": {"depth": r1(p["depth"]), "weeks": p["weeks"], "hdays": p["hlen"], "hdepth": r1(p["hdepth"]), "hvol": None if p["hvol"] is None else round(p["hvol"], 2),
                     "vr": None if brk_vr is None else round(brk_vr, 2), "pre": r1(p["pre"]), "after": p.get("after")},
-            "rs": rs, "fund": {"c_eps": r1(gC), "c_basis": f.get("c_basis"), "c_rev": r1(f["c_rev"]), "a_eps": [r1(g) for g in f["a_eps"]], "roe": r1(f["roe"]), "inst": r1(f["inst"])},
+            "rs": rs, "ribbon": ribbon, "fund": {"c_eps": r1(gC), "c_basis": f.get("c_basis"), "c_rev": r1(f["c_rev"]), "a_eps": [r1(g) for g in f["a_eps"]], "roe": r1(f["roe"]), "inst": r1(f["inst"])},
             "flow20": flow.get("flow20"), "earn_days": earn, "chk": chk, "parts": parts, "score": sum(parts.values()), "spark": CS.spark(b, p)}
 
 
@@ -365,7 +366,8 @@ def big20(mkt, data, uni, reg, idx):
             elif stc["entries"] and sc >= 60 and stc["rr"] is not None and stc["rr"] < 2:
                 verdict, tier = "타점이지만 저항이 가까움 · 돌파 확인", 1
             elif stc["entries"] and sc >= 60:
-                verdict, tier = ("매수 타점", 0) if reg == "상승장" else ("타점이지만 시장 약세 · 보류", 1)   # 상승장에서만 신규 매수
+                # 상승장이면 매수. 시장이 약해도 종목 자체가 정배열(EMA 10>20>50>200)이면 비중 절반으로 매수
+                verdict, tier = ("매수 타점", 0) if reg == "상승장" else ("매수 타점 · 시장 약세라 비중 절반", 0) if stc["ribbon"] else ("타점이지만 시장 약세 · 정배열 아님", 1)
             elif sc >= 60:
                 verdict, tier = "좋은 종목 · 타점 대기", 1
             else:
