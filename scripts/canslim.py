@@ -1,9 +1,10 @@
 """윌리엄 오닐 컵 위드 핸들(컵과 손잡이) 패턴 찾기 + CAN SLIM 점검
 
 패턴 (일봉)
-  사전 상승   왼쪽 고점 전 6개월 안에 +25% 이상 오른 상태에서 조정 시작
+  사전 상승   왼쪽 고점 전 6개월 안에 +30% 이상 오른 상태에서 조정 시작
   컵          왼쪽 고점 → 바닥 → 오른쪽 고점. 길이 7주~1년, 깊이 12~38%, 바닥이 가운데쯤(U자), 오른쪽이 컵 높이 30% 넘게 다시 꺾이지 않음, 오른쪽이 왼쪽 고점의 90~105%까지 회복
-  손잡이      오른쪽 고점 뒤 1~8주 짧은 흔들림. 깊이 15% 이내, 컵 위쪽 절반에서 형성, 거래량은 줄어드는 게 좋음
+  모양        컵 구간을 교과서 U자 곡선과 비교해 차이(RMSE)가 0.13 이하인 것만 (shape_fit)
+  손잡이      오른쪽 고점 뒤 1~8주 살짝(2~12%) 흘러내림, 컵 위쪽 40% 안, 거래량은 50일 평균보다 적게
   매수점(피벗) 손잡이 최고가. 종가로 넘고 거래량이 50일 평균의 1.4배 이상이면 돌파, 피벗 +5%까지가 매수 범위
   손절        매수가 −7~8% (오닐 규칙)
 """
@@ -12,6 +13,39 @@
 def mean(x):
     x = [v for v in x if v is not None]
     return sum(x) / len(x) if x else None
+
+
+FIT_MAX = 0.13
+
+
+def shape_fit(c, iL, r):
+    """컵 구간 종가를 0~1로 맞춘 뒤 교과서 U자 곡선(바닥이 둥근 포물선)과의 차이(RMSE). 작을수록 그림과 비슷. 0.08 이하 아주 비슷, 0.13 넘으면 제외"""
+    top = max(c[max(0, iL - 2):iL + 3]); seg = c[iL:r + 1]; bot = min(seg); ib = iL + seg.index(bot)
+    span = r - iL
+    if top <= bot or span < 10 or ib in (iL, r):
+        return 9.0
+    tb = (ib - iL) / span; yR = (c[r] - bot) / (top - bot)
+    best = 9.0
+    for pw in (1.5, 2.0):
+        e = 0.0
+        for k in range(iL, r + 1):
+            t = (k - iL) / span; y = (c[k] - bot) / (top - bot)
+            ty = ((tb - t) / tb) ** pw if t <= tb else yR * ((t - tb) / (1 - tb)) ** pw
+            e += (y - ty) ** 2
+        best = min(best, (e / (span + 1)) ** 0.5)
+    return best
+
+
+def handle_ok(cup, piv, hl, hlen, hvol):
+    """손잡이: 컵 위쪽 40% 안에서 살짝(2~12%) 흘러내림, 1주 이상이면 거래량은 50일 평균보다 적게"""
+    if not hlen:
+        return True
+    hd = 1 - hl / piv
+    if hd > 0.12 or hl < cup["bottom"] + 0.6 * (cup["L"] - cup["bottom"]):
+        return False
+    if hlen >= 5 and (hd < 0.02 or (hvol is not None and hvol > 1.0)):
+        return False
+    return True
 
 
 def _cup_at(h, l, c, r, n):
@@ -38,7 +72,7 @@ def _cup_at(h, l, c, r, n):
         if not (0.15 <= pos <= 0.85):
             return None
         pre = min(c[max(0, iL - 130):iL + 1])
-        if pre > L / 1.25:   # 사전 상승 +25% 미만
+        if pre > L / 1.30:   # 사전 상승 +30% 미만
             return None
         # 오른쪽이 꾸준히 올라와야 컵: 바닥 이후 올라오다 컵 높이의 30% 넘게 다시 꺾이면 울퉁불퉁한 바닥(W자 등)이라 제외
         rm, dd = 0.0, 0.0
@@ -50,7 +84,10 @@ def _cup_at(h, l, c, r, n):
         u = sum(1 for k in range(iL, r + 1) if c[k] <= low_band) / (span + 1)  # 아래 1/3에 머문 시간: 직선 V자 ≈ 0.33, 둥근 U자 ≈ 0.5
         if u < 0.38:
             return None
-        return {"iL": iL, "ib": ib, "r": r, "L": L, "bottom": bottom, "depth": depth, "weeks": round(span / 5), "u": u, "pre": L / pre - 1}
+        fit = shape_fit(c, iL, r)
+        if fit > FIT_MAX:   # 교과서 U자 곡선과 모양이 다름
+            return None
+        return {"iL": iL, "ib": ib, "r": r, "L": L, "bottom": bottom, "depth": depth, "weeks": round(span / 5), "u": u, "pre": L / pre - 1, "fit": fit}
     return None
 
 
@@ -73,8 +110,9 @@ def find_cup(b, n=None):
         hlen = m - r
         hl = min(l[r + 1:m + 1]) if hlen else None
         hdepth = 1 - hl / h[r] if hl else 0.0
-        if hdepth > 0.15 or (hl and hl < cup["bottom"] + 0.5 * (cup["L"] - cup["bottom"])):
-            continue  # 손잡이가 너무 깊거나 컵 아래쪽 절반까지 빠짐
+        hv = (mean(v[r + 1:m + 1]) / v50) if hlen and v50 else None
+        if not handle_ok(cup, h[r], hl, hlen, hv):
+            continue  # 손잡이가 너무 깊거나, 컵 아래쪽까지 빠지거나, 흘러내림 없이 평평하거나, 거래량이 줄지 않음
         if hlen > 40:
             continue
         cand = dict(cup, pivot=h[r], hlen=hlen, hdepth=hdepth, hl=hl, brk=brk and hlen >= 5,

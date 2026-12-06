@@ -59,7 +59,7 @@ function card(x, i, m) {
     <div class="cls">${chk}<small>CAN SLIM</small></div>
     ${(() => { const NM = { C: `분기 이익 ${sg(f.c_eps)}·매출 ${sg(f.c_rev)}(이익 +10% 또는 매출 +15% 필요)`, A: "최근 1년 이익 감소", N: "52주 고점과 거리", S: "돌파 거래량 부족", L: `상대강도 ${x.rs}(60 필요)`, I: "기관·외국인 매도", M: "시장 약세" };
       const bad = LET.filter(([k]) => x.chk[k] === false).map(([k]) => `${k} ${NM[k]}`); return bad.length ? `<div class="ln" style="font-size:12.5px;color:#b3321b">✕ ${esc(bad.join(" · "))}</div>` : ""; })()}
-    <div class="ln" style="font-size:12.5px;color:#33433e">컵 −${cu.depth}% · ${cu.weeks}주 · ${cu.hdays ? `손잡이 ${cu.hdays}일 −${cu.hdepth}%` : "손잡이 없음"}${cu.hvol != null ? ` · 손잡이 거래량 ${cu.hvol}배` : ""}${cu.vr != null ? ` · 돌파 거래량 ${cu.vr}배` : ""}</div>
+    <div class="ln" style="font-size:12.5px;color:#33433e">${cu.fit != null ? `<b style="color:#00463c">교과서 모양 ${cu.fit <= 0.08 ? "아주 비슷" : cu.fit <= 0.11 ? "비슷" : "대체로 비슷"}</b> · ` : ""}컵 −${cu.depth}% · ${cu.weeks}주 · ${cu.hdays ? `손잡이 ${cu.hdays}일 −${cu.hdepth}%` : "손잡이 없음"}${cu.hvol != null ? ` · 손잡이 거래량 ${cu.hvol}배` : ""}${cu.vr != null ? ` · 돌파 거래량 ${cu.vr}배` : ""}</div>
     <div class="ln" style="font-size:12.5px;color:#33433e">분기 ${esc(f.c_basis || "EPS")} ${sg(f.c_eps)}${f.c_rev != null ? ` · 매출 ${sg(f.c_rev)}` : ""} · 연간 EPS ${aeps.length ? aeps.map(sg).join("→") : "?"} · 상대강도 ${x.rs}${f.roe != null ? ` · ROE ${f.roe}%` : ""}${x.flow20 != null ? ` · 기관·외국인 ${x.flow20 > 0 ? "순매수" : "순매도"}` : ""}</div>
     ${x.earn_days != null && x.earn_days >= 0 && x.earn_days <= 14 ? `<div class="ln" style="color:#8a2412;font-size:12.5px">⚠ 실적 발표 D-${x.earn_days} · 발표 전 돌파는 갭 위험</div>` : ""}
   </button>`;
@@ -122,8 +122,8 @@ function render() {
     G.map(([gs, t, sub]) => { const P = OK.filter(x => gs.includes(x.grade)); return P.length ? `<div class="sw-h">${t} <small>${sub}</small></div>` + P.map(x => card(x, k++, m)).join("") : ""; }).join("") + `</details>`;
   if (NG.length) h += `<details class="ngw"><summary>패턴만 있는 종목 ${NG.length}개 <small>실적·상대강도 미달 · 참고용</small></summary>${NG.map(x => card(x, k++, m)).join("")}</details>`;
   h += `<details class="pc" style="cursor:default;margin-top:14px"><summary style="font-weight:800">찾는 기준</summary><div class="ln" style="font-size:12.5px">
-    • 컵: 6개월 안에 25% 넘게 오른 뒤 12~38% 조정, 6주~1년에 걸쳐 U자로 회복(왼쪽 고점의 90% 이상)<br>
-    • 손잡이: 컵 위쪽 절반에서 1주 이상, 15% 이내로 짧게 쉼. 거래량이 줄수록 좋음<br>
+    • 컵: 30% 넘게 오른 뒤 12~38% 조정, 7주~1년에 걸쳐 둥근 U자로 회복(왼쪽 고점의 90% 이상). 컵 구간을 교과서 U자 곡선과 직접 비교해서 비슷한 것만 남겨요. 올라오다 크게 다시 꺾인 W자·울퉁불퉁한 바닥은 제외<br>
+    • 손잡이: 컵 위쪽에서 1주 이상, 2~12% 살짝 흘러내리며 거래량이 줄어야 완성<br>
     • 매수점: 손잡이 최고가. 종가로 넘고 거래량이 50일 평균 1.4배 이상이면 돌파, 피벗 +5%까지만 매수<br>
     • C 최근 분기 이익 +10% 이상 또는 매출 +15% 이상 · A 최근 1년 EPS 증가 · N 52주 고점 근처 · S 돌파 거래량 · L 상대강도 60 이상(전체 종목 대비 1년 수익률 순위) · I 기관·외국인 매수 · M 지수 200일선 위<br>
     • 매도: 매수가 −7%면 손절, 그 뒤로는 익절 없이 들고 가다가 종가가 50일선 아래로 내려가면 매도. 10년 백테스트(한국 상승장)에서 +20% 익절보다 거래당 수익이 훨씬 컸어요(+1.6% → +11.2%). 대신 승률은 약 30%라 손절이 자주 나와요.<br>

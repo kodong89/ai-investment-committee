@@ -56,8 +56,8 @@ def cup(h, l, c, v, i):
     p = CS._cup_at(h, l, c, r, i)
     if not p:
         return None
-    hl = min(l[r + 1:i])
-    if 1 - hl / h[r] > 0.15 or hl < p["bottom"] + 0.5 * (p["L"] - p["bottom"]):
+    hl = min(l[r + 1:i]); v50 = sum(v[i - 50:i]) / 50
+    if not CS.handle_ok(p, h[r], hl, i - 1 - r, (sum(v[r + 1:i]) / (i - 1 - r)) / v50 if v50 else None):
         return None
     return h[r]
 
