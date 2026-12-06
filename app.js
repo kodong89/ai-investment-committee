@@ -579,7 +579,6 @@ function finalVerdict(scores, S, M, P, ptjRes) {
   const warn = warn0 ? [warn0] : [];
   for (const a of AG) if (a.warnOnly && scores[a.id] && scores[a.id].score < 45) warn.push(`${a.n.split(" ").pop()} 경고 · ${R.agents?.[a.id]?.cons?.[0] || "큰 손실 위험 요인 있음"}`);
   const band = capped >= 80 ? [half ? "매수 검토 · 비중 절반" : "매수 검토", "buy"] : capped >= 65 ? [bear ? (rg === "하락장" ? "관심 · 시장 회복 대기" : "관심 · 지수 200일선 회복 대기") : setup && total >= 80 ? setup[1] : "관심 종목", "watch"] : ["매수 제외", "out"];
-  if (st && !st.green && capped < 65) band[0] = "매수 제외 · 슈퍼트렌드 빨강";
   return { raw: total, score: capped, veto, band, warn, market, half, setup: setup?.[0] || null };
 }
 
@@ -604,7 +603,7 @@ function heroReasons(S, P, V) {
   if (V?.market) add("wait", cut(V.market.split(" · ")[0] + " · 신규 매수 쉬기"));
   if (V?.half) add("wait", "시장은 약하지만 종목이 정배열 → 비중 절반");
   if (V && V.raw < 65) {
-    const low = AG.filter(a => !a.warnOnly && R.scores?.[a.id]).map(a => [a.n.split(" ").pop(), R.scores[a.id].score]).sort((x, y) => x[1] - y[1]).slice(0, 2);
+    const low = AG.filter(a => !a.warnOnly && R.scores?.[a.id]).map(a => [a.n.length <= 5 ? a.n : a.n.split(" ").pop(), R.scores[a.id].score]).sort((x, y) => x[1] - y[1]).slice(0, 2);
     add("bad", `위원 점수 ${V.raw}점 · 낮은 위원 ${low.map(([n, s]) => `${n} ${s}`).join(", ")}`);
   }
   for (const w of V?.warn || []) if (!/비중 절반/.test(w)) add("wait", cut(w));
@@ -631,7 +630,8 @@ function renderHero() {
         ${V ? (rs.length ? `<ul class="why">${rs.map(x => `<li><i style="color:${ic[x.k][1]}">${ic[x.k][0]}</i>${esc(x.t)}</li>`).join("")}</ul>` : "")
           : `<div class="vd">위원들이 채점하고 있어요</div>`}
         ${V && V.raw !== V.score ? `<div class="vsub">위원 점수 ${V.raw}점 → 규칙 상한 적용 ${V.score}점</div>` : ""}</div></div>
-    ${P ? `<details class="plan"${V?.band[1] === "buy" ? " open" : ""}><summary>매매 계획 <small>진입 ${fmt(r2(P.entry))} · 손절 ${fmt(r2(P.stop))} · 비중 ${(V?.half ? P.size / 2 : P.size).toFixed(1)}%</small></summary>
+    ${P?.noBuy ? `<div class="plan mline" style="margin-top:6px">매매 계획은 슈퍼트렌드가 녹색이 되면 계산돼요</div>`
+      : P ? `<details class="plan"${V?.band[1] === "buy" ? " open" : ""}><summary>${V?.band[1] === "buy" ? `매매 계획 <small>진입 ${fmt(r2(P.entry))} · 손절 ${fmt(r2(P.stop))} · 비중 ${(V?.half ? P.size / 2 : P.size).toFixed(1)}%</small>` : `매매 계획 <small>지금은 매수 자리가 아니라 참고용 · 오늘 종가에 산다고 가정</small>`}</summary>
       ${P.st ? stPlanHTML(P) : `<div class="pg"><div>진입<span>${fmt(r2(P.entry))}</span></div><div>손절<span>${fmt(r2(P.stop))}</span><em style="font-style:normal;font-size:12px;color:#d9472f">-${pct(P.riskPct)}</em></div>
         <div>목표<span>${fmt(r2(P.target ?? P.target2R))}</span></div><div>손익비<span>${P.rr == null ? "2.0R" : P.rr.toFixed(1) + " : 1"}</span></div><div>권장 비중<span>${P.size.toFixed(1)}%</span></div></div>
         <div class="mline">${P.lev ? "레버리지 ETF: -7% 손절, 최대 2주 보유" : `EMA20${P.exitEma ? "(" + fmt(r2(P.exitEma)) + ")" : ""} 종가 이탈 시 청산`}</div>`}
