@@ -356,7 +356,8 @@ def big20(mkt, data, uni, reg, idx):
                 time.sleep(0.2)
             else:
                 cf = cs_fund(t, mkt, meta); f = dict(kr_val(meta["code"]), name=meta["name"], c_eps=cf.get("c_eps"), c_rev=cf.get("c_rev"))
-            f["peg"] = f["fpe"] / (f["fg"] * 100) if f.get("fpe") and f.get("fg") and f["fg"] > 0.02 else None
+            # PEG는 성장률 2~100%일 때만 (실적이 바닥에서 튀어 오르는 경기민감주는 성장률이 수백%라 PEG가 0에 가까워져 의미 없음)
+            f["peg"] = f["fpe"] / (f["fg"] * 100) if f.get("fpe") and f["fpe"] > 0 and f.get("fg") and 0.02 < f["fg"] <= 1.0 else None
             f["upside"] = f["target"] / px - 1 if f.get("target") else None
             parts = BC.score(stc, f, idx_r3); sc = sum(parts.values())
             if not stc["green"]:

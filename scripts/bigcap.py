@@ -4,7 +4,7 @@
   추세 25   슈퍼트렌드(ATR10×3.5) 녹색 10 · 200일선 위이고 EMA50 > EMA200 10 · 3개월 수익률이 지수보다 높음 5
   타점 25   ① 눌림 ② 돌파 ③ 전환 중 하나 25 / 녹색인데 타점 대기 10 / 빨강 0   (종목 분석의 '내 매매법 판정'과 같은 규칙)
   실적 20   최근 분기 이익 전년 대비 +20% 이상 20 · +10% 14 · 플러스 8
-  가격 15   PEG(예상 PER ÷ 예상 이익 성장률) 1 미만 15 · 1.5 미만 10 · 2.5 미만 5
+  가격 15   PEG(예상 PER ÷ 예상 이익 성장률, 성장률 2~100%일 때만) 1 미만 15 · 1.5 미만 10 · 2.5 미만 5 / 못 쓰면 예상 PER 12 미만 10 · 20 미만 5
   목표가 15 애널리스트 평균 목표가까지 +20% 이상 15 · +10% 10 · 플러스 5
 판정: 슈퍼트렌드 빨강 → 매수 금지 / 타점 + 60점 이상 + 상승장 → 매수 타점 / 녹색 + 60점 이상 → 좋은 종목·타점 대기 / 나머지 관망
 """
@@ -117,7 +117,11 @@ def score(st, f, idx_r3):
     g = f.get("c_eps")
     p["실적"] = 6 if g is None else 20 if g >= 0.2 else 14 if g >= 0.1 else 8 if g > 0 else 0
     peg = f.get("peg")
-    p["가격"] = 5 if peg is None and (f.get("fpe") or 99) < 15 else 0 if peg is None else 15 if peg < 1 else 10 if peg < 1.5 else 5 if peg < 2.5 else 0
+    fpe = f.get("fpe")
+    if peg is None:   # PEG를 못 쓰면 예상 PER만으로 (적자·성장률 이상치)
+        p["가격"] = 0 if not fpe or fpe <= 0 else 10 if fpe < 12 else 5 if fpe < 20 else 0
+    else:
+        p["가격"] = 15 if peg < 1 else 10 if peg < 1.5 else 5 if peg < 2.5 else 0
     up = f.get("upside")
     p["목표가"] = 5 if up is None else 15 if up >= 0.2 else 10 if up >= 0.1 else 5 if up > 0 else 0
     return p
