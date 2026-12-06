@@ -411,6 +411,10 @@ def run_market(mkt, uni, idx_t, min_val):
         reg = "상승장" if ic[-1] > s200[-1] else ("조정장" if s200[-1] > s200[-21] and s50[-1] > s200[-1] else "하락장")
     data = drop_live_bar(download(list(uni)), mkt)
     rs = rs_ratings(data)
+    # 시장별 컵 기준 (10년 백테스트에서 가장 좋았던 것): 미국은 손잡이 규칙(살짝 흘러내림·거래량 감소) 필수, 한국은 느슨하게.
+    # 교과서 U자와의 비교(fit)는 둘 다 걸러내지 않고 카드에 참고로만 표시
+    CS.FIT_MAX, CS.PRE_MIN, CS.RIGHT_MAX = 9.0, 1.25, 9.0
+    CS.HANDLE_STRICT = mkt == "us"
     cards, found, scanned = [], 0, 0
     for t, b in data.items():
         try:
@@ -439,7 +443,7 @@ def run_market(mkt, uni, idx_t, min_val):
     except Exception as e:
         print("시총20 실패", e); top20 = []
     return {"regime": reg, "dist_days": dist_days(idx), "universe_n": len(uni), "data_n": len(data), "scanned": scanned, "found": found, "big20": top20,
-            "as_of": max((b[-1][0] for b in data.values()), default=None), "cups": cards[:30]}
+            "as_of": max((b[-1][0] for b in data.values()), default=None), "strict_handle": CS.HANDLE_STRICT, "cups": cards[:30]}
 
 
 def main():
