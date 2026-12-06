@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T12:04:59Z",
+ "updated": "2026-12-06T12:40:59Z",
  "kind": "cup",
  "markets": {
   "us": {
@@ -19,8 +19,8 @@
      "sec": "Health Care",
      "mcap": 1268483228453.4194,
      "price": 1424.07,
-     "verdict": "타점이지만 저항이 가까움 · 돌파 확인",
-     "tier": 1,
+     "verdict": "매수 타점 · 시장 약세라 비중 절반",
+     "tier": 0,
      "score": 84,
      "parts": {
       "추세": 25,
@@ -59,54 +59,6 @@
      }
     },
     {
-     "rank": 19,
-     "ticker": "ABBV",
-     "code": "ABBV",
-     "name": "AbbVie Inc.",
-     "ind": "Biotechnology",
-     "sec": "Health Care",
-     "mcap": 511813279824.9525,
-     "price": 289.55,
-     "verdict": "타점이지만 저항이 가까움 · 돌파 확인",
-     "tier": 1,
-     "score": 80,
-     "parts": {
-      "추세": 25,
-      "타점": 25,
-      "실적": 20,
-      "가격": 5,
-      "목표가": 5
-     },
-     "st": {
-      "green": true,
-      "days": 76,
-      "line": 273.33,
-      "dist": 2.4,
-      "entries": [
-       "눌림"
-      ],
-      "wait": null,
-      "above200": true,
-      "ribbon": false,
-      "adx": 19,
-      "cci": -46,
-      "stop": 273.33,
-      "stop_why": "슈퍼트렌드 선",
-      "res": 291.4,
-      "rr": 0.1
-     },
-     "r3": 13.6,
-     "fund": {
-      "c_eps": 2167.7,
-      "c_rev": 10.3,
-      "fpe": 17.9,
-      "fg": 178.7,
-      "peg": null,
-      "upside": 9.5,
-      "target": 317.14816
-     }
-    },
-    {
      "rank": 1,
      "ticker": "AAPL",
      "code": "AAPL",
@@ -115,8 +67,8 @@
      "sec": "Information Technology",
      "mcap": 5026245717382.08,
      "price": 345.87,
-     "verdict": "타점이지만 저항이 가까움 · 돌파 확인",
-     "tier": 1,
+     "verdict": "매수 타점 · 시장 약세라 비중 절반",
+     "tier": 0,
      "score": 74,
      "parts": {
       "추세": 25,
@@ -155,6 +107,102 @@
      }
     },
     {
+     "rank": 11,
+     "ticker": "WMT",
+     "code": "WMT",
+     "name": "Walmart Inc.",
+     "ind": "Consumer Staples Merchandise Retail",
+     "sec": "Consumer Staples",
+     "mcap": 1003745261186.1566,
+     "price": 126.76,
+     "verdict": "매수 타점 · 시장 약세라 비중 절반",
+     "tier": 0,
+     "score": 60,
+     "parts": {
+      "추세": 25,
+      "타점": 25,
+      "실적": 0,
+      "가격": 5,
+      "목표가": 5
+     },
+     "st": {
+      "green": true,
+      "days": 39,
+      "line": 122.59,
+      "dist": 1.5,
+      "entries": [
+       "눌림"
+      ],
+      "wait": null,
+      "above200": true,
+      "ribbon": true,
+      "adx": 29,
+      "cci": -19,
+      "stop": 122.59,
+      "stop_why": "슈퍼트렌드 선",
+      "res": 127.94,
+      "rr": 0.3
+     },
+     "r3": 18.3,
+     "fund": {
+      "c_eps": -19.5,
+      "c_rev": 5.2,
+      "fpe": 39.3,
+      "fg": 22.2,
+      "peg": 1.77,
+      "upside": 7.9,
+      "target": 136.80489
+     }
+    },
+    {
+     "rank": 19,
+     "ticker": "ABBV",
+     "code": "ABBV",
+     "name": "AbbVie Inc.",
+     "ind": "Biotechnology",
+     "sec": "Health Care",
+     "mcap": 511813279824.9525,
+     "price": 289.55,
+     "verdict": "타점이지만 시장 약세 · 정배열 아님",
+     "tier": 1,
+     "score": 80,
+     "parts": {
+      "추세": 25,
+      "타점": 25,
+      "실적": 20,
+      "가격": 5,
+      "목표가": 5
+     },
+     "st": {
+      "green": true,
+      "days": 76,
+      "line": 273.33,
+      "dist": 2.4,
+      "entries": [
+       "눌림"
+      ],
+      "wait": null,
+      "above200": true,
+      "ribbon": false,
+      "adx": 19,
+      "cci": -46,
+      "stop": 273.33,
+      "stop_why": "슈퍼트렌드 선",
+      "res": 291.4,
+      "rr": 0.1
+     },
+     "r3": 13.6,
+     "fund": {
+      "c_eps": 2167.7,
+      "c_rev": 10.3,
+      "fpe": 17.8,
+      "fg": 178.8,
+      "peg": null,
+      "upside": 9.5,
+      "target": 317.14816
+     }
+    },
+    {
      "rank": 17,
      "ticker": "JNJ",
      "code": "JNJ",
@@ -163,7 +211,7 @@
      "sec": "Health Care",
      "mcap": 645857291835.4182,
      "price": 268.29,
-     "verdict": "타점이지만 저항이 가까움 · 돌파 확인",
+     "verdict": "타점이지만 시장 약세 · 정배열 아님",
      "tier": 1,
      "score": 70,
      "parts": {
@@ -241,7 +289,7 @@
      "fund": {
       "c_eps": 17.9,
       "c_rev": 13.2,
-      "fpe": 25.1,
+      "fpe": 25.2,
       "fg": 39.1,
       "peg": 0.64,
       "upside": 5.9,
@@ -288,8 +336,8 @@
       "c_eps": 17.9,
       "c_rev": 14.0,
       "fpe": 28.8,
-      "fg": 21.2,
-      "peg": 1.36,
+      "fg": 21.8,
+      "peg": 1.32,
       "upside": 9.2,
       "target": 729.70874
      }
@@ -334,58 +382,10 @@
       "c_eps": 216.1,
       "c_rev": 85.5,
       "fpe": 16.4,
-      "fg": 134.0,
+      "fg": 146.9,
       "peg": null,
       "upside": 63.7,
       "target": 519.17426
-     }
-    },
-    {
-     "rank": 11,
-     "ticker": "WMT",
-     "code": "WMT",
-     "name": "Walmart Inc.",
-     "ind": "Consumer Staples Merchandise Retail",
-     "sec": "Consumer Staples",
-     "mcap": 1003745261186.1566,
-     "price": 126.76,
-     "verdict": "타점이지만 저항이 가까움 · 돌파 확인",
-     "tier": 1,
-     "score": 60,
-     "parts": {
-      "추세": 25,
-      "타점": 25,
-      "실적": 0,
-      "가격": 5,
-      "목표가": 5
-     },
-     "st": {
-      "green": true,
-      "days": 39,
-      "line": 122.59,
-      "dist": 1.5,
-      "entries": [
-       "눌림"
-      ],
-      "wait": null,
-      "above200": true,
-      "ribbon": true,
-      "adx": 29,
-      "cci": -19,
-      "stop": 122.59,
-      "stop_why": "슈퍼트렌드 선",
-      "res": 127.94,
-      "rr": 0.3
-     },
-     "r3": 18.3,
-     "fund": {
-      "c_eps": -19.5,
-      "c_rev": 5.2,
-      "fpe": 39.3,
-      "fg": 17.0,
-      "peg": 2.31,
-      "upside": 7.9,
-      "target": 136.80489
      }
     },
     {
@@ -428,8 +428,8 @@
       "c_eps": 14.9,
       "c_rev": 11.1,
       "fpe": 44.1,
-      "fg": 20.7,
-      "peg": 2.13,
+      "fg": 19.5,
+      "peg": 2.26,
       "upside": -0.4,
       "target": 1101.1714
      }
@@ -567,8 +567,8 @@
      "fund": {
       "c_eps": -42.7,
       "c_rev": -0.2,
-      "fpe": 190.2,
-      "fg": 137.3,
+      "fpe": 189.8,
+      "fg": 137.8,
       "peg": null,
       "upside": 2.9,
       "target": 422.70853
@@ -614,8 +614,8 @@
       "c_eps": 32.0,
       "c_rev": 18.8,
       "fpe": 18.6,
-      "fg": 26.4,
-      "peg": 0.7,
+      "fg": 26.3,
+      "peg": 0.71,
       "upside": 41.4,
       "target": 636.17645
      }
@@ -667,6 +667,52 @@
      }
     },
     {
+     "rank": 7,
+     "ticker": "META",
+     "code": "META",
+     "name": "Meta Platforms, Inc.",
+     "ind": "Interactive Media & Services",
+     "sec": "Communication Services",
+     "mcap": 1599440183206.2168,
+     "price": 625.7,
+     "verdict": "매수 금지 · 슈퍼트렌드 빨강",
+     "tier": 3,
+     "score": 55,
+     "parts": {
+      "추세": 5,
+      "타점": 0,
+      "실적": 20,
+      "가격": 15,
+      "목표가": 15
+     },
+     "st": {
+      "green": false,
+      "days": 31,
+      "line": 655.21,
+      "dist": -1.2,
+      "entries": [],
+      "wait": "빨강 · 종가가 655.21 위로 올라 녹색이 되면 재검토",
+      "above200": false,
+      "ribbon": false,
+      "adx": 21,
+      "cci": 48,
+      "stop": null,
+      "stop_why": null,
+      "res": 627.78,
+      "rr": null
+     },
+     "r3": 1.5,
+     "fund": {
+      "c_eps": 264.0,
+      "c_rev": 26.1,
+      "fpe": 17.5,
+      "fg": 21.7,
+      "peg": 0.81,
+      "upside": 34.9,
+      "target": 844.2607
+     }
+    },
+    {
      "rank": 3,
      "ticker": "NVDA",
      "code": "NVDA",
@@ -710,52 +756,6 @@
       "peg": 0.11,
       "upside": 72.3,
       "target": 239.10759
-     }
-    },
-    {
-     "rank": 7,
-     "ticker": "META",
-     "code": "META",
-     "name": "Meta Platforms, Inc.",
-     "ind": "Interactive Media & Services",
-     "sec": "Communication Services",
-     "mcap": 1599440183206.2168,
-     "price": 625.7,
-     "verdict": "매수 금지 · 슈퍼트렌드 빨강",
-     "tier": 3,
-     "score": 50,
-     "parts": {
-      "추세": 5,
-      "타점": 0,
-      "실적": 20,
-      "가격": 10,
-      "목표가": 15
-     },
-     "st": {
-      "green": false,
-      "days": 31,
-      "line": 655.21,
-      "dist": -1.2,
-      "entries": [],
-      "wait": "빨강 · 종가가 655.21 위로 올라 녹색이 되면 재검토",
-      "above200": false,
-      "ribbon": false,
-      "adx": 21,
-      "cci": 48,
-      "stop": null,
-      "stop_why": null,
-      "res": 627.78,
-      "rr": null
-     },
-     "r3": 1.5,
-     "fund": {
-      "c_eps": 264.0,
-      "c_rev": 26.1,
-      "fpe": 17.6,
-      "fg": 17.3,
-      "peg": 1.02,
-      "upside": 34.9,
-      "target": 844.2607
      }
     },
     {
@@ -935,7 +935,7 @@
      "fund": {
       "c_eps": -24.3,
       "c_rev": 24.7,
-      "fpe": 18.7,
+      "fpe": 18.5,
       "fg": -20.1,
       "peg": null,
       "upside": 38.2,
@@ -2171,13 +2171,13 @@
       "c": [
        634.0928,
        630.4414,
-       604.8912,
-       615.7669,
+       604.8911,
+       615.767,
        593.2498,
-       626.1422,
+       626.1421,
        612.3707,
        600.3073,
-       581.2746,
+       581.2747,
        545.1922,
        503.8878,
        508.4226,
@@ -2186,11 +2186,11 @@
        510.3564,
        518.5721,
        513.1538,
-       521.3499,
+       521.35,
        510.2987,
        512.8181,
        523.7651,
-       533.8427,
+       533.8426,
        525.9288,
        497.6228,
        501.308,
@@ -2202,7 +2202,7 @@
        561.7634,
        574.3306,
        575.7434,
-       570.6651,
+       570.6652,
        595.9182,
        590.8301,
        599.8801,
@@ -5032,7 +5032,7 @@
      "sec": "제약",
      "mcap": 636148.0,
      "price": 1314000.0,
-     "verdict": "타점이지만 저항이 가까움 · 돌파 확인",
+     "verdict": "타점이지만 시장 약세 · 정배열 아님",
      "tier": 1,
      "score": 78,
      "parts": {
