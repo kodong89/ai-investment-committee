@@ -659,7 +659,7 @@ function renderExtra() {
   if (!S) { $("extra").innerHTML = ""; return; }
   const F = S.F, T = S.T, f = v => v == null ? "—" : v.toLocaleString("ko-KR", { maximumFractionDigits: 2 });
   const sec = [];
-  if (D) sec.push(["찬반 토론", `<div class="case pro"><h4>상승 논리의 약점</h4>${esc(D.bull_rebuttal)}</div><div class="case con"><h4>하락 시나리오</h4>${esc(D.bear_scenario)}</div>
+  if (D && !D.v) sec.push(["찬반 토론", `<div class="case pro"><h4>상승 논리의 약점</h4>${esc(D.bull_rebuttal)}</div><div class="case con"><h4>하락 시나리오</h4>${esc(D.bear_scenario)}</div>
     <dl class="kv"><dt>매수 실행 조건</dt><dd>${esc(D.entry_trigger)}</dd><dt>계획 폐기 조건</dt><dd>${esc(D.invalidation)}</dd><dt>확인할 일정</dt><dd>${esc(D.watch)}</dd></dl>`]);
   if (V) sec.push(["점수 계산", `<table><tbody>${AG.map(a => { const sc = R.scores[a.id]?.score ?? 50; return a.warnOnly ? `<tr><td>${a.n}</td><td class="r">${sc}점 · 경고 전용</td><td class="r">—</td></tr>` : `<tr><td>${a.n}</td><td class="r">${sc}점 × ${a.w}%</td><td class="r">${(sc * a.w / 100).toFixed(1)}</td></tr>`; }).join("")}
     <tr class="pick"><td>합계</td><td></td><td class="r">${V.raw}${V.raw !== V.score ? ` → ${V.score} (${V.veto.length ? "거부권" : V.market ? "시장 국면 상한" : "돌파 전 상한"})` : ""}</td></tr></tbody></table>`]);
@@ -738,19 +738,142 @@ function renderMarketCard() {
     else if (v >= 25) fear = `<div class="mline" style="opacity:.85;margin-top:4px">VIX ${fmt(v)} · 공포 구간(30)에 가까워요. 30을 넘으면 미국 지수 ETF 분할 매수 신호가 떠요.</div>`;
     if (fear) el.insertAdjacentHTML("beforeend", fear); }
 }
-const renderAll = () => { renderHero(); renderMarketCard(); renderWeek(); paint(); renderExtra(); document.dispatchEvent(new Event("aic:render")); };
+// ── 트레이딩 플로어: 진행 단계 + 토론 + 리스크팀 ─────────────────────
+const STEPS = [["data", "애널리스트팀", "📊"], ["committee", "위원회 7인", "🧑‍⚖️"], ["sent", "센티먼트", "💬"], ["research", "Bull vs Bear", "🐂"], ["trader", "트레이더", "🧑‍💼"], ["risk", "리스크팀", "🛡️"], ["done", "최종 결정", "✅"]];
+function renderFloor() {
+  const el = $("floor"); if (!el) return;
+  if (!R.stage && !R.D?.v) { el.style.display = "none"; return; } // 예전 버전 기록은 아래 "찬반 토론"으로 표시
+  el.style.display = "block";
+  const D = R.D, V = R.verdict;
+  let cur = R.stage ? STEPS.findIndex(x => x[0] === R.stage) : 6; if (D) cur = 6;
+  const ecoDesk = cfg.mode !== "full" && R.stage === "sent";
+  const stOf = (k, i) => {
+    if (R.stage === "done" && !D && i >= 2 && i <= 5) return "skip";
+    if (cur === 6) return V ? "ok" : "";
+    if (i < cur) return "ok";
+    if (i === cur || (ecoDesk && i < 6) || (R.stage === "trader" && k === "risk")) return "run";
+    return "";
+  };
+  const strip = `<div class="fl-steps">${STEPS.map(([k, n, ic], i) => `<div class="fl-s ${stOf(k, i)}"><span>${ic}</span><b>${n}</b></div>`).join('<i class="fl-a">›</i>')}</div>`;
+  let body = "";
+  if (D?.v) {
+    const s = D.sentiment;
+    const mood = s ? `<div class="fl-sent"><div class="fl-h">💬 센티먼트 애널리스트 <span class="fl-tag ${s.mood === "낙관" ? "up" : s.mood === "비관" ? "dn" : ""}">${esc(s.mood || "중립")}</span>${s.heat ? `<span class="fl-tag ${s.heat === "과열" ? "dn" : ""}">${esc(s.heat)}</span>` : ""}</div>
+      <div>${esc(s.summary || "")}</div>${(s.points || []).length ? `<ul>${s.points.slice(0, 3).map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>` : "";
+    const rounds = (D.rounds || []).map((r, i) => `<div class="fl-b ${r.side}"><div class="fl-who">${r.side === "bull" ? "🐂 Bull" : "🐻 Bear"} <small>${i < 2 ? "주장" : "재반박"}</small></div><div class="fl-t">${esc(r.text)}</div></div>`).join("");
+    const j = D.judge || {}, win = { bull: ["Bull 우세", "up"], bear: ["Bear 우세", "dn"], even: ["팽팽", ""] }[j.winner] || ["팽팽", ""];
+    const T = D.trader || {};
+    const sz = v => v == null ? "—" : v.toFixed(1) + "%";
+    const risk = Object.entries(RISK).map(([k, [n, ic]]) => { const x = D.risk?.[k] || {}, pick = D.final?.pick === k;
+      return `<div class="fl-r ${pick ? "pick" : ""}"><div class="fl-who">${ic} ${n}${pick ? ' <span class="fl-tag up">채택</span>' : ""}</div><div class="fl-t">${esc(x.view || "")}</div><div class="fl-sz">비중 <b>${sz(x.size)}</b> <small>권장의 ${Math.round((x.ratio || 0) * 100)}%</small></div></div>`; }).join("");
+    const fin = D.final || {}, buy = V?.band[1] === "buy";
+    body = `${mood}
+      <div class="fl-h" style="margin-top:14px">🐂🐻 리서치팀 토론</div><div class="fl-deb">${rounds || '<div class="fl-t" style="opacity:.7">토론 기록을 받지 못했어요</div>'}</div>
+      <div class="fl-judge"><b>🧑‍⚖️ 리서치 매니저</b> <span class="fl-tag ${win[1]}">${win[0]}</span> ${esc(j.why || "")}</div>
+      <div class="fl-h" style="margin-top:14px">🧑‍💼 트레이더 · <span class="fl-act">${esc(T.action || "")}</span></div>
+      <dl class="fl-kv"><dt>실행 조건</dt><dd>${esc(T.entry_trigger || "—")}</dd><dt>폐기 조건</dt><dd>${esc(T.invalidation || "—")}</dd><dt>확인할 것</dt><dd>${esc(T.watch || "—")}</dd></dl>
+      <div class="fl-h" style="margin-top:14px">🛡️ 리스크팀</div><div class="fl-risk">${risk}</div>
+      <div class="fl-pm"><b>👔 포트폴리오 매니저</b> · ${buy ? `${esc(RISK[fin.pick]?.[0] || "")} 채택 → 계좌의 <b>${sz(fin.size)}</b>` : `지금은 <b>0%</b>${fin.wait ? ` · 조건 충족 시 최대 ${sz(fin.wait)}` : ""}`}<div style="opacity:.8;margin-top:2px">${esc(D.pm?.why || "")}</div></div>
+      ${D.sources?.length ? `<details class="evd" style="margin-top:8px"><summary>센티먼트 출처 ${Math.min(D.sources.length, 8)}개</summary>${D.sources.slice(0, 8).map(x => `<div><a href="${esc(x.uri)}" target="_blank" rel="noopener">${esc(x.title || "링크")}</a></div>`).join("")}</details>` : ""}
+      <div class="fl-note">점수·판정·최대 비중은 코드가 정하고, 토론은 근거와 실행 조건만 더해요. 비중 = 코드 권장 비중 × 리스크팀 비율.</div>`;
+  } else if (R.deskErr) body = `<div class="fl-t" style="opacity:.8">${esc(R.deskErr)}</div>`;
+  else if (R.stage && R.stage !== "done") body = `<div class="fl-t" style="opacity:.7"><span class="dots"></span> · 위원회 채점이 끝나면 리서치팀이 토론을 시작해요</div>`;
+  el.innerHTML = `<div class="bh"><span>트레이딩 데스크</span><span>논문 TradingAgents 구조</span></div><div class="fl-in">${strip}${body}</div>`;
+}
+const renderAll = () => { renderHero(); renderMarketCard(); renderWeek(); paint(); renderFloor(); renderExtra(); document.dispatchEvent(new Event("aic:render")); };
 
-// ── 5. 찬반 토론 ──────────────────────────────────────────
-async function runDebate(tk, S, M, P) {
+// ── 5. 리서치팀 토론 → 트레이더 → 리스크팀 (TradingAgents 논문 구조) ─────────
+// 센티먼트 애널리스트 → Bull/Bear 리서처 4라운드 → 리서치 매니저 → 트레이더 → 리스크팀(공격·중립·보수) → 포트폴리오 매니저
+// 원칙 유지: 점수·판정·최대 비중은 코드가 정하고, AI 토론은 근거·실행 조건·비중 비율(0~1)만 낸다.
+// 절약 모드: 1회 호출(검색 포함) · 정밀 모드: 4회 호출(각 발언이 앞사람 발언을 실제로 읽고 반박)
+const RISK = { aggressive: ["공격형", "🔥"], neutral: ["중립형", "⚖️"], conservative: ["보수형", "🛡️"] };
+function deskBlock(tk, S, M, P) {
   const lines = AG.map(a => { const r = R.agents?.[a.id] || {}, s = R.scores[a.id]; return `- ${a.n}(${a.role}, 가중치 ${a.w}%): ${s.score}점 ${SIG[s.sig][0]} / ${r.headline || ""} / 찬성: ${(r.pros || []).join("; ")} / 반대: ${(r.cons || []).join("; ")}`; }).join("\n");
-  return (await gemini(`너는 AI 투자위원회 의장이다. 스윙 투자(수일~수개월) 관점의 최종 심사. 한국어.
-${ctxBlock(tk, S, M, P)}
-위원 점수와 의견:
+  const F = S.F, mk = isKR(F) ? "kr" : "us";
+  const news = (F.news || []).slice(0, 6).map(n => typeof n === "string" ? `- ${n}` : `- ${n.date || ""} [${n.effect || ""}] ${n.title || ""} (${n.why || ""})`).join("\n") || "- 확인된 뉴스 없음";
+  const an = F.analyst ? `${F.analyst.rating || "—"}, 평균 목표가 ${F.analyst.target ?? "—"}, 최근 3개월 ${F.analyst.trend || "—"}` : "자료 없음";
+  const mnews = (M?.news || []).filter(n => n.market === mk).slice(0, 4).map(n => `- ${n.side === "up" ? "▲" : "▼"} ${n.title}`).join("\n");
+  const V = R.verdict;
+  return `${ctxBlock(tk, S, M, P)}
+[애널리스트팀 보고]
+위원회 7인 채점:
 ${lines}
-코드가 계산한 최종 점수: ${R.verdict.score}점 (${R.verdict.band[0]})${R.verdict.veto.length ? `, 거부권: ${R.verdict.veto.join(", ")}` : ""}
-지시: 점수와 판정은 바꾸지 말고, 가장 강한 상승 논리를 반박하고, 구체적인 하락 시나리오를 제시하라. 모두 짧게.
-JSON 하나만:
-{"verdict":"최종 결론 한 문장(50자 이내)","bull_rebuttal":"상승 논리의 약점 한 줄(40자)","bear_scenario":"하락 시나리오 한 줄(40자)","entry_trigger":"매수 실행 조건(20자)","invalidation":"계획 폐기 조건(20자)","watch":"확인할 일정·지표(20자)"}`, { label: "찬반 토론" })).data;
+종목 뉴스(최근 30일):
+${news}
+증권사 컨센서스: ${an}
+${mnews ? `시장 뉴스:\n${mnews}` : ""}
+[코드가 확정한 결과 — 바꿀 수 없음]
+최종 점수 ${V.score}점 · 판정 "${V.band[0]}"${V.veto.length ? ` · 거부권: ${V.veto.join(", ")}` : ""}${V.setup ? ` · 대기 사유: ${V.setup}` : ""}${V.market ? ` · 시장: ${V.market}` : ""}
+코드 권장 비중(최대치): ${P?.size != null ? P.size.toFixed(1) + "%" : "계산 불가"}${V.half ? " (시장 약세로 절반 적용 대상)" : ""}`;
+}
+const SENT_SPEC = `"sentiment":{"mood":"낙관|중립|비관","heat":"과열|보통|무관심","summary":"개인투자자·커뮤니티 분위기 한 줄(40자)","points":["눈에 띄는 반응 1(30자)","반응 2(30자)"]}`;
+const SENT_TASK = `센티먼트 애널리스트: 구글 검색으로 최근 2주 이 종목에 대한 개인투자자·커뮤니티 반응을 확인하라(한국 종목은 네이버 종목토론방·각종 투자 커뮤니티·유튜브, 미국 종목은 Reddit·StockTwits·X). 과열(모두가 확신, 추격 매수 글 급증)인지, 무관심인지, 공포인지 판단. 못 찾으면 mood "중립", summary에 "커뮤니티 반응 자료 부족".`;
+const DEBATE_RULES = `토론 규칙:
+- Bull은 매수 논리, Bear는 매도·관망 논리를 맡는다. 각 발언은 90자 이내, 숫자(가격·%·배수·날짜)를 최소 1개 넣는다.
+- 두 번째 발언부터는 반드시 직전 상대 발언의 특정 숫자나 논리를 짚어 반박한다("~라고 했지만 ~").
+- 위 데이터에 없는 숫자를 지어내지 말 것. 서로 맞춰주지 말고 끝까지 자기 입장을 지킬 것.`;
+const DESK_TAIL = `리서치 매니저: 토론을 듣고 어느 쪽 논리가 데이터로 더 잘 뒷받침됐는지 판정(winner: bull|bear|even).
+트레이더: 코드 판정에 맞춰 실행 계획을 낸다. 판정이 "매수 검토"가 아니면 action에 "매수"를 쓰지 말고 대기·관망 계열만 쓴다. 매수 실행 조건과 계획 폐기 조건은 가격·지표로 구체적으로.
+리스크팀 3인: 같은 계획을 공격형·중립형·보수형 관점에서 각각 평가하고, 코드 권장 비중 대비 몇 배로 들어갈지 ratio(0~1, 0.25 단위)를 낸다. 공격형 ≥ 중립형 ≥ 보수형. 판정이 "매수 검토"가 아니면 모두 0.
+포트폴리오 매니저: 셋 중 하나를 고르고 이유를 쓴다.`;
+const DESK_OUT = `"judge":{"winner":"bull|bear|even","why":"판정 이유(50자)"},"trader":{"action":"매수|분할 매수|눌림 대기|돌파 대기|관망|매수 안 함 중 하나","entry_trigger":"매수 실행 조건(30자)","invalidation":"계획 폐기 조건(30자)","watch":"확인할 일정·지표(30자)"},"risk":{"aggressive":{"view":"공격형 의견(45자)","ratio":숫자},"neutral":{"view":"중립형 의견(45자)","ratio":숫자},"conservative":{"view":"보수형 의견(45자)","ratio":숫자}},"pm":{"pick":"aggressive|neutral|conservative","why":"선택 이유(40자)"},"verdict":"최종 결론 한 문장(50자)"`;
+const turn = (side, text) => ({ side, text: String(text || "").trim() });
+async function runDebate(tk, S, M, P, onStage = () => {}) {
+  const ctx = deskBlock(tk, S, M, P), head = `너는 AI 증권사 리서치·트레이딩 데스크다. 스윙 투자(수일~수개월) 관점. 한국어. 각 역할은 공개된 일반적 직무를 흉내 낸 AI 분석이다.\n${ctx}\n`;
+  let D;
+  if (cfg.mode === "full") {
+    onStage("sent");
+    let sent = null, src = [];
+    try { const r = await gemini(`${head}\n${SENT_TASK}\n설명 없이 JSON 하나만: {${SENT_SPEC}}`, { search: true, label: "센티먼트 애널리스트" }); sent = r.data.sentiment || r.data; src = r.sources || []; }
+    catch (e) { if (/한도를 다 썼/.test(e.message)) throw e; }
+    const sLine = sent ? `센티먼트 애널리스트 보고: ${sent.mood}/${sent.heat} · ${sent.summary} · ${(sent.points || []).join("; ")}` : "";
+    onStage("research");
+    const b1 = (await gemini(`${head}${sLine}\n너는 Bull 리서처다. 위 보고서들을 근거로 지금 이 종목을 사야 하는 가장 강한 논리를 펼쳐라. 90자 이내, 숫자 1개 이상, 데이터에 없는 숫자 금지.\nJSON 하나만: {"text":"발언"}`, { label: "Bull 리서처" })).data.text;
+    const r1 = (await gemini(`${head}${sLine}\nBull 리서처 발언: "${b1}"\n너는 Bear 리서처다. Bull 발언의 특정 숫자·논리를 짚어 반박하고, 구체적인 하락 시나리오를 제시하라. 90자 이내, 데이터에 없는 숫자 금지.\nJSON 하나만: {"text":"발언"}`, { label: "Bear 리서처" })).data.text;
+    onStage("trader");
+    const rest = (await gemini(`${head}${sLine}
+토론 기록:
+Bull: ${b1}
+Bear: ${r1}
+${DEBATE_RULES}
+먼저 Bull이 Bear의 반박에 재반박하고(bull2), Bear가 마지막으로 재반박한다(bear2). 이어서:
+${DESK_TAIL}
+JSON 하나만: {"bull2":"발언","bear2":"발언",${DESK_OUT}}`, { label: "트레이더 · 리스크팀" })).data;
+    D = { ...rest, sentiment: sent, sources: src, rounds: [turn("bull", b1), turn("bear", r1), turn("bull", rest.bull2), turn("bear", rest.bear2)] };
+  } else {
+    onStage("sent");
+    const r = await gemini(`${head}
+아래 역할을 순서대로 수행하라. 앞 역할의 결과를 다음 역할이 읽고 반응한다.
+1) ${SENT_TASK}
+2) Bull 리서처와 Bear 리서처가 번갈아 4번 발언한다(bull → bear → bull → bear).
+${DEBATE_RULES}
+3) ${DESK_TAIL}
+설명 없이 JSON 하나만: {${SENT_SPEC},"rounds":[{"side":"bull","text":"발언"},{"side":"bear","text":"발언"},{"side":"bull","text":"발언"},{"side":"bear","text":"발언"}],${DESK_OUT}}`, { search: true, label: "리서치팀 토론" });
+    D = { ...r.data, sources: r.sources || [] };
+    D.rounds = (Array.isArray(D.rounds) ? D.rounds : []).filter(x => x && x.text).map(x => turn(x.side === "bear" ? "bear" : "bull", x.text));
+  }
+  return deskGuard(D, P);
+}
+// AI 출력이 코드 판정을 넘지 못하게 막음: 매수 검토가 아니면 매수 금지·비중 0, 시장 약세 예외면 최대 절반
+function deskGuard(D, P) {
+  const V = R.verdict, buy = V.band[1] === "buy", cap = V.half ? 0.5 : 1;
+  D.trader = D.trader || {};
+  if (!buy && /매수/.test(D.trader.action || "") && !/안 함|금지/.test(D.trader.action)) D.trader.action = V.band[1] === "watch" ? (V.setup && /돌파/.test(V.setup) ? "돌파 대기" : "관망") : "매수 안 함";
+  if (!D.trader.action) D.trader.action = buy ? "매수" : V.band[1] === "watch" ? "관망" : "매수 안 함";
+  D.risk = D.risk || {};
+  let prev = 1;
+  for (const k of Object.keys(RISK)) {
+    const x = D.risk[k] = D.risk[k] || {};
+    let q = num(x.ratio); q = q == null ? (k === "aggressive" ? 1 : k === "neutral" ? 0.5 : 0.25) : clamp(Math.round(q * 4) / 4, 0, 1);
+    q = Math.min(q, prev, cap); prev = q; // 공격 ≥ 중립 ≥ 보수
+    if (!buy) q = 0;
+    x.ratio = q; x.size = P?.size != null ? r2(P.size * q) : null;
+  }
+  D.pm = D.pm || {}; if (!RISK[D.pm.pick]) D.pm.pick = "neutral";
+  D.final = { pick: D.pm.pick, ratio: D.risk[D.pm.pick].ratio, size: D.risk[D.pm.pick].size, wait: !buy && P?.size != null ? r2(P.size * cap) : null };
+  if (!["bull", "bear", "even"].includes(D.judge?.winner)) D.judge = { winner: "even", why: D.judge?.why || "" };
+  D.v = 2;
+  return D;
 }
 
 // ── 전체 흐름 ────────────────────────────────────────────
@@ -764,7 +887,7 @@ async function convene(tk, force, mkt) {
   let lock = null; try { lock = await navigator.wakeLock?.request("screen"); } catch (e) {} resetUI();
   R = { tk, mkt, at: new Date().toISOString(), agents: {}, scores: {}, state: {} }; renderAll();
   try {
-    setStatus("1/5 · 장 흐름 확인 중…");
+    R.stage = "data"; setStatus("1/5 · 장 흐름 확인 중…");
     let M = null; try { M = await getMarket(); } catch (e) { if (e.status === 404) throw e; if (/한도를 다 썼/.test(e.message)) throw e; }
     R.M = M; renderMarketCard();
     try { setStatus("1/5 · 이번 주 일정 확인 중…"); R.W = await getWeekly(); renderWeek(); } catch (e) { if (/한도를 다 썼/.test(e.message)) throw e; }
@@ -781,6 +904,7 @@ async function convene(tk, force, mkt) {
     R.S = S;
     const P = makePlan(S.F, S.T); R.P = P; renderAll();
 
+    R.stage = "committee"; renderFloor();
     setStatus(cfg.mode === "full" ? "3/5 · 위원별 독립 분석 중…" : "3/5 · 7인 위원 독립 분석 중…");
     const onEach = (id, st, i, res) => {
       R.state[id] = st;
@@ -799,13 +923,15 @@ async function convene(tk, force, mkt) {
     setStatus("4/5 · 가중 점수 · 거부권 계산 중…");
     R.verdict = finalVerdict(R.scores, S, M, P, R.agents.ptj); renderAll();
 
-    setStatus("5/5 · 찬반 토론 · 최종 심사 중…");
-    try { R.D = await runDebate(tk, S, M, P); } catch (e) {}
+    const stageMsg = { sent: "5/5 · 센티먼트 애널리스트 · 커뮤니티 반응 확인 중…", research: "5/5 · Bull vs Bear 리서치팀 토론 중…", trader: "5/5 · 트레이더 · 리스크팀 심사 중…" };
+    const onStage = st => { R.stage = st; setStatus(cfg.mode === "full" ? stageMsg[st] : "5/5 · 리서치팀 토론 → 트레이더 → 리스크팀 심사 중…"); renderFloor(); };
+    try { R.D = await runDebate(tk, S, M, P, onStage); } catch (e) { R.deskErr = /한도를 다 썼/.test(e.message) ? "오늘 무료 한도를 다 써서 토론을 못 했어요" : "토론 단계 응답 오류 · 점수와 판정은 그대로예요"; }
+    R.stage = "done";
     renderAll();
     setStatus(`완료 · ${new Date().toLocaleString("ko-KR")}`);
     saveHistory();
   } catch (e) {
-    setStatus("");
+    setStatus(""); if (R.stage !== "done") { R.stage = null; renderFloor(); }
     showErr(e.status === 400 && /API key/i.test(e.message) ? "API 키가 올바르지 않아요. 설정에서 다시 확인해 주세요." :
       e.status === 403 ? "이 키로는 해당 모델을 쓸 수 없어요. 설정에서 다른 모델을 골라 주세요." : `오류: ${e.message}`);
   } finally { busy = false; $("go").disabled = false; try { lock?.release(); } catch (e) {} }
