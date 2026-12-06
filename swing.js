@@ -42,6 +42,7 @@ function spark(sp, grade) {
     <text x="${W - 2}" y="${Math.max(10, y(sp.pivot) - 3).toFixed(1)}" text-anchor="end" font-size="10" fill="#b07a00">매수점</text></svg>`;
 }
 
+// C 분기 이익 · A 연간 이익 · N 신고가 근처 · S 돌파 거래량 · L 주도주(상대강도) · I 기관 매수 · M 시장 상승장
 const LET = [["C", "분기 이익"], ["A", "연간 이익"], ["N", "신고가"], ["S", "거래량"], ["L", "주도주"], ["I", "기관"], ["M", "시장"]];
 function card(x, i, m) {
   const cu = x.cup, f = x.fund, good = x.verdict.startsWith("매수 후보");
@@ -56,6 +57,8 @@ function card(x, i, m) {
     <div class="grid"><div>${x.grade === 4 ? "예상 매수점" : "매수점(피벗)"}<b>${money(x.pivot, m)}</b></div><div>현재가<b>${money(x.price, m)}</b></div>
       <div>손절 −7%<b style="color:#d9472f">${money(x.stop, m)}</b></div><div>매도: 50일선 종가 이탈<b style="color:#33433e">${x.sma50 ? money(x.sma50, m) : "—"}${x.sma50 && x.sma50 > x.stop ? "" : x.sma50 ? ' <small style="font-size:11px;color:#5b6b66">(손절선 아래)</small>' : ""}</b></div></div>
     <div class="cls">${chk}<small>CAN SLIM</small></div>
+    ${(() => { const NM = { C: `분기 이익 ${sg(f.c_eps)}(+20% 필요)`, A: "연간 이익 감소", N: "52주 고점과 거리", S: "돌파 거래량 부족", L: `상대강도 ${x.rs}(70 필요)`, I: "기관·외국인 매도", M: "시장 약세" };
+      const bad = LET.filter(([k]) => x.chk[k] === false).map(([k]) => `${k} ${NM[k]}`); return bad.length ? `<div class="ln" style="font-size:12.5px;color:#b3321b">✕ ${esc(bad.join(" · "))}</div>` : ""; })()}
     <div class="ln" style="font-size:12.5px;color:#33433e">컵 −${cu.depth}% · ${cu.weeks}주 · ${cu.hdays ? `손잡이 ${cu.hdays}일 −${cu.hdepth}%` : "손잡이 없음"}${cu.hvol != null ? ` · 손잡이 거래량 ${cu.hvol}배` : ""}${cu.vr != null ? ` · 돌파 거래량 ${cu.vr}배` : ""}</div>
     <div class="ln" style="font-size:12.5px;color:#33433e">분기 ${esc(f.c_basis || "EPS")} ${sg(f.c_eps)}${f.c_rev != null ? ` · 매출 ${sg(f.c_rev)}` : ""} · 연간 EPS ${aeps.length ? aeps.map(sg).join("→") : "?"} · 상대강도 ${x.rs}${f.roe != null ? ` · ROE ${f.roe}%` : ""}${x.flow20 != null ? ` · 기관·외국인 ${x.flow20 > 0 ? "순매수" : "순매도"}` : ""}</div>
     ${x.earn_days != null && x.earn_days >= 0 && x.earn_days <= 14 ? `<div class="ln" style="color:#8a2412;font-size:12.5px">⚠ 실적 발표 D-${x.earn_days} · 발표 전 돌파는 갭 위험</div>` : ""}

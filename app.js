@@ -790,8 +790,9 @@ function renderFloor() {
       <div class="fl-judge"><b>🧑‍⚖️ 리서치 매니저</b> <span class="fl-tag ${win[1]}">${win[0]}</span> ${esc(j.why || "")}</div>
       <div class="fl-h" style="margin-top:14px">🧑‍💼 트레이더 · <span class="fl-act">${esc(T.action || "")}</span></div>
       <dl class="fl-kv"><dt>실행 조건</dt><dd>${esc(T.entry_trigger || "—")}</dd><dt>폐기 조건</dt><dd>${esc(T.invalidation || "—")}</dd><dt>확인할 것</dt><dd>${esc(T.watch || "—")}</dd></dl>
-      <div class="fl-h" style="margin-top:14px">🛡️ 리스크팀</div><div class="fl-risk">${risk}</div>
-      <div class="fl-pm"><b>👔 포트폴리오 매니저</b> · ${buy ? `${esc(RISK[fin.pick]?.[0] || "")} 채택 → 계좌의 <b>${sz(fin.size)}</b>` : `지금은 <b>0%</b>${fin.wait ? ` · 조건 충족 시 최대 ${sz(fin.wait)}` : ""}`}<div style="opacity:.8;margin-top:2px">${esc(D.pm?.why || "")}</div></div>
+      ${buy ? `<div class="fl-h" style="margin-top:14px">🛡️ 리스크팀</div><div class="fl-risk">${risk}</div>
+      <div class="fl-pm"><b>👔 포트폴리오 매니저</b> · ${esc(RISK[fin.pick]?.[0] || "")} 채택 → 계좌의 <b>${sz(fin.size)}</b><div style="opacity:.8;margin-top:2px">${esc(D.pm?.why || "")}</div></div>`
+      : `<div class="fl-pm" style="margin-top:14px"><b>🛡️ 비중</b> · 매수 검토가 아니라 지금은 <b>0%</b>${fin.wait ? ` · 조건 충족 시 최대 ${sz(fin.wait)}` : ""}</div>`}
       ${D.sources?.length ? `<details class="evd" style="margin-top:8px"><summary>센티먼트 출처 ${Math.min(D.sources.length, 8)}개</summary>${D.sources.slice(0, 8).map(x => `<div><a href="${esc(x.uri)}" target="_blank" rel="noopener">${esc(x.title || "링크")}</a></div>`).join("")}</details>` : ""}
       <div class="fl-note">점수·판정·최대 비중은 코드가 정하고, 토론은 근거와 실행 조건만 더해요. 비중 = 코드 권장 비중 × 리스크팀 비율.</div>`;
   } else if (R.deskErr) body = `<div class="fl-t" style="opacity:.8">${esc(R.deskErr)}</div>`;
@@ -833,7 +834,7 @@ const DEBATE_RULES = `토론 규칙:
 const DESK_TAIL = `리서치 매니저: 토론을 듣고 어느 쪽 논리가 데이터로 더 잘 뒷받침됐는지 판정(winner: bull|bear|even).
 트레이더: 코드 판정에 맞춰 실행 계획을 낸다. 판정이 "매수 검토"가 아니면 action에 "매수"를 쓰지 말고 대기·관망 계열만 쓴다. 매수 실행 조건과 계획 폐기 조건은 가격·지표로 구체적으로.
 리스크팀 3인: 같은 계획을 공격형·중립형·보수형 관점에서 각각 평가하고, 코드 권장 비중 대비 몇 배로 들어갈지 ratio(0~1, 0.25 단위)를 낸다. 공격형 ≥ 중립형 ≥ 보수형. 판정이 "매수 검토"가 아니면 모두 0.
-포트폴리오 매니저: 셋 중 하나를 고르고 이유를 쓴다.`;
+포트폴리오 매니저: 셋 중 하나를 고르고 이유를 쓴다(최종 선택은 코드가 시장·점수로 다시 정한다).`;
 const DESK_OUT = `"judge":{"winner":"bull|bear|even","why":"판정 이유(50자)"},"trader":{"action":"매수|분할 매수|눌림 대기|돌파 대기|관망|매수 안 함 중 하나","entry_trigger":"매수 실행 조건(30자)","invalidation":"계획 폐기 조건(30자)","watch":"확인할 일정·지표(30자)"},"risk":{"aggressive":{"view":"공격형 의견(45자)","ratio":숫자},"neutral":{"view":"중립형 의견(45자)","ratio":숫자},"conservative":{"view":"보수형 의견(45자)","ratio":숫자}},"pm":{"pick":"aggressive|neutral|conservative","why":"선택 이유(40자)"},"verdict":"최종 결론 한 문장(50자)"`;
 const turn = (side, text) => ({ side, text: String(text || "").trim() });
 async function runDebate(tk, S, M, P, onStage = () => {}) {
@@ -887,7 +888,10 @@ function deskGuard(D, P) {
     if (!buy) q = 0;
     x.ratio = q; x.size = P?.size != null ? r2(P.size * q) : null;
   }
-  D.pm = D.pm || {}; if (!RISK[D.pm.pick]) D.pm.pick = "neutral";
+  // 어느 성향을 쓸지는 코드가 정함: 시장 약세(정배열 예외로 매수) → 보수형, 90점 이상 → 공격형, 나머지 → 중립형
+  D.pm = D.pm || {};
+  D.pm.pick = !buy ? "conservative" : V.half ? "conservative" : V.score >= 90 ? "aggressive" : "neutral";
+  if (buy) D.pm.why = V.half ? "시장이 약해서 보수형 (정배열 예외 매수)" : V.score >= 90 ? `점수 ${V.score}점 · 상승장이라 공격형` : `점수 ${V.score}점 · 상승장이라 중립형`;
   D.final = { pick: D.pm.pick, ratio: D.risk[D.pm.pick].ratio, size: D.risk[D.pm.pick].size, wait: !buy && P?.size != null ? r2(P.size * cap) : null };
   if (!["bull", "bear", "even"].includes(D.judge?.winner)) D.judge = { winner: "even", why: D.judge?.why || "" };
   D.v = 2;
