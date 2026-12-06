@@ -132,6 +132,18 @@ def download(tickers):
     return rows
 
 
+def download_long(tickers, period="5y"):
+    rows = {}
+    df = yf.download(tickers, period=period, interval="1d", group_by="ticker", auto_adjust=True, progress=False, threads=True)
+    for t in tickers:
+        try:
+            d = (df[t] if len(tickers) > 1 else df).dropna(subset=["Close"])
+            rows[t] = [(ix.strftime("%Y-%m-%d"), float(r.Open), float(r.High), float(r.Low), float(r.Close), float(r.Volume or 0)) for ix, r in d.iterrows()]
+        except Exception:
+            pass
+    return rows
+
+
 def drop_live_bar(data, mkt):
     """장이 아직 열려 있으면 오늘 봉(미완성)을 버림 — 종가 기준으로만 계산"""
     from zoneinfo import ZoneInfo

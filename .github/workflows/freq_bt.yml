@@ -1,0 +1,17 @@
+name: 시총20 신호 빈도
+on:
+  push:
+    paths: ["scripts/freq_bt.py"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install yfinance lxml requests pandas && python scripts/freq_bt.py
+      - run: |
+          git config user.name "backtest-bot"; git config user.email "backtest-bot@users.noreply.github.com"
+          git add freq_bt.json; git diff --cached --quiet || (git commit -m "시총20 신호 빈도 결과" && git pull --rebase -q && git push)
