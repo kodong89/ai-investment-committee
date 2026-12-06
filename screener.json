@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T11:29:18Z",
+ "updated": "2026-12-06T11:33:48Z",
  "kind": "cup",
  "markets": {
   "us": {
@@ -973,6 +973,7 @@
       "after": null
      },
      "rs": 82,
+     "ribbon": true,
      "fund": {
       "c_eps": 9.0,
       "c_basis": "EPS",
@@ -1113,6 +1114,7 @@
       "after": null
      },
      "rs": 91,
+     "ribbon": true,
      "fund": {
       "c_eps": -56.5,
       "c_basis": "EPS",
@@ -1236,6 +1238,7 @@
       "after": null
      },
      "rs": 68,
+     "ribbon": true,
      "fund": {
       "c_eps": 102.6,
       "c_basis": "EPS",
@@ -1360,6 +1363,7 @@
       "after": null
      },
      "rs": 77,
+     "ribbon": true,
      "fund": {
       "c_eps": -17.7,
       "c_basis": "EPS",
@@ -1483,6 +1487,7 @@
       "after": null
      },
      "rs": 68,
+     "ribbon": true,
      "fund": {
       "c_eps": -59.1,
       "c_basis": "EPS",
@@ -1614,6 +1619,7 @@
       "after": null
      },
      "rs": 59,
+     "ribbon": true,
      "fund": {
       "c_eps": 2.0,
       "c_basis": "EPS",
@@ -1661,7 +1667,7 @@
        168.0311,
        168.1294,
        158.3527,
-       167.6676,
+       167.6675,
        165.2209,
        168.4831,
        172.2562,
@@ -1678,7 +1684,7 @@
        157.0164,
        156.2991,
        154.1561,
-       151.3082,
+       151.3081,
        156.9843,
        160.119,
        155.7284,
@@ -1687,7 +1693,7 @@
        164.1932,
        157.3008,
        155.412,
-       158.6259,
+       158.6258,
        155.9262,
        161.2167,
        172.8756,
@@ -1755,6 +1761,7 @@
       "after": null
      },
      "rs": 78,
+     "ribbon": true,
      "fund": {
       "c_eps": 14.0,
       "c_basis": "EPS",
@@ -1803,15 +1810,15 @@
        503.8878,
        508.4226,
        499.5493,
-       497.1739,
+       497.174,
        510.3564,
        518.5721,
-       513.1538,
+       513.1539,
        521.3499,
        510.2987,
        512.8181,
        523.7651,
-       533.8427,
+       533.8426,
        525.9288,
        497.6228,
        501.308,
@@ -1823,7 +1830,7 @@
        561.7634,
        574.3306,
        575.7434,
-       570.6651,
+       570.6652,
        595.9182,
        590.8301,
        599.8801,
@@ -1887,6 +1894,7 @@
       "after": null
      },
      "rs": 63,
+     "ribbon": true,
      "fund": {
       "c_eps": -19.5,
       "c_basis": "EPS",
@@ -2034,6 +2042,7 @@
       "after": null
      },
      "rs": 41,
+     "ribbon": true,
      "fund": {
       "c_eps": -2.8,
       "c_basis": "EPS",
@@ -2157,6 +2166,7 @@
       "after": null
      },
      "rs": 84,
+     "ribbon": true,
      "fund": {
       "c_eps": 15.5,
       "c_basis": "EPS",
@@ -2308,6 +2318,7 @@
       "after": null
      },
      "rs": 70,
+     "ribbon": false,
      "fund": {
       "c_eps": 59.2,
       "c_basis": "EPS",
@@ -2433,6 +2444,7 @@
       "after": null
      },
      "rs": 81,
+     "ribbon": true,
      "fund": {
       "c_eps": 3.8,
       "c_basis": "EPS",
@@ -2589,6 +2601,7 @@
       "after": null
      },
      "rs": 74,
+     "ribbon": true,
      "fund": {
       "c_eps": 112.5,
       "c_basis": "EPS",
@@ -2730,6 +2743,7 @@
       "after": null
      },
      "rs": 73,
+     "ribbon": true,
      "fund": {
       "c_eps": 40.1,
       "c_basis": "EPS",
@@ -2855,6 +2869,7 @@
       "after": null
      },
      "rs": 56,
+     "ribbon": true,
      "fund": {
       "c_eps": 34.7,
       "c_basis": "EPS",
@@ -2971,6 +2986,7 @@
       "after": null
      },
      "rs": 59,
+     "ribbon": true,
      "fund": {
       "c_eps": -7.6,
       "c_basis": "EPS",
@@ -3129,6 +3145,7 @@
       "after": null
      },
      "rs": 49,
+     "ribbon": false,
      "fund": {
       "c_eps": 17.2,
       "c_basis": "EPS",
@@ -3637,7 +3654,7 @@
       "cci": 31,
       "stop": null,
       "stop_why": null,
-      "res": 190874.44,
+      "res": 190874.46,
       "rr": null
      },
      "r3": -23.3,
@@ -4188,6 +4205,7 @@
       "after": null
      },
      "rs": 88,
+     "ribbon": true,
      "fund": {
       "c_eps": 2.5,
       "c_basis": "EPS",
@@ -4346,6 +4364,7 @@
       "after": null
      },
      "rs": 88,
+     "ribbon": true,
      "fund": {
       "c_eps": -51.7,
       "c_basis": "EPS",
@@ -4471,6 +4490,7 @@
       "after": null
      },
      "rs": 80,
+     "ribbon": true,
      "fund": {
       "c_eps": -76.4,
       "c_basis": "EPS",
