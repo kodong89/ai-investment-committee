@@ -85,12 +85,16 @@ function bigCard(x, m) {
 function renderBig(m, R) {
   const L = R.big20 || [], bull = R.regime === "상승장";
   if (!L.length) { $("sOut").innerHTML = `<div class="sw-empty">시가총액 상위 20 점검을 처음 계산하는 중이에요. 몇 분 뒤 다시 열어주세요.</div>`; return; }
-  const G = [[0, "🟢 매수 타점", "슈퍼트렌드 녹색 + 타점(눌림·돌파·전환) + 60점 이상"], [1, "🟡 좋은 종목 · 타점 대기", "녹색이고 점수는 좋지만 오늘은 타점이 아니거나 저항이 가까움"],
+  const G = [[0, "🟢 매수 타점", ""], [1, "🟡 좋은 종목 · 대기", "점수는 좋지만 오늘은 타점이 아니거나, 저항이 가깝거나, 시장이 약함"],
     [2, "⚪ 관망", "녹색이지만 실적·가격·목표가 점수가 낮음"], [3, "🔴 매수 금지", "슈퍼트렌드 빨강 · 내 매매법상 사지 않음"]];
   let h = `<div class="rc" style="margin-top:10px"><div><b>${m === "kr" ? "한국" : "미국"} 시가총액 상위 20</b> · ${md(R.as_of)} 종가 기준</div>
-    <div style="font-size:13px;margin-top:4px">${bull ? "🟢 시장: 지수가 200일선 위" : `🔴 시장: ${esc(R.regime || "약세")} · 타점이 나와도 비중을 줄이세요`}</div>
+    <div style="font-size:13px;margin-top:4px">${bull ? "🟢 시장: 지수가 200일선 위" : `🔴 시장: ${esc(R.regime || "약세")} · 신규 매수는 쉬어요`}</div>
     <div style="font-size:12px;color:#5b6b66;margin-top:4px">추세 25 · 타점 25(내 슈퍼트렌드 매매법) · 실적 20 · 가격(PEG) 15 · 애널리스트 목표가 15. 손절은 슈퍼트렌드 선(멀면 최근 저점·EMA20).</div></div>`;
-  for (const [t, nm, sub] of G) { const P = L.filter(x => x.tier === t); if (P.length) h += `<div class="sw-h">${nm} <small>${sub}</small></div>` + P.map(x => bigCard(x, m)).join(""); }
+  const BUY = L.filter(x => x.tier === 0), REST = L.filter(x => x.tier !== 0);
+  h += BUY.length ? `<div class="sw-h">🟢 지금 매수해도 되는 종목 ${BUY.length}개 <small>슈퍼트렌드 녹색 + 타점 + 60점 이상 + 손익비 2:1 + 상승장</small></div>` + BUY.map(x => bigCard(x, m)).join("")
+    : `<div class="sw-empty"><b>오늘은 매수해도 되는 종목이 없어요.</b><br>${bull ? "타점이 나온 종목이 없어요." : "시장이 상승장(지수 200일선 위)이 아니라서 신규 매수를 쉬어요."}</div>`;
+  if (REST.length) h += `<details class="ngw"><summary>나머지 ${REST.length}개 보기 <small>대기 ${REST.filter(x => x.tier === 1).length} · 관망 ${REST.filter(x => x.tier === 2).length} · 매수 금지 ${REST.filter(x => x.tier === 3).length}</small></summary>`
+    + G.slice(1).map(([t, nm, sub]) => { const P = REST.filter(x => x.tier === t); return P.length ? `<div class="sw-h">${nm} <small>${sub}</small></div>` + P.map(x => bigCard(x, m)).join("") : ""; }).join("") + `</details>`;
   $("sOut").innerHTML = h + `<p style="font-size:12px;color:var(--lime);opacity:.75;margin-top:12px">매일 장 마감 후 자동 계산. 종목을 누르면 7인 위원회 분석으로 이어져요.</p>`;
 }
 
@@ -105,13 +109,13 @@ function render() {
   const G = [[[0, 1], "🟢 매수 범위", "피벗을 거래량 실어 넘었고 아직 +5% 안 · 오닐의 매수 자리"], [[2, 3], "🟡 돌파 대기", "손잡이 완성 · 피벗을 종가로, 거래량 1.4배 이상으로 넘는 날이 매수"],
     [[4], "⚪ 손잡이 만드는 중", "컵은 거의 완성 · 1주 이상 짧게 쉬면서 거래량이 줄면 손잡이 완성, 그 최고가가 매수점"]];
   // 패턴 + 실적(C·A)·상대강도(L)까지 통과한 종목만 본 목록에. 패턴만 있는 종목은 접어서 참고로
-  const OK = L.filter(x => x.good), NG = L.filter(x => !x.good);
+  // 지금 매수해도 되는 것만: 돌파(매수 범위) + 실적·상대강도 통과 + 상승장
+  const BUY = L.filter(x => x.verdict === "매수 후보"), OK = L.filter(x => x.good && !BUY.includes(x)), NG = L.filter(x => !x.good);
   let k = 0;
-  for (const [gs, t, sub] of G) {
-    const P = OK.filter(x => gs.includes(x.grade)); if (!P.length) continue;
-    h += `<div class="sw-h">${t} <small>${sub}</small></div>` + P.map(x => card(x, k++, m)).join("");
-  }
-  if (!OK.length) h += `<div class="sw-empty">오늘은 패턴과 실적을 함께 갖춘 종목이 없어요.${L.length ? ` 컵 모양은 ${L.length}개 나왔지만 실적이나 상대강도가 기준에 못 미쳐요.` : ""}${bull ? "" : " 시장이 약할 때는 이런 종목이 원래 드물어요."}</div>`;
+  h += BUY.length ? `<div class="sw-h">🟢 지금 매수해도 되는 종목 ${BUY.length}개 <small>피벗 돌파 · 매수 범위 안 · 실적 OK · 상승장</small></div>` + BUY.map(x => card(x, k++, m)).join("")
+    : `<div class="sw-empty"><b>오늘은 매수해도 되는 종목이 없어요.</b><br>${bull ? "실적까지 갖춘 종목 중 오늘 매수 범위에 있는 게 없어요." : "시장이 상승장이 아니라서 오닐 기준으로는 신규 매수를 쉬어요."}</div>`;
+  if (OK.length) h += `<details class="ngw"><summary>대기 중인 종목 ${OK.length}개 <small>실적 OK · 돌파나 시장 회복 대기</small></summary>` +
+    G.map(([gs, t, sub]) => { const P = OK.filter(x => gs.includes(x.grade)); return P.length ? `<div class="sw-h">${t} <small>${sub}</small></div>` + P.map(x => card(x, k++, m)).join("") : ""; }).join("") + `</details>`;
   if (NG.length) h += `<details class="ngw"><summary>패턴만 있는 종목 ${NG.length}개 <small>실적·상대강도 미달 · 참고용</small></summary>${NG.map(x => card(x, k++, m)).join("")}</details>`;
   h += `<details class="pc" style="cursor:default;margin-top:14px"><summary style="font-weight:800">찾는 기준</summary><div class="ln" style="font-size:12.5px">
     • 컵: 6개월 안에 25% 넘게 오른 뒤 12~38% 조정, 6주~1년에 걸쳐 U자로 회복(왼쪽 고점의 90% 이상)<br>

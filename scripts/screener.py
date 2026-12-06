@@ -365,7 +365,7 @@ def big20(mkt, data, uni, reg, idx):
             elif stc["entries"] and sc >= 60 and stc["rr"] is not None and stc["rr"] < 2:
                 verdict, tier = "타점이지만 저항이 가까움 · 돌파 확인", 1
             elif stc["entries"] and sc >= 60:
-                verdict, tier = ("매수 타점" if reg == "상승장" else "매수 타점 · 시장 약세라 비중 줄여서"), 0
+                verdict, tier = ("매수 타점", 0) if reg == "상승장" else ("타점이지만 시장 약세 · 보류", 1)   # 상승장에서만 신규 매수
             elif sc >= 60:
                 verdict, tier = "좋은 종목 · 타점 대기", 1
             else:
