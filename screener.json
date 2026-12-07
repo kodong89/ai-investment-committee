@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-06T22:14:46Z",
+ "updated": "2026-12-07T20:59:53Z",
  "kind": "cup",
  "markets": {
   "us": {
    "regime": "조정장",
-   "dist_days": 8,
+   "dist_days": 7,
    "universe_n": 903,
-   "data_n": 896,
-   "scanned": 495,
+   "data_n": 898,
+   "scanned": 496,
    "found": 26,
    "big20": [
     {
@@ -17,7 +17,7 @@
      "name": "Eli Lilly and Company",
      "ind": "Pharmaceuticals",
      "sec": "Health Care",
-     "mcap": 1268483228453.4194,
+     "mcap": 1272228880898.23,
      "price": 1424.07,
      "verdict": "매수 타점 · 시장 약세라 비중 절반",
      "tier": 0,
@@ -51,9 +51,9 @@
      "fund": {
       "c_eps": 15.5,
       "c_rev": 38.6,
-      "fpe": 27.9,
-      "fg": 65.8,
-      "peg": 0.42,
+      "fpe": 28.1,
+      "fg": 64.9,
+      "peg": 0.43,
       "upside": 4.8,
       "target": 1491.9231
      }
@@ -65,7 +65,7 @@
      "name": "Apple Inc.",
      "ind": "Technology Hardware, Storage & Peripherals",
      "sec": "Information Technology",
-     "mcap": 5026245717382.08,
+     "mcap": 5078416197543.641,
      "price": 345.87,
      "verdict": "매수 타점 · 시장 약세라 비중 절반",
      "tier": 0,
@@ -99,9 +99,9 @@
      "fund": {
       "c_eps": 11.8,
       "c_rev": 11.7,
-      "fpe": 32.7,
+      "fpe": 33.1,
       "fg": 17.7,
-      "peg": 1.84,
+      "peg": 1.86,
       "upside": 0.4,
       "target": 347.35843
      }
@@ -113,7 +113,7 @@
      "name": "Walmart Inc.",
      "ind": "Consumer Staples Merchandise Retail",
      "sec": "Consumer Staples",
-     "mcap": 1003745261186.1566,
+     "mcap": 995510045242.6609,
      "price": 126.76,
      "verdict": "매수 타점 · 시장 약세라 비중 절반",
      "tier": 0,
@@ -147,9 +147,9 @@
      "fund": {
       "c_eps": -19.5,
       "c_rev": 5.2,
-      "fpe": 39.3,
-      "fg": 22.2,
-      "peg": 1.77,
+      "fpe": 38.9,
+      "fg": 17.0,
+      "peg": 2.3,
       "upside": 7.9,
       "target": 136.80489
      }
@@ -161,7 +161,7 @@
      "name": "AbbVie Inc.",
      "ind": "Biotechnology",
      "sec": "Health Care",
-     "mcap": 511813279824.9525,
+     "mcap": 511698380449.593,
      "price": 289.55,
      "verdict": "타점이지만 시장 약세 · 정배열 아님",
      "tier": 1,
@@ -196,7 +196,7 @@
       "c_eps": 2167.7,
       "c_rev": 10.3,
       "fpe": 17.8,
-      "fg": 178.8,
+      "fg": 178.7,
       "peg": null,
       "upside": 9.5,
       "target": 317.14816
@@ -209,7 +209,7 @@
      "name": "Johnson & Johnson",
      "ind": "Pharmaceuticals",
      "sec": "Health Care",
-     "mcap": 645857291835.4182,
+     "mcap": 644846189198.9753,
      "price": 268.29,
      "verdict": "타점이지만 시장 약세 · 정배열 아님",
      "tier": 1,
@@ -251,13 +251,13 @@
      }
     },
     {
-     "rank": 14,
+     "rank": 13,
      "ticker": "V",
      "code": "V",
      "name": "Visa Inc.",
      "ind": "Transaction & Payment Processing Services",
      "sec": "Financials",
-     "mcap": 804103850688.028,
+     "mcap": 808842998763.2236,
      "price": 430.97,
      "verdict": "좋은 종목 · 타점 대기",
      "tier": 1,
@@ -289,9 +289,9 @@
      "fund": {
       "c_eps": 17.9,
       "c_rev": 13.2,
-      "fpe": 25.2,
+      "fpe": 25.3,
       "fg": 39.1,
-      "peg": 0.64,
+      "peg": 0.65,
       "upside": 5.9,
       "target": 456.23578
      }
@@ -303,7 +303,7 @@
      "name": "Mastercard Incorporated",
      "ind": "Transaction & Payment Processing Services",
      "sec": "Financials",
-     "mcap": 581997912591.9452,
+     "mcap": 587695385235.4519,
      "price": 668.06,
      "verdict": "좋은 종목 · 타점 대기",
      "tier": 1,
@@ -335,21 +335,21 @@
      "fund": {
       "c_eps": 17.9,
       "c_rev": 14.0,
-      "fpe": 28.8,
-      "fg": 21.8,
-      "peg": 1.32,
-      "upside": 9.2,
-      "target": 729.70874
+      "fpe": 29.1,
+      "fg": 21.2,
+      "peg": 1.37,
+      "upside": 9.4,
+      "target": 731.08374
      }
     },
     {
-     "rank": 8,
+     "rank": 7,
      "ticker": "AVGO",
      "code": "AVGO",
      "name": "Broadcom Inc.",
      "ind": "Semiconductors",
      "sec": "Information Technology",
-     "mcap": 1514099885617.5906,
+     "mcap": 1480875462547.4849,
      "price": 317.18,
      "verdict": "좋은 종목 · 타점 대기",
      "tier": 1,
@@ -381,8 +381,8 @@
      "fund": {
       "c_eps": 216.1,
       "c_rev": 85.5,
-      "fpe": 16.4,
-      "fg": 146.9,
+      "fpe": 16.1,
+      "fg": 134.0,
       "peg": null,
       "upside": 63.7,
       "target": 519.17426
@@ -395,7 +395,7 @@
      "name": "Costco Wholesale Corporation",
      "ind": "Consumer Staples Merchandise Retail",
      "sec": "Consumer Staples",
-     "mcap": 489675673128.7002,
+     "mcap": 485993242273.8999,
      "price": 1105.04,
      "verdict": "관망",
      "tier": 2,
@@ -427,9 +427,9 @@
      "fund": {
       "c_eps": 14.9,
       "c_rev": 11.1,
-      "fpe": 44.1,
-      "fg": 19.5,
-      "peg": 2.26,
+      "fpe": 43.8,
+      "fg": 20.7,
+      "peg": 2.11,
       "upside": -0.4,
       "target": 1101.1714
      }
@@ -441,7 +441,7 @@
      "name": "Amazon.com, Inc.",
      "ind": "Broadline Retail",
      "sec": "Consumer Discretionary",
-     "mcap": 2752160007841.831,
+     "mcap": 2760161624591.2173,
      "price": 254.52,
      "verdict": "관망",
      "tier": 2,
@@ -473,11 +473,11 @@
      "fund": {
       "c_eps": -2.4,
       "c_rev": 12.1,
-      "fpe": 23.3,
+      "fpe": 23.4,
       "fg": -11.7,
       "peg": null,
-      "upside": 28.2,
-      "target": 326.34033
+      "upside": 28.3,
+      "target": 326.67368
      }
     },
     {
@@ -487,7 +487,7 @@
      "name": "Berkshire Hathaway Inc. New",
      "ind": "Multi-Sector Holdings",
      "sec": "Financials",
-     "mcap": 1236363993578.4226,
+     "mcap": 1224424205862.5918,
      "price": 581.95,
      "verdict": "관망",
      "tier": 2,
@@ -521,7 +521,7 @@
      "fund": {
       "c_eps": -28.2,
       "c_rev": 11.2,
-      "fpe": 25.5,
+      "fpe": 25.3,
       "fg": -36.1,
       "peg": null,
       "upside": -3.0,
@@ -529,13 +529,13 @@
      }
     },
     {
-     "rank": 6,
+     "rank": 8,
      "ticker": "TSLA",
      "code": "TSLA",
      "name": "Tesla, Inc.",
      "ind": "Automobile Manufacturers",
      "sec": "Consumer Discretionary",
-     "mcap": 1623200026399.1802,
+     "mcap": 1455089235780.944,
      "price": 410.65,
      "verdict": "관망",
      "tier": 2,
@@ -567,27 +567,27 @@
      "fund": {
       "c_eps": -42.7,
       "c_rev": -0.2,
-      "fpe": 189.8,
-      "fg": 137.8,
+      "fpe": 170.5,
+      "fg": 137.3,
       "peg": null,
       "upside": 2.9,
       "target": 422.70853
      }
     },
     {
-     "rank": 4,
+     "rank": 3,
      "ticker": "MSFT",
      "code": "MSFT",
      "name": "Microsoft Corporation",
      "ind": "Systems Software",
      "sec": "Information Technology",
-     "mcap": 3341787548400.0,
+     "mcap": 3405430090101.7134,
      "price": 450.0,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
-     "score": 60,
+     "score": 65,
      "parts": {
-      "추세": 10,
+      "추세": 15,
       "타점": 0,
       "실적": 20,
       "가격": 15,
@@ -613,9 +613,9 @@
      "fund": {
       "c_eps": 32.0,
       "c_rev": 18.8,
-      "fpe": 18.6,
-      "fg": 26.3,
-      "peg": 0.71,
+      "fpe": 18.9,
+      "fg": 26.4,
+      "peg": 0.72,
       "upside": 41.4,
       "target": 636.17645
      }
@@ -627,7 +627,7 @@
      "name": "ExxonMobil Holdings Corporation",
      "ind": "Integrated Oil & Gas",
      "sec": "Energy",
-     "mcap": 662057815109.999,
+     "mcap": 661486726457.5988,
      "price": 162.3,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -667,59 +667,13 @@
      }
     },
     {
-     "rank": 7,
-     "ticker": "META",
-     "code": "META",
-     "name": "Meta Platforms, Inc.",
-     "ind": "Interactive Media & Services",
-     "sec": "Communication Services",
-     "mcap": 1599440183206.2168,
-     "price": 625.7,
-     "verdict": "매수 금지 · 슈퍼트렌드 빨강",
-     "tier": 3,
-     "score": 55,
-     "parts": {
-      "추세": 5,
-      "타점": 0,
-      "실적": 20,
-      "가격": 15,
-      "목표가": 15
-     },
-     "st": {
-      "green": false,
-      "days": 31,
-      "line": 655.21,
-      "dist": -1.2,
-      "entries": [],
-      "wait": "빨강 · 종가가 655.21 위로 올라 녹색이 되면 재검토",
-      "above200": false,
-      "ribbon": false,
-      "adx": 21,
-      "cci": 48,
-      "stop": null,
-      "stop_why": null,
-      "res": 627.78,
-      "rr": null
-     },
-     "r3": 1.5,
-     "fund": {
-      "c_eps": 264.0,
-      "c_rev": 26.1,
-      "fpe": 17.5,
-      "fg": 21.7,
-      "peg": 0.81,
-      "upside": 34.9,
-      "target": 844.2607
-     }
-    },
-    {
-     "rank": 3,
+     "rank": 4,
      "ticker": "NVDA",
      "code": "NVDA",
      "name": "NVIDIA Corporation",
      "ind": "Semiconductors",
      "sec": "Information Technology",
-     "mcap": 3351845011047.3633,
+     "mcap": 3160117772094.7266,
      "price": 138.81,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -751,11 +705,57 @@
      "fund": {
       "c_eps": 104.6,
       "c_rev": 103.2,
-      "fpe": 8.4,
+      "fpe": 7.9,
       "fg": 78.4,
-      "peg": 0.11,
-      "upside": 72.3,
-      "target": 239.10759
+      "peg": 0.1,
+      "upside": 71.6,
+      "target": 238.24551
+     }
+    },
+    {
+     "rank": 6,
+     "ticker": "META",
+     "code": "META",
+     "name": "Meta Platforms, Inc.",
+     "ind": "Interactive Media & Services",
+     "sec": "Communication Services",
+     "mcap": 1663090496793.5664,
+     "price": 625.7,
+     "verdict": "매수 금지 · 슈퍼트렌드 빨강",
+     "tier": 3,
+     "score": 50,
+     "parts": {
+      "추세": 5,
+      "타점": 0,
+      "실적": 20,
+      "가격": 10,
+      "목표가": 15
+     },
+     "st": {
+      "green": false,
+      "days": 31,
+      "line": 655.21,
+      "dist": -1.2,
+      "entries": [],
+      "wait": "빨강 · 종가가 655.21 위로 올라 녹색이 되면 재검토",
+      "above200": false,
+      "ribbon": false,
+      "adx": 21,
+      "cci": 48,
+      "stop": null,
+      "stop_why": null,
+      "res": 627.78,
+      "rr": null
+     },
+     "r3": 1.5,
+     "fund": {
+      "c_eps": 264.0,
+      "c_rev": 26.1,
+      "fpe": 18.3,
+      "fg": 17.3,
+      "peg": 1.06,
+      "upside": 34.9,
+      "target": 844.2607
      }
     },
     {
@@ -765,7 +765,7 @@
      "name": "Advanced Micro Devices, Inc.",
      "ind": "Semiconductors",
      "sec": "Information Technology",
-     "mcap": 746666306847.3446,
+     "mcap": 709510064530.0574,
      "price": 451.14,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -797,7 +797,7 @@
      "fund": {
       "c_eps": 95.3,
       "c_rev": 44.7,
-      "fpe": 25.6,
+      "fpe": 24.3,
       "fg": 276.2,
       "peg": null,
       "upside": 43.4,
@@ -805,13 +805,13 @@
      }
     },
     {
-     "rank": 13,
+     "rank": 14,
      "ticker": "MU",
      "code": "MU",
      "name": "Micron Technology, Inc.",
      "ind": "Semiconductors",
      "sec": "Information Technology",
-     "mcap": 825188059691.8901,
+     "mcap": 769621650789.8885,
      "price": 727.08,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -843,11 +843,11 @@
      "fund": {
       "c_eps": 1077.8,
       "c_rev": 379.3,
-      "fpe": 3.6,
-      "fg": 174.3,
+      "fpe": 3.3,
+      "fg": 175.7,
       "peg": null,
-      "upside": 106.3,
-      "target": 1499.6888
+      "upside": 103.7,
+      "target": 1481.0222
      }
     },
     {
@@ -857,7 +857,7 @@
      "name": "JP Morgan Chase & Co.",
      "ind": "Diversified Banks",
      "sec": "Financials",
-     "mcap": 844085498644.2041,
+     "mcap": 835959340030.0858,
      "price": 317.85,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -889,9 +889,9 @@
      "fund": {
       "c_eps": 6.3,
       "c_rev": 10.2,
-      "fpe": 12.4,
+      "fpe": 12.3,
       "fg": 7.7,
-      "peg": 1.62,
+      "peg": 1.6,
       "upside": 17.4,
       "target": 373.125
      }
@@ -903,7 +903,7 @@
      "name": "Alphabet Inc.",
      "ind": "Interactive Media & Services",
      "sec": "Communication Services",
-     "mcap": 3508584840087.8906,
+     "mcap": 3537598500000.0,
      "price": 285.39,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -935,7 +935,7 @@
      "fund": {
       "c_eps": -24.3,
       "c_rev": 24.7,
-      "fpe": 18.5,
+      "fpe": 18.8,
       "fg": -20.1,
       "peg": null,
       "upside": 38.2,
@@ -1529,7 +1529,7 @@
        168.0311,
        168.1294,
        158.3527,
-       167.6675,
+       167.6676,
        165.2209,
        168.4831,
        172.2562,
@@ -1546,7 +1546,7 @@
        157.0164,
        156.2991,
        154.1561,
-       151.3081,
+       151.3082,
        156.9843,
        160.119,
        155.7284,
@@ -1555,7 +1555,7 @@
        164.1932,
        157.3008,
        155.412,
-       158.6258,
+       158.6259,
        155.9262,
        161.2167,
        172.8756,
@@ -2598,7 +2598,7 @@
        107.9085,
        107.8508,
        102.5877,
-       99.1719,
+       99.172,
        98.1809,
        100.2977,
        99.1431,
@@ -2613,7 +2613,7 @@
        88.8278,
        90.1918,
        92.6666,
-       93.7285,
+       93.7286,
        87.3273,
        91.7215,
        96.7684,
@@ -3385,7 +3385,7 @@
       "inst": 103.9
      },
      "flow20": null,
-     "earn_days": -3,
+     "earn_days": null,
      "chk": {
       "C": false,
       "A": true,
@@ -3675,12 +3675,12 @@
      "score": 46,
      "spark": {
       "c": [
-       608.8773,
+       608.8772,
        613.8765,
        634.2642,
        642.7395,
-       632.2333,
-       664.227,
+       632.2332,
+       664.2269,
        642.9269,
        639.2166,
        634.0928,
@@ -3694,12 +3694,12 @@
        581.2747,
        545.1922,
        503.8878,
-       508.4226,
+       508.4227,
        499.5493,
-       497.174,
+       497.1739,
        510.3564,
        518.5721,
-       513.1539,
+       513.1538,
        521.3499,
        510.2987,
        512.8181,
@@ -4241,7 +4241,7 @@
       "inst": 90.5
      },
      "flow20": null,
-     "earn_days": 30,
+     "earn_days": 29,
      "chk": {
       "C": true,
       "A": false,
@@ -4486,8 +4486,8 @@
    "regime": "하락장",
    "dist_days": 8,
    "universe_n": 500,
-   "data_n": 487,
-   "scanned": 39,
+   "data_n": 486,
+   "scanned": 40,
    "found": 3,
    "big20": [
     {
@@ -4497,7 +4497,7 @@
      "name": "SK",
      "ind": "석유와가스",
      "sec": "석유와가스",
-     "mcap": 406740.0,
+     "mcap": 429941.0,
      "price": 554000.0,
      "verdict": "좋은 종목 · 타점 대기",
      "tier": 1,
@@ -4529,7 +4529,7 @@
      "fund": {
       "c_eps": 491.7,
       "c_rev": 38.4,
-      "fpe": 2.3,
+      "fpe": 2.5,
       "fg": 997.9,
       "peg": null,
       "upside": 27.5,
@@ -4543,7 +4543,7 @@
      "name": "삼성바이오로직스",
      "ind": "제약",
      "sec": "제약",
-     "mcap": 636148.0,
+     "mcap": 648774.0,
      "price": 1314000.0,
      "verdict": "타점이지만 시장 약세 · 정배열 아님",
      "tier": 1,
@@ -4577,9 +4577,9 @@
      "fund": {
       "c_eps": 4.7,
       "c_rev": 18.5,
-      "fpe": 33.3,
+      "fpe": 34.0,
       "fg": 49.3,
-      "peg": 0.68,
+      "peg": 0.69,
       "upside": 48.6,
       "target": 1952941.0
      }
@@ -4623,7 +4623,7 @@
      "fund": {
       "c_eps": -76.4,
       "c_rev": 53.1,
-      "fpe": 36.4,
+      "fpe": 36.6,
       "fg": 40.1,
       "peg": 0.91,
       "upside": 36.5,
@@ -4637,7 +4637,7 @@
      "name": "두산에너빌리티",
      "ind": "기계",
      "sec": "기계",
-     "mcap": 323483.0,
+     "mcap": 319960.0,
      "price": 49500.0,
      "verdict": "관망",
      "tier": 2,
@@ -4669,7 +4669,7 @@
      "fund": {
       "c_eps": 90.5,
       "c_rev": 14.7,
-      "fpe": 117.7,
+      "fpe": 116.4,
       "fg": 225.0,
       "peg": null,
       "upside": 102.9,
@@ -4683,7 +4683,7 @@
      "name": "한화에어로스페이스",
      "ind": "우주항공과국방",
      "sec": "우주항공과국방",
-     "mcap": 375382.0,
+     "mcap": 368163.0,
      "price": 721000.0,
      "verdict": "관망",
      "tier": 2,
@@ -4715,9 +4715,9 @@
      "fund": {
       "c_eps": -129.4,
       "c_rev": -6.7,
-      "fpe": 23.1,
+      "fpe": 22.6,
       "fg": 10.5,
-      "peg": 2.19,
+      "peg": 2.15,
       "upside": 67.0,
       "target": 1203810.0
      }
@@ -4729,7 +4729,7 @@
      "name": "하나금융지주",
      "ind": "은행",
      "sec": "은행",
-     "mcap": 333933.0,
+     "mcap": 332588.0,
      "price": 124000.0,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -4761,9 +4761,9 @@
      "fund": {
       "c_eps": 11.8,
       "c_rev": 83.6,
-      "fpe": 7.8,
+      "fpe": 7.7,
       "fg": 13.5,
-      "peg": 0.58,
+      "peg": 0.57,
       "upside": 34.1,
       "target": 166333.0
      }
@@ -4775,7 +4775,7 @@
      "name": "SK스퀘어",
      "ind": "반도체와반도체장비",
      "sec": "반도체와반도체장비",
-     "mcap": 1058030.0,
+     "mcap": 1011857.0,
      "price": 793000.0,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -4807,7 +4807,7 @@
      "fund": {
       "c_eps": 406.8,
       "c_rev": 175.6,
-      "fpe": 2.1,
+      "fpe": 2.0,
       "fg": 475.9,
       "peg": null,
       "upside": 79.7,
@@ -4821,7 +4821,7 @@
      "name": "KB금융",
      "ind": "은행",
      "sec": "은행",
-     "mcap": 531677.0,
+     "mcap": 530968.0,
      "price": 149300.0,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -4867,7 +4867,7 @@
      "name": "삼성전자",
      "ind": "반도체와반도체장비",
      "sec": "반도체와반도체장비",
-     "mcap": 11160546.0,
+     "mcap": 10879924.0,
      "price": 188800.0,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -4899,7 +4899,7 @@
      "fund": {
       "c_eps": 534.4,
       "c_rev": 126.9,
-      "fpe": 4.2,
+      "fpe": 4.1,
       "fg": 593.0,
       "peg": null,
       "upside": 142.7,
@@ -4913,7 +4913,7 @@
      "name": "SK하이닉스",
      "ind": "반도체와반도체장비",
      "sec": "반도체와반도체장비",
-     "mcap": 8962212.0,
+     "mcap": 8672425.0,
      "price": 1253000.0,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -4945,7 +4945,7 @@
      "fund": {
       "c_eps": 213.9,
       "c_rev": 327.9,
-      "fpe": 3.6,
+      "fpe": 3.5,
       "fg": 500.3,
       "peg": null,
       "upside": 133.8,
@@ -4959,7 +4959,7 @@
      "name": "신한지주",
      "ind": "은행",
      "sec": "은행",
-     "mcap": 405974.0,
+     "mcap": 411991.0,
      "price": 87200.0,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -4991,9 +4991,9 @@
      "fund": {
       "c_eps": 14.9,
       "c_rev": 36.6,
-      "fpe": 7.1,
+      "fpe": 7.2,
       "fg": 22.0,
-      "peg": 0.32,
+      "peg": 0.33,
       "upside": 53.2,
       "target": 133550.0
      }
@@ -5005,7 +5005,7 @@
      "name": "삼성SDI",
      "ind": "전기제품",
      "sec": "전기제품",
-     "mcap": 366664.0,
+     "mcap": 357800.0,
      "price": 451000.0,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -5037,7 +5037,7 @@
      "fund": {
       "c_eps": 1155.0,
       "c_rev": 52.6,
-      "fpe": 43.6,
+      "fpe": 42.6,
       "fg": null,
       "peg": null,
       "upside": 70.4,
@@ -5051,7 +5051,7 @@
      "name": "삼성물산",
      "ind": "복합기업",
      "sec": "복합기업",
-     "mcap": 474340.0,
+     "mcap": 488124.0,
      "price": 288500.0,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -5083,9 +5083,9 @@
      "fund": {
       "c_eps": 3.2,
       "c_rev": 18.3,
-      "fpe": 16.6,
+      "fpe": 17.1,
       "fg": 24.3,
-      "peg": 0.68,
+      "peg": 0.7,
       "upside": 67.9,
       "target": 484286.0
      }
@@ -5097,7 +5097,7 @@
      "name": "삼성전기",
      "ind": "전자장비와기기",
      "sec": "전자장비와기기",
-     "mcap": 732745.0,
+     "mcap": 715566.0,
      "price": 965000.0,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -5129,7 +5129,7 @@
      "fund": {
       "c_eps": 113.2,
       "c_rev": 30.3,
-      "fpe": 43.6,
+      "fpe": 42.6,
       "fg": 147.3,
       "peg": null,
       "upside": 118.7,
@@ -5189,7 +5189,7 @@
      "name": "현대모비스",
      "ind": "자동차부품",
      "sec": "자동차부품",
-     "mcap": 309881.0,
+     "mcap": 309432.0,
      "price": 343500.0,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -5235,7 +5235,7 @@
      "name": "HD현대중공업",
      "ind": "조선",
      "sec": "조선",
-     "mcap": 267651.0,
+     "mcap": 265552.0,
      "price": 253500.0,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -5267,7 +5267,7 @@
      "fund": {
       "c_eps": -30.5,
       "c_rev": 30.2,
-      "fpe": 9.6,
+      "fpe": 9.5,
       "fg": 69.0,
       "peg": 0.14,
       "upside": 121.9,
@@ -5281,7 +5281,7 @@
      "name": "현대차",
      "ind": "자동차",
      "sec": "자동차",
-     "mcap": 551394.0,
+     "mcap": 545290.0,
      "price": 269500.0,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -5327,7 +5327,7 @@
      "name": "기아",
      "ind": "자동차",
      "sec": "자동차",
-     "mcap": 384947.0,
+     "mcap": 391194.0,
      "price": 97900.0,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -5359,7 +5359,7 @@
      "fund": {
       "c_eps": -8.5,
       "c_rev": 10.1,
-      "fpe": 5.5,
+      "fpe": 5.6,
       "fg": -6.8,
       "peg": null,
       "upside": 58.1,
@@ -5373,7 +5373,7 @@
      "name": "LG에너지솔루션",
      "ind": "전기제품",
      "sec": "전기제품",
-     "mcap": 732420.0,
+     "mcap": 712530.0,
      "price": 310500.0,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -5405,7 +5405,7 @@
      "fund": {
       "c_eps": -294.9,
       "c_rev": 59.0,
-      "fpe": -66.4,
+      "fpe": -64.5,
       "fg": null,
       "peg": null,
       "upside": 63.5,
@@ -5413,7 +5413,7 @@
      }
     }
    ],
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-07",
    "strict_handle": false,
    "cups": [
     {
@@ -5457,7 +5457,7 @@
       "roe": 10.4,
       "inst": null
      },
-     "flow20": 1.7,
+     "flow20": 1.8,
      "earn_days": null,
      "chk": {
       "C": false,
@@ -5604,7 +5604,7 @@
       "pre": 50.4,
       "after": null
      },
-     "rs": 80,
+     "rs": 79,
      "ribbon": true,
      "fund": {
       "c_eps": -76.4,
@@ -5617,7 +5617,7 @@
       "roe": 5.9,
       "inst": null
      },
-     "flow20": 12.4,
+     "flow20": 12.7,
      "earn_days": null,
      "chk": {
       "C": true,
@@ -5634,10 +5634,10 @@
       "A 연간 이익": 5,
       "N 신고가": 10,
       "S 거래량": 2,
-      "L 상대강도": 12,
+      "L 상대강도": 8,
       "I 수급": 5
      },
-     "score": 44,
+     "score": 40,
      "spark": {
       "c": [
        204285.7188,
@@ -5758,7 +5758,7 @@
       "roe": 13.1,
       "inst": null
      },
-     "flow20": 13.1,
+     "flow20": 13.5,
      "earn_days": null,
      "chk": {
       "C": false,
