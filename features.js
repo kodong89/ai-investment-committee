@@ -4,7 +4,7 @@ const A = window.AIC; if (!A) throw new Error("app.js가 먼저 필요해요");
 const $ = id => document.getElementById(id);
 const { esc, num, clamp, store } = A;
 const f2 = v => v == null ? "—" : Number(v).toLocaleString("ko-KR", { maximumFractionDigits: 2 });
-const RULES = () => `사용자 매매규칙: 수일~수개월 스윙, 최대 4종목, 1회 손실은 계좌의 ${A.cfg.riskPct ?? 1.5}% 이내, 종목당 최대 ${A.cfg.maxPos ?? 30}%, 손절은 기계적으로, 근거 없는 물타기 금지, 슈퍼트렌드(일봉 ATR10×3.5) 녹색일 때만 매수(빨강이면 매수 금지), 타점은 ① EMA20·슈퍼트렌드 선 근처 눌림 후 CCI 반등 ② CCI 100 초과 + 저항 구간 종가 돌파 + 거래량 ③ 녹색 전환 + 정배열 + ADX 20 초과, 손절은 슈퍼트렌드 선 아래, 2R에서 절반 익절 후 나머지는 선 종가 이탈까지 보유, 2R 목표가 바로 위 저항보다 아래일 때만 진입, 상승장(지수 200일선 위)에서만 신규 매수(시장이 약해도 종목이 정배열 + 슈퍼트렌드 녹색이면 비중 절반으로 허용).`;
+const RULES = () => `사용자 매매규칙: 수일~수개월 스윙, 최대 4종목, 1회 손실은 계좌의 ${A.cfg.riskPct ?? 1.5}% 이내, 종목당 최대 ${A.cfg.maxPos ?? 30}%, 손절은 기계적으로, 근거 없는 물타기 금지, 슈퍼트렌드(일봉 ATR10×3.5) 녹색일 때만 매수(빨강이면 매수 금지), 타점은 ① EMA20·슈퍼트렌드 선 근처 눌림 후 CCI 반등 ② CCI 100 초과 + 저항 구간 종가 돌파 + 거래량 ③ 녹색 전환 + 정배열 + ADX 20 초과, 손절은 슈퍼트렌드 선 아래, 2R에서 절반 익절 후 나머지는 선 종가 이탈까지 보유, 2R 목표가 바로 위 저항보다 아래일 때만 진입, 상승장(지수 200일선 위)에서만 신규 매수(시장이 약해도 종목이 정배열 + 슈퍼트렌드 녹색이고 타점이 돌파·전환이면 비중 절반으로 허용, 눌림은 상승장에서만).`;
 const lock = async (btn, fn) => {
   if (A.busy) return; if (!A.cfg.key) { alertBox("먼저 설정에서 Gemini API 키를 저장해 주세요."); return; }
   A.busy = true; btn.disabled = true;

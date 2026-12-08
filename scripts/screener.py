@@ -387,7 +387,10 @@ def big20(mkt, data, uni, reg, idx):
             # 손익비 2:1은 차단하지 않고 카드에 주의로만 표시 (대형주 3년 점검: 신호만 1/10로 줄고 수익은 나아지지 않음)
             elif stc["entries"] and sc >= 60:
                 # 상승장이면 매수. 시장이 약해도 종목 자체가 정배열(EMA 10>20>50>200)이면 비중 절반으로 매수
-                verdict, tier = ("매수 타점", 0) if reg == "상승장" else ("매수 타점 · 시장 약세라 비중 절반", 0) if stc["ribbon"] else ("타점이지만 시장 약세 · 정배열 아님", 1)
+                # 시장이 약할 때는 정배열 종목의 돌파·전환만 비중 절반으로 허용 (눌림은 약세장 10년 백테스트에서 손실: 미국 −0.8%, 한국 −0.6%)
+                brk_like = any(e in ("돌파", "전환") for e in stc["entries"])
+                verdict, tier = ("매수 타점", 0) if reg == "상승장" else ("매수 타점 · 시장 약세라 비중 절반", 0) if stc["ribbon"] and brk_like \
+                    else ("눌림 타점이지만 시장 약세 · 대기", 1) if stc["ribbon"] else ("타점이지만 시장 약세 · 정배열 아님", 1)
             elif sc >= 60:
                 verdict, tier = "좋은 종목 · 타점 대기", 1
             else:
@@ -415,7 +418,7 @@ def run_market(mkt, uni, idx_t, min_val):
     # 교과서 U자와의 비교(fit)는 둘 다 걸러내지 않고 카드에 참고로만 표시
     CS.FIT_MAX, CS.PRE_MIN, CS.RIGHT_MAX = 9.0, 1.25, 9.0
     CS.HANDLE_STRICT = mkt == "us"
-    cards, found, scanned = [], 0, 0
+    cards, found, scanned, pulls = [], 0, 0, []
     for t, b in data.items():
         try:
             c = [x[4] for x in b]; v = [x[5] for x in b]
@@ -425,6 +428,12 @@ def run_market(mkt, uni, idx_t, min_val):
             if c[-1] < s200 or c[-1] < 0.70 * max(x[2] for x in b[-252:]):
                 continue
             scanned += 1
+            try:   # 눌림목: 종목 분석 '내 매매법' ① 눌림과 같은 규칙
+                stc = BC.st_check(b)
+                if stc["green"] and stc["ribbon"] and "눌림" in stc["entries"]:
+                    pulls.append((t, b, stc))
+            except Exception as e:
+                print("pull err", t, e)
             p = CS.scan(b)
             if not p or p["grade"] == 9:
                 continue
@@ -438,12 +447,21 @@ def run_market(mkt, uni, idx_t, min_val):
             print("cup err", t, e)
     cards.sort(key=lambda x: (x["grade"] if x["grade"] < 4 else 4, not x["good"], -x["score"]))
     print(mkt, "대상", len(uni), "데이터", len(data), "검사", scanned, "패턴", found, [(x["name"], x["state"], x["score"]) for x in cards[:8]])
+    # 눌림목: 상대강도 높은 순 상위 10. 상승장일 때만 매수 (약세장 눌림은 10년 백테스트에서 손실)
+    pulls.sort(key=lambda x: -rs.get(x[0], 0))
+    pull_cards = []
+    for t, b, stc in pulls[:10]:
+        meta = uni[t]
+        pull_cards.append({"ticker": t, "code": meta.get("code", t), "name": meta["name"], "ind": meta.get("sub") if mkt == "us" else meta.get("sector"), "sec": meta.get("sector"),
+                           "price": round(b[-1][4], 2), "rs": rs.get(t), "r3": round(stc["r3"] * 100, 1), "st": {k: v for k, v in stc.items() if k != "r3"},
+                           "tier": 0 if reg == "상승장" else 1, "verdict": "눌림 매수 타점" if reg == "상승장" else "시장 약세 · 눌림은 대기"})
+    print(mkt, "눌림목", len(pulls), [(x["name"][:12], x["rs"]) for x in pull_cards[:5]])
     try:
         top20 = big20(mkt, data, uni, reg, idx)
     except Exception as e:
         print("시총20 실패", e); top20 = []
     return {"regime": reg, "dist_days": dist_days(idx), "universe_n": len(uni), "data_n": len(data), "scanned": scanned, "found": found, "big20": top20,
-            "as_of": max((b[-1][0] for b in data.values()), default=None), "strict_handle": CS.HANDLE_STRICT, "cups": cards[:30]}
+            "as_of": max((b[-1][0] for b in data.values()), default=None), "strict_handle": CS.HANDLE_STRICT, "cups": cards[:30], "pulls": pull_cards, "pull_n": len(pulls)}
 
 
 def main():

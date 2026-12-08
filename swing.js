@@ -5,7 +5,7 @@ const A = window.AIC; if (!A) throw new Error("app.js가 먼저 필요해요");
 const $ = id => document.getElementById(id);
 const { esc, store } = A;
 const S = Object.assign({ mkt: "kr", view: "big" }, store.get("aic-swing", {}));
-if (!["big", "cup"].includes(S.view)) S.view = "big";
+if (!["big", "pull", "cup"].includes(S.view)) S.view = "big";
 for (const b of $("sView").querySelectorAll("button")) b.classList.toggle("on", b.dataset.v === S.view);
 $("sView").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.view = b.dataset.v; store.set("aic-swing", S);
   for (const x of $("sView").querySelectorAll("button")) x.classList.toggle("on", x === b); render(); };
@@ -102,9 +102,39 @@ function renderBig(m, R) {
   $("sOut").innerHTML = h + `<p style="font-size:12px;color:var(--lime);opacity:.75;margin-top:12px">매일 장 마감 후 자동 계산. 종목을 누르면 7인 위원회 분석으로 이어져요.</p>`;
 }
 
+// ── 눌림목: 전체 종목에서 내 매매법 ① 눌림 신호, 상대강도 높은 순 ──
+function pullCard(x, i, m) {
+  const s = x.st, px = x.price, pc = v => v == null ? "" : ` (${v >= px ? "+" : ""}${((v / px - 1) * 100).toFixed(1)}%)`;
+  return `<button type="button" class="pc" data-t="${esc(code(x, m))}">
+    <div class="hd"><span style="font:900 18px 'Inter Tight';color:#00463c;min-width:18px">${i + 1}</span><span class="nm">${esc(x.name)}${kind(x) ? ` <small>${esc(kind(x))}</small>` : ""} <small>${esc(code(x, m))}</small></span>
+      <span class="bd ${x.tier === 0 ? "go" : ""}">${esc(x.verdict)}</span><span style="margin-left:auto;font:900 13px 'Inter Tight';color:#5b6b66">상대강도 <b style="font-size:17px;color:#00463c">${x.rs ?? "—"}</b></span></div>
+    <div class="ln" style="font-size:13px"><span style="color:#1d9a64;font-weight:700">슈퍼트렌드 녹색 ${s.days}일째 · 정배열</span> · CCI ${s.cci} 반등 · 3개월 ${sg(x.r3)}</div>
+    <div class="grid"><div>현재가<b>${money(px, m)}</b></div><div>손절${s.stop_why ? ` <small style="font-size:11px">${esc(s.stop_why)}</small>` : ""}<b style="color:#d9472f">${s.stop ? money(s.stop, m) + pc(s.stop) : "—"}</b></div>
+      <div>바로 위 저항<b>${s.res ? money(s.res, m) + pc(s.res) : "없음(신고가권)"}</b></div><div>슈퍼트렌드 선<b>${money(s.line, m)}</b></div></div>
+    ${s.res && s.rr != null && s.rr < 2 ? `<div class="ln" style="font-size:12.5px;color:#8a2412">⚠ 바로 위 저항까지 손익비 ${s.rr} : 1 → 저항에서 밀릴 수 있어요</div>` : ""}
+  </button>`;
+}
+function renderPull(m, R) {
+  const L = R.pulls, bull = R.regime === "상승장";
+  if (!L) { $("sOut").innerHTML = `<div class="sw-empty">눌림목을 처음 계산하는 중이에요. 몇 분 뒤 다시 열어주세요.</div>`; return; }
+  let h = `<div class="rc" style="margin-top:10px"><div><b>${m === "kr" ? "한국" : "미국"} 눌림목</b> · ${md(R.as_of)} 종가 기준</div>
+    <div style="font-size:13px;margin-top:4px">${bull ? "🟢 시장: 지수가 200일선 위 · 눌림 매수 가능" : `🔴 시장: ${esc(R.regime || "약세")} · 눌림은 상승장에서만 사요`}</div>
+    <div style="font-size:12px;color:#5b6b66;margin-top:4px">내 매매법 ① 눌림: 슈퍼트렌드 녹색 + 정배열(EMA 10>20>50>200) + EMA20·선 근처까지 눌림 + CCI가 0 아래로 빠졌다 오늘 반등. 오늘 ${R.pull_n ?? L.length}종목 중 상대강도 높은 10개.</div></div>`;
+  if (!L.length) h += `<div class="sw-empty">오늘은 눌림 신호가 나온 종목이 없어요.</div>`;
+  else if (bull) h += `<div class="sw-h">🟢 지금 매수해도 되는 눌림목 ${L.length}개 <small>상대강도 높은 순</small></div>` + L.map((x, i) => pullCard(x, i, m)).join("");
+  else h += `<div class="sw-empty"><b>오늘은 매수해도 되는 눌림목이 없어요.</b><br>시장이 약할 때 눌림 매수는 10년 백테스트에서 손실이었어요(미국 −0.8%, 한국 −0.6%). 지수가 200일선 위로 올라오면 다시 매수 목록에 떠요.</div>
+    <details class="ngw"><summary>오늘 눌림 신호 ${L.length}개 보기 <small>시장 약세라 대기 · 참고용</small></summary>${L.map((x, i) => pullCard(x, i, m)).join("")}</details>`;
+  h += `<details class="pc" style="cursor:default;margin-top:14px"><summary style="font-weight:800">10년 백테스트 (상승장, 거래 1번당 평균)</summary><div class="ln" style="font-size:12.5px">
+    • 미국: 눌림목 +1.5% · 상대강도 우위만 +1.6% · 그냥 20일 고점 돌파 +1.0% (−7% 손절·+20% 익절)<br>
+    • 한국: 눌림목 +2.7% (내 매매법 청산: 슈퍼트렌드 선 손절, 2R 절반, 빨강 전환 매도) · 그냥 돌파 +3.6% (50일선까지 보유)<br>
+    • 승률은 33~44%라 손절이 자주 나와요. 손절은 꼭 지키세요.</div></details>`;
+  $("sOut").innerHTML = h;
+}
+
 function render() {
   const m = S.mkt, R = J?.markets?.[m];
   if (R && S.view === "big") return renderBig(m, R);
+  if (R && S.view === "pull") return renderPull(m, R);
   if (!R) { $("sOut").innerHTML = J && J.kind !== "cup" ? `<div class="sw-empty">새 종목 찾기(컵 위드 핸들)를 처음 계산하는 중이에요. 몇 분 뒤 다시 열어주세요.</div>` : ""; return; }
   const L = R.cups || [], bull = R.regime === "상승장", dd = R.dist_days;
   let h = `<div class="rc" style="margin-top:10px"><div><b>${m === "kr" ? "한국" : "미국"} 컵 위드 핸들</b> · ${md(R.as_of)} 종가 기준</div>

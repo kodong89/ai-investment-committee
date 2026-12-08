@@ -560,7 +560,8 @@ function finalVerdict(scores, S, M, P, ptjRes) {
   let capped = veto.length ? Math.min(total, 64) : total;
   // 시장이 약해도 종목 자체가 정배열(EMA 10>20>50>200) + 슈퍼트렌드 녹색이면 시장 상한을 풀고 비중만 절반
   let warn0 = null;
-  const stk = S.T?.st, strong = !!(stk?.green && stk?.ribbon === true);
+  // 눌림은 약세장 10년 백테스트에서 손실이라 예외 없음 (돌파·전환만)
+  const stk = S.T?.st, strong = !!(stk?.green && stk?.ribbon === true && stk?.entries?.some(e => e === "돌파" || e === "전환"));
   const half = bear && strong;
   if (bear && !strong) capped = Math.min(capped, 79);
   // 백테스트 결과: 200일선 위 + 돌파(20일 고점·신고가 5% 이내)가 겹칠 때 성과가 가장 좋음 → 둘 중 하나라도 아니면 매수 검토 대신 관심
@@ -574,8 +575,8 @@ function finalVerdict(scores, S, M, P, ptjRes) {
     : null;
   if (setup) capped = Math.min(capped, 79);
   if (st && !st.green) capped = Math.min(capped, 64); // 빨강 = 매수하지 않음
-  const market = bear && !half ? `${isKR(S.F) ? "한국" : "미국"} 시장 ${rg === "하락장" ? "하락장 · 신규 매수 중지" : "조정장 · 신규 매수 쉬기 (지수 200일선 회복 시 재개)"} · 종목이 정배열이 되면 예외` : null;
-  if (half) warn0 = `${isKR(S.F) ? "한국" : "미국"} 시장 ${rg}이지만 종목이 정배열 + 슈퍼트렌드 녹색 · 사더라도 비중 절반(${P?.size ? (P.size / 2).toFixed(1) + "%" : "권장의 1/2"})`;
+  const market = bear && !half ? `${isKR(S.F) ? "한국" : "미국"} 시장 ${rg === "하락장" ? "하락장 · 신규 매수 중지" : "조정장 · 신규 매수 쉬기 (지수 200일선 회복 시 재개)"} · 정배열 종목의 돌파·전환만 예외` : null;
+  if (half) warn0 = `${isKR(S.F) ? "한국" : "미국"} 시장 ${rg}이지만 종목이 정배열 + 슈퍼트렌드 녹색 + 돌파·전환 타점 · 사더라도 비중 절반(${P?.size ? (P.size / 2).toFixed(1) + "%" : "권장의 1/2"})`;
   const warn = warn0 ? [warn0] : [];
   for (const a of AG) if (a.warnOnly && scores[a.id] && scores[a.id].score < 45) warn.push(`${a.n.split(" ").pop()} 경고 · ${R.agents?.[a.id]?.cons?.[0] || "큰 손실 위험 요인 있음"}`);
   const band = capped >= 80 ? [half ? "매수 검토 · 비중 절반" : "매수 검토", "buy"] : capped >= 65 ? [bear ? (rg === "하락장" ? "관심 · 시장 회복 대기" : "관심 · 지수 200일선 회복 대기") : setup && total >= 80 ? setup[1] : "관심 종목", "watch"] : ["매수 제외", "out"];
