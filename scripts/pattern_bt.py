@@ -5,6 +5,8 @@
 진입: 다음 날 시가
 청산 A (오닐): −7% 손절, +20% 익절, 최대 60거래일
 청산 B (추세): −7% 손절, 이후 종가가 50일선 아래면 청산, 최대 250거래일
+청산 C (내 매매법, 눌림목만): 슈퍼트렌드 선(멀면 최근 저점·EMA20) 손절, 2R 절반 익절, 나머지 슈퍼트렌드 빨강 전환 종가 청산
+눌림목: 슈퍼트렌드 녹색 + 정배열(EMA 10>20>50>200) + EMA20·선 근처 + CCI가 0 아래로 빠졌다 오늘 반등 (종목 분석 ① 눌림과 같은 규칙)
 같은 종목·같은 패턴은 신호 뒤 20거래일 안에 다시 세지 않음
 ※ 지금 지수에 들어 있는 종목만 써서(상장폐지·탈락 종목 없음) 실제보다 좋게 나올 수 있음
 결과: pattern_bt.json
@@ -14,6 +16,8 @@ import yfinance as yf
 sys.path.insert(0, "scripts")
 import screener as SC
 import canslim as CS
+import bigcap as BC
+import backtest as B
 
 YEARS = 10
 
@@ -156,10 +160,9 @@ def variant(fit, pre, right, strict):
     return fn
 
 
-# 컵 위드 핸들 기준별 비교: 지금(엄격) / 모양 비교만 / 손잡이 규칙만 / 중간 / 예전(느슨)
-PAT = {"컵 위드 핸들": cup, "컵: 모양 비교만": variant(0.13, 1.25, 9, False), "컵: 손잡이 규칙만": variant(9, 1.25, 9, True),
-       "컵: 중간(모양 0.16·오른쪽 꺾임 40%)": variant(0.16, 1.25, 0.40, False), "컵: 예전(느슨)": variant(9, 1.25, 9, False),
-       "그냥 20일 고점 돌파": brk20}
+# 컵 위드 핸들: 사이트 기준(미국 = 손잡이 규칙, 한국 = 느슨)
+PAT = {"컵 위드 핸들(미국 기준)": variant(9, 1.25, 9, True), "컵 위드 핸들(한국 기준)": variant(9, 1.25, 9, False), "그냥 20일 고점 돌파": brk20}
+PULL = ["눌림목 (내 매매법 ①)", "눌림목 + 상대강도 우위"]
 
 
 def trade(o, h, l, c, s50, e, mode):
@@ -177,17 +180,35 @@ def trade(o, h, l, c, s50, e, mode):
     return c[k] / en - 1, k - e + 1
 
 
+def st_trade(o, h, l, c, line, trend, e, stop):
+    """내 슈퍼트렌드 매매법: 다음 날 시가 진입, 손절가 이탈 시 손절, 2R에서 절반 익절, 나머지는 종가가 슈퍼트렌드 선 아래(빨강)면 청산, 최대 250일"""
+    if e >= len(c) or stop >= o[e]:
+        return None
+    en = o[e]; risk = en - stop; t2 = en + 2 * risk; half = None
+    for k in range(e, min(len(c), e + 250)):
+        if l[k] <= stop:
+            px = min(o[k], stop); r = (px / en - 1)
+            return (0.5 * half + 0.5 * r if half is not None else r), k - e + 1
+        if half is None and h[k] >= t2:
+            half = max(o[k], t2) / en - 1
+        if trend[k] == -1:
+            r = c[k] / en - 1
+            return (0.5 * half + 0.5 * r if half is not None else r), k - e + 1
+    k = min(len(c), e + 250) - 1; r = c[k] / en - 1
+    return (0.5 * half + 0.5 * r if half is not None else r), k - e + 1
+
+
 def regime_map(idx_t):
     d = yf.download(idx_t, period=f"{YEARS + 2}y", interval="1d", auto_adjust=True, progress=False)
     cl = d["Close"]; cl = cl.iloc[:, 0] if hasattr(cl, "columns") else cl
     ds, c = cl.index.strftime("%Y-%m-%d").tolist(), cl.tolist(); s200 = sma(c, 200)
-    return {ds[k]: (s200[k] is not None and c[k] > s200[k]) for k in range(len(c))}
+    return {ds[k]: (s200[k] is not None and c[k] > s200[k]) for k in range(len(c))}, dict(zip(ds, c))
 
 
 def run(mkt, uni, idx_t, min_val):
-    data = download(list(uni)); bull = regime_map(idx_t)
+    data = download(list(uni)); bull, iclose = regime_map(idx_t)
     start = (dt.date.today() - dt.timedelta(days=365 * YEARS)).isoformat()
-    T = {p: [] for p in PAT}
+    T = {p: [] for p in list(PAT) + PULL}
     for t, (ds, o, h, l, c, v) in data.items():
         s200, s50, v50 = sma(c, 200), sma(c, 50), sma(v, 50)
         last = {p: -99 for p in PAT}
@@ -211,6 +232,40 @@ def run(mkt, uni, idx_t, min_val):
                 a, b = trade(o, h, l, c, s50, i + 1, "A"), trade(o, h, l, c, s50, i + 1, "B")
                 if a and b:
                     T[p].append({"t": t, "d": ds[i], "bull": bull.get(ds[i]), "a": a[0], "ad": a[1], "b": b[0], "bd": b[1]})
+        # ── 눌림목 (종목 분석 '내 매매법' ① 눌림과 같은 규칙) ──
+        I = B.indicators(list(zip(ds, o, h, l, c, v))); line, trend = BC.supertrend(h, l, c)
+        e10, e20, e50, e200, cci, atr = I["e10"], I["e20"], I["e50"], I["e200"], I["cci"], I["atr"]
+        lastp = -99
+        for i in range(260, len(c) - 1):
+            if ds[i] < start or i - lastp < 20 or trend[i] != 1 or not atr[i]:
+                continue
+            if not (e10[i] > e20[i] > e50[i] > e200[i]):
+                continue
+            dist = (c[i] - line[i]) / atr[i]
+            if not (min(l[i - 2:i + 1]) <= e20[i] + 0.5 * atr[i] or dist <= 2):
+                continue
+            dip = min(cci[i - 4:i])
+            if not (-250 <= dip <= 0 and cci[i] > cci[i - 1] and cci[i - 1] <= 30):
+                continue
+            if sum(c[k] * v[k] for k in range(i - 20, i)) / 20 < min_val:
+                continue
+            lastp = i
+            if dist <= 2.5:
+                stop = line[i]
+            else:
+                cand = [x for x in (min(l[i - 9:i + 1]), e20[i]) if atr[i] <= c[i] - x <= 2.2 * atr[i]]
+                stop = max(cand) if cand else c[i] - 2 * atr[i]
+            a, b2 = trade(o, h, l, c, s50, i + 1, "A"), trade(o, h, l, c, s50, i + 1, "B")
+            cm = st_trade(o, h, l, c, line, trend, i + 1, stop)
+            if not (a and b2 and cm):
+                continue
+            ix0, ix1 = iclose.get(ds[i - 63]), iclose.get(ds[i])
+            rs_up = ix0 and ix1 and (c[i] / c[i - 63] - 1) > (ix1 / ix0 - 1)
+            x = {"t": t, "d": ds[i], "bull": bull.get(ds[i]), "a": a[0], "ad": a[1], "b": b2[0], "bd": b2[1], "c": cm[0], "cd": cm[1]}
+            T[PULL[0]].append(x)
+            if rs_up:
+                T[PULL[1]].append(x)
+
     def agg(L, k):
         if not L:
             return {"n": 0}
@@ -223,11 +278,12 @@ def run(mkt, uni, idx_t, min_val):
         yrs = {}
         for x in L:
             yrs.setdefault(x["d"][:4], []).append(x["a"])
-        out[p] = {"A": agg(L, "a"), "B": agg(L, "b"), "A_bull": agg([x for x in L if x["bull"]], "a"), "A_weak": agg([x for x in L if x["bull"] is False], "a"),
+        out[p] = {"A": agg(L, "a"), "B": agg(L, "b"), "C": agg(L, "c") if L and "c" in L[0] else {"n": 0},
+                  "C_bull": agg([x for x in L if x["bull"]], "c") if L and "c" in L[0] else {"n": 0}, "A_bull": agg([x for x in L if x["bull"]], "a"), "A_weak": agg([x for x in L if x["bull"] is False], "a"),
                   "B_bull": agg([x for x in L if x["bull"]], "b"), "B_weak": agg([x for x in L if x["bull"] is False], "b"),
                   "per_year": round(len(L) / YEARS, 1), "years": {y: {"n": len(r), "avg": round(st.mean(r) * 100, 1)} for y, r in sorted(yrs.items())},
-                  "recent": [{k: (round(v * 100, 1) if k in ("a", "b") else v) for k, v in x.items()} for x in sorted(L, key=lambda x: x["d"])[-8:]]}
-        print(mkt, p, out[p]["A"], out[p]["B"], "상승장A", out[p]["A_bull"], "약세A", out[p]["A_weak"])
+                  "recent": [{k: (round(v * 100, 1) if k in ("a", "b", "c") else v) for k, v in x.items()} for x in sorted(L, key=lambda x: x["d"])[-8:]]}
+        print(mkt, p, "연", out[p]["per_year"], "A", out[p]["A"], "B", out[p]["B"], "C", out[p]["C"], "상승장A", out[p]["A_bull"], "약세A", out[p]["A_weak"], "상승장B", out[p]["B_bull"], "약세B", out[p]["B_weak"], "상승장C", out[p]["C_bull"])
     return {"stocks": len(data), "patterns": out}
 
 
