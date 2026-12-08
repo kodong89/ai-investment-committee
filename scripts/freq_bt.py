@@ -35,11 +35,19 @@ def run(mkt, top, idx_t):
                     ret = b[k][4] / en - 1; break
             if ret is None:
                 ret = b[min(len(b), i + 250) - 1][4] / en - 1
-            sig.append({"t": t, "d": b[i][0], "rr": s["rr"], "bull": bool(bull.get(b[i][0])), "ret": ret, "e": s["entries"]})
+            sig.append({"t": t, "d": b[i][0], "rr": s["rr"], "bull": bool(bull.get(b[i][0])), "ret": ret, "e": s["entries"], "adx": s["adx"]})
     res = {}
     total_days = sum(1 for d in bull if d >= start)
-    for name, cut in (("2:1", 2), ("1.5:1", 1.5), ("1:1", 1), ("손익비 안 봄", None)):
-        L = [x for x in sig if cut is None or x["rr"] is None or x["rr"] >= cut]
+    # 지금 규칙(손익비는 주의만) 기준으로 ADX 조건 비교. 같은 종목 연속 신호는 20거래일에 1번만 셈(실제 매매 횟수에 가깝게)
+    def dedup(L):
+        out, last = [], {}
+        for x in sorted(L, key=lambda x: (x["t"], x["d"])):
+            if x["t"] in last and (dt.date.fromisoformat(x["d"]) - last[x["t"]]).days < 28:
+                continue
+            last[x["t"]] = dt.date.fromisoformat(x["d"]); out.append(x)
+        return out
+    for name, lo, hi in (("ADX 안 봄", 0, 999), ("ADX 20 초과", 20, 999), ("ADX 25 초과", 25, 999), ("ADX 20 이하만", 0, 20)):
+        L = dedup([x for x in sig if lo < (x["adx"] or 0) <= hi or (lo == 0 and hi == 999)])
         r = [x["ret"] for x in L]; dd = {x["d"] for x in L}
         res[name] = {"n": len(L), "per_month": round(len(L) / 36, 1), "days_with_signal_pct": round(len(dd) / total_days * 100, 1) if total_days else None,
                      "win": round(sum(1 for v in r if v > 0) / len(r) * 100, 1) if r else None, "avg": round(st.mean(r) * 100, 2) if r else None,
