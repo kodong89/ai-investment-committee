@@ -2,7 +2,7 @@ name: 차트 패턴 백테스트
 on:
   workflow_dispatch:
   push:
-    paths: ["scripts/pattern_bt.py", "scripts/canslim.py", ".github/workflows/pattern_bt.yml"]
+    paths: ["scripts/pattern_bt.py", "scripts/canslim.py", "scripts/surgepull.py", ".github/workflows/pattern_bt.yml"]
 permissions:
   contents: write
 jobs:

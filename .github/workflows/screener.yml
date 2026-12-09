@@ -2,7 +2,7 @@ name: 종목 찾기 (한국·미국)
 on:
   workflow_dispatch:
   push:
-    paths: ["scripts/screener.py", "scripts/canslim.py", "scripts/bigcap.py", ".github/workflows/screener.yml"]
+    paths: ["scripts/screener.py", "scripts/canslim.py", "scripts/bigcap.py", "scripts/surgepull.py", ".github/workflows/screener.yml"]
   schedule:
     - cron: "41 7 * * 1-5"    # 한국 장 마감 후 (KST 16:41)
     - cron: "13 10 * * 1-5"   # 예비 (KST 19:13) — GitHub 예약 실행이 밀리거나 빠지는 경우 대비

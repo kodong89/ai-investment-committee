@@ -325,6 +325,7 @@ def cs_card(t, b, p, meta, mkt, rs, reg, flow):
 
 # ── 시가총액 상위 20 매수 점검 ──────────────────────────────
 import bigcap as BC
+import surgepull as SPL
 
 
 def kr_val(code):
@@ -418,7 +419,7 @@ def run_market(mkt, uni, idx_t, min_val):
     # 교과서 U자와의 비교(fit)는 둘 다 걸러내지 않고 카드에 참고로만 표시
     CS.FIT_MAX, CS.PRE_MIN, CS.RIGHT_MAX = 9.0, 1.25, 9.0
     CS.HANDLE_STRICT = mkt == "us"
-    cards, found, scanned, pulls = [], 0, 0, []
+    cards, found, scanned, pulls, surges = [], 0, 0, [], []
     for t, b in data.items():
         try:
             c = [x[4] for x in b]; v = [x[5] for x in b]
@@ -434,6 +435,13 @@ def run_market(mkt, uni, idx_t, min_val):
                     pulls.append((t, b, stc))
             except Exception as e:
                 print("pull err", t, e)
+            try:   # 장대양봉 후 눌림 (그림 모양)
+                A = SPL.prep([x[1] for x in b], [x[2] for x in b], [x[3] for x in b], c, v)
+                sp = SPL.detect(A, len(c) - 1, kr=mkt == "kr")
+                if sp:
+                    surges.append((t, b, A, sp))
+            except Exception as e:
+                print("surge err", t, e)
             p = CS.scan(b)
             if not p or p["grade"] == 9:
                 continue
@@ -455,13 +463,30 @@ def run_market(mkt, uni, idx_t, min_val):
         pull_cards.append({"ticker": t, "code": meta.get("code", t), "name": meta["name"], "ind": meta.get("sub") if mkt == "us" else meta.get("sector"), "sec": meta.get("sector"),
                            "price": round(b[-1][4], 2), "rs": rs.get(t), "r3": round(stc["r3"] * 100, 1), "st": {k: v for k, v in stc.items() if k != "r3"},
                            "tier": 0 if reg == "상승장" else 1, "verdict": "눌림 매수 타점" if reg == "상승장" else "시장 약세 · 눌림은 대기"})
+    # 장대양봉 후 눌림: 오늘 반등 양봉 먼저, 그다음 상대강도 순. 상승장일 때만 매수
+    surges.sort(key=lambda x: (not x[3]["bounce"], -rs.get(x[0], 0)))
+    surge_cards = []
+    for t, b, A, sp in surges[:12]:
+        meta = uni[t]; n = len(b) - 1; k0 = max(0, sp["s"] - 8)
+        r2 = lambda x: None if x is None else round(x, 4)
+        if sp["bounce"]:
+            verdict, tier = ("매수 타점", 0) if reg == "상승장" else ("반등했지만 시장 약세 · 대기", 1)
+        else:
+            verdict, tier = "이평선 도착 · 반등 양봉 대기", 2
+        surge_cards.append({"ticker": t, "code": meta.get("code", t), "name": meta["name"], "ind": meta.get("sub") if mkt == "us" else meta.get("sector"), "sec": meta.get("sector"),
+            "price": round(b[-1][4], 2), "rs": rs.get(t), "verdict": verdict, "tier": tier, "bounce": sp["bounce"], "days": sp["days"], "gain": round(sp["gain"] * 100, 1),
+            "svr": round(sp["svr"], 1), "depth": round(sp["depth"] * 100, 1), "pvr": round(sp["pvr"], 2), "ma": sp["ma"], "stop": round(sp["stop"], 2), "peak": round(sp["peak"], 2),
+            "rr": None if sp["rr"] is None else round(sp["rr"], 1),
+            "bars": {"o": [r2(x) for x in A["o"][k0:]], "h": [r2(x) for x in A["h"][k0:]], "l": [r2(x) for x in A["l"][k0:]], "c": [r2(x) for x in A["c"][k0:]],
+                     "m": [r2(x) for x in A["m20" if sp["ma"] == "20일선" else "m10"][k0:]], "s": sp["s"] - k0}})
+    print(mkt, "장대양봉 후 눌림", len(surges), [(x["name"][:12], x["verdict"]) for x in surge_cards[:5]])
     print(mkt, "눌림목", len(pulls), [(x["name"][:12], x["rs"]) for x in pull_cards[:5]])
     try:
         top20 = big20(mkt, data, uni, reg, idx)
     except Exception as e:
         print("시총20 실패", e); top20 = []
     return {"regime": reg, "dist_days": dist_days(idx), "universe_n": len(uni), "data_n": len(data), "scanned": scanned, "found": found, "big20": top20,
-            "as_of": max((b[-1][0] for b in data.values()), default=None), "strict_handle": CS.HANDLE_STRICT, "cups": cards[:30], "pulls": pull_cards, "pull_n": len(pulls)}
+            "as_of": max((b[-1][0] for b in data.values()), default=None), "strict_handle": CS.HANDLE_STRICT, "cups": cards[:30], "pulls": pull_cards, "pull_n": len(pulls), "surges": surge_cards, "surge_n": len(surges)}
 
 
 def main():

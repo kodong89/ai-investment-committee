@@ -17,6 +17,7 @@ sys.path.insert(0, "scripts")
 import screener as SC
 import canslim as CS
 import bigcap as BC
+import surgepull as SPL
 import backtest as B
 
 YEARS = 10
@@ -162,7 +163,7 @@ def variant(fit, pre, right, strict):
 
 # 컵 위드 핸들: 사이트 기준(미국 = 손잡이 규칙, 한국 = 느슨)
 PAT = {"컵 위드 핸들(미국 기준)": variant(9, 1.25, 9, True), "컵 위드 핸들(한국 기준)": variant(9, 1.25, 9, False), "그냥 20일 고점 돌파": brk20}
-PULL = ["눌림목 (내 매매법 ①)", "눌림목 + 상대강도 우위"]
+PULL = ["눌림목 (내 매매법 ①)", "눌림목 + 상대강도 우위", "장대양봉 후 눌림 (반등 양봉)"]
 
 
 def trade(o, h, l, c, s50, e, mode):
@@ -195,6 +196,24 @@ def st_trade(o, h, l, c, line, trend, e, stop):
             r = c[k] / en - 1
             return (0.5 * half + 0.5 * r if half is not None else r), k - e + 1
     k = min(len(c), e + 250) - 1; r = c[k] / en - 1
+    return (0.5 * half + 0.5 * r if half is not None else r), k - e + 1
+
+
+def peak_trade(o, h, l, c, m20, e, stop, peak):
+    """눌림 최저가 아래 손절, 직전 고점 닿으면 절반 익절, 나머지는 종가가 20일선 아래면 청산, 최대 60일"""
+    if e >= len(c) or stop >= o[e]:
+        return None
+    en = o[e]; half = None
+    for k in range(e, min(len(c), e + 60)):
+        if l[k] <= stop:
+            r = min(o[k], stop) / en - 1
+            return (0.5 * half + 0.5 * r if half is not None else r), k - e + 1
+        if half is None and peak > en and h[k] >= peak:
+            half = max(o[k], peak) / en - 1
+        if m20[k] and c[k] < m20[k]:
+            r = c[k] / en - 1
+            return (0.5 * half + 0.5 * r if half is not None else r), k - e + 1
+    k = min(len(c), e + 60) - 1; r = c[k] / en - 1
     return (0.5 * half + 0.5 * r if half is not None else r), k - e + 1
 
 
@@ -265,6 +284,20 @@ def run(mkt, uni, idx_t, min_val):
             T[PULL[0]].append(x)
             if rs_up:
                 T[PULL[1]].append(x)
+
+        # ── 장대양봉 후 눌림: 반등 양봉 날 신호. 청산 C = 눌림 최저가 −1% 손절, 직전 고점에서 절반, 나머지는 종가 20일선 이탈 ──
+        A = SPL.prep(o, h, l, c, v); last_s = -99
+        for i in range(260, len(c) - 1):
+            if ds[i] < start or i - last_s < 10:
+                continue
+            sp = SPL.detect(A, i, kr=mkt == "kr")
+            if not sp or not sp["bounce"] or sum(c[k] * v[k] for k in range(i - 20, i)) / 20 < min_val:
+                continue
+            last_s = i
+            a, b2 = trade(o, h, l, c, s50, i + 1, "A"), trade(o, h, l, c, s50, i + 1, "B")
+            cm = peak_trade(o, h, l, c, A["m20"], i + 1, sp["stop"], sp["peak"])
+            if a and b2 and cm:
+                T[PULL[2]].append({"t": t, "d": ds[i], "bull": bull.get(ds[i]), "a": a[0], "ad": a[1], "b": b2[0], "bd": b2[1], "c": cm[0], "cd": cm[1]})
 
     def agg(L, k):
         if not L:
