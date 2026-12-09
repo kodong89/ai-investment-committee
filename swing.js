@@ -117,7 +117,7 @@ function pullCard(x, i, m) {
 // ── 장대양봉 후 눌림 (그림 모양): 캔들 미니 차트 + 이평선 ──
 function candles(B, x) {
   const n = B.c.length; if (!n) return "";
-  const W = 300, H = 92, all = [...B.h, ...B.l, ...B.m.filter(v => v != null), x.stop, x.peak], lo = Math.min(...all), hi = Math.max(...all);
+  const W = 300, H = 92, all = [...B.h, ...B.l, ...B.m.filter(v => v != null), x.stop, x.peak, ...(x.sup != null ? [x.sup] : [])], lo = Math.min(...all), hi = Math.max(...all);
   const y = v => (H - 6 - (v - lo) / (hi - lo || 1) * (H - 12)).toFixed(1), bw = W / n, X = i => (i + 0.5) * bw;
   let g = "";
   for (let i = 0; i < n; i++) {
@@ -130,6 +130,7 @@ function candles(B, x) {
   return `<svg viewBox="0 0 ${W} ${H}" class="cupsv" style="height:92px" preserveAspectRatio="none" aria-label="장대양봉 후 눌림 차트">
     <polyline points="${mp}" fill="none" stroke="#0f1a17" stroke-width="1.6"/>
     <line x1="0" x2="${W}" y1="${y(x.stop)}" y2="${y(x.stop)}" stroke="#d9472f" stroke-dasharray="3 3" stroke-width="1"/>
+    ${x.sup != null ? `<line x1="0" x2="${W}" y1="${y(x.sup)}" y2="${y(x.sup)}" stroke="#b07a00" stroke-dasharray="5 3" stroke-width="1.2"/>` : ""}
     ${g}
     <circle cx="${X(n - 1).toFixed(1)}" cy="${y(B.l[n - 1])}" r="9" fill="none" stroke="#b04fd9" stroke-width="2" stroke-dasharray="3 2"/></svg>`;
 }
@@ -138,7 +139,7 @@ function surgeCard(x, i, m) {
   return `<button type="button" class="pc" data-t="${esc(code(x, m))}">
     <div class="hd"><span style="font:900 18px 'Inter Tight';color:#00463c;min-width:18px">${i + 1}</span><span class="nm">${esc(x.name)}${kind(x) ? ` <small>${esc(kind(x))}</small>` : ""} <small>${esc(code(x, m))}</small></span>
       <span class="bd ${x.tier === 0 ? "go" : ""}">${esc(x.verdict)}</span><span style="margin-left:auto;font:900 13px 'Inter Tight';color:#5b6b66">상대강도 <b style="font-size:17px;color:#00463c">${x.rs ?? "—"}</b></span></div>
-    <div class="ln" style="font-size:13px;font-weight:700;color:${x.bounce ? "#1d9a64" : "#7a5200"}">${x.days}일 전 장대양봉 +${x.gain}% (거래량 ${x.svr}배) → ${x.depth}% 눌림 → ${esc(x.ma)} 닿음 · ${x.bounce ? "오늘 반등 양봉" : "아직 반등 전"}</div>
+    <div class="ln" style="font-size:13px;font-weight:700;color:${x.bounce ? "#1d9a64" : "#7a5200"}">${x.days}일 전 장대양봉 +${x.gain}% (거래량 ${x.svr}배) → ${x.depth}% 눌림 → 지지선(${esc(x.ma)} ${money(x.sup ?? 0, m)}) 도착 · ${x.bounce ? "오늘 반등 양봉" : "아직 반등 전"}</div>
     ${candles(x.bars, x)}
     <div class="grid"><div>현재가<b>${money(px, m)}</b></div><div>손절 <small style="font-size:11px">눌림 저점 아래</small><b style="color:#d9472f">${money(x.stop, m)} (${pc(x.stop)})</b></div>
       <div>1차 목표 <small style="font-size:11px">직전 고점</small><b style="color:#1d9a64">${money(x.peak, m)} (${pc(x.peak)})</b></div><div>손익비<b style="color:${(x.rr ?? 0) >= 2 ? "#1d9a64" : "#7a5200"}">${x.rr ?? "—"} : 1</b></div></div>
@@ -151,10 +152,10 @@ function renderPull(m, R) {
   const BUY = S2.filter(x => x.tier === 0), WAIT = S2.filter(x => x.tier !== 0);
   let h = `<div class="rc" style="margin-top:10px"><div><b>${m === "kr" ? "한국" : "미국"} 눌림목</b> · ${md(R.as_of)} 종가 기준</div>
     <div style="font-size:13px;margin-top:4px">${bull ? "🟢 시장: 지수가 200일선 위 · 눌림 매수 가능" : `🔴 시장: ${esc(R.regime || "약세")} · 눌림은 상승장에서만 사요`}</div>
-    <div style="font-size:12px;color:#5b6b66;margin-top:4px">거래량 실린 장대양봉으로 급등 → 거래량 줄며 며칠 눌림 → 올라오는 10일·20일선에 닿고 반등 양봉이 나온 종목. 오늘 ${R.surge_n}종목.</div></div>`;
+    <div style="font-size:12px;color:#5b6b66;margin-top:4px">거래량 실린 장대양봉으로 급등 → 거래량 줄며 며칠 눌림 → 지지선(10일·20일선, 장대양봉이 뚫은 직전 저항, 장대양봉 몸통 절반)까지 내려온 종목. 오늘 ${R.surge_n}종목. 차트의 노란 점선이 지지선, 빨간 점선이 손절선이에요.</div></div>`;
   h += BUY.length ? `<div class="sw-h">🟢 지금 매수해도 되는 눌림목 ${BUY.length}개 <small>오늘 이평선에서 반등 양봉</small></div>` + BUY.map((x, i) => surgeCard(x, i, m)).join("")
     : `<div class="sw-empty"><b>오늘은 매수해도 되는 눌림목이 없어요.</b><br>${bull ? "이평선에서 반등 양봉이 나온 종목이 없어요." : "눌림은 상승장에서만 사요. 지수가 200일선 위로 올라오면 다시 매수 목록에 떠요."}</div>`;
-  if (WAIT.length) h += `<details class="ngw"><summary>대기 중 ${WAIT.length}개 <small>반등 양봉 대기 · 시장 약세</small></summary>${WAIT.map((x, i) => surgeCard(x, i, m)).join("")}</details>`;
+  if (WAIT.length) h += `<div class="sw-h">🟡 지지선에서 눌리는 중 ${WAIT.length}개 <small>지지선에서 반등 양봉이 나오는 날이 매수${bull ? "" : " · 시장 약세라 상승장 전환까지 대기"}</small></div>` + WAIT.map((x, i) => surgeCard(x, i, m)).join("");
   if (L.length) h += `<details class="ngw"><summary>슈퍼트렌드 눌림 ${L.length}개 <small>내 매매법 ① · ${bull ? "상승장" : "시장 약세라 대기"}</small></summary>${L.map((x, i) => pullCard(x, i, m)).join("")}</details>`;
   $("sOut").innerHTML = h;
 }
