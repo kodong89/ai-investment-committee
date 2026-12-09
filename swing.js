@@ -122,12 +122,8 @@ function renderPull(m, R) {
     <div style="font-size:12px;color:#5b6b66;margin-top:4px">내 매매법 ① 눌림: 슈퍼트렌드 녹색 + 정배열(EMA 10>20>50>200) + EMA20·선 근처까지 눌림 + CCI가 0 아래로 빠졌다 오늘 반등. 오늘 ${R.pull_n ?? L.length}종목 중 상대강도 높은 10개.</div></div>`;
   if (!L.length) h += `<div class="sw-empty">오늘은 눌림 신호가 나온 종목이 없어요.</div>`;
   else if (bull) h += `<div class="sw-h">🟢 지금 매수해도 되는 눌림목 ${L.length}개 <small>상대강도 높은 순</small></div>` + L.map((x, i) => pullCard(x, i, m)).join("");
-  else h += `<div class="sw-empty"><b>오늘은 매수해도 되는 눌림목이 없어요.</b><br>시장이 약할 때 눌림 매수는 10년 백테스트에서 손실이었어요(미국 −0.8%, 한국 −0.6%). 지수가 200일선 위로 올라오면 다시 매수 목록에 떠요.</div>
+  else h += `<div class="sw-empty"><b>오늘은 매수해도 되는 눌림목이 없어요.</b><br>눌림은 상승장에서만 사요. 지수가 200일선 위로 올라오면 다시 매수 목록에 떠요.</div>
     <details class="ngw"><summary>오늘 눌림 신호 ${L.length}개 보기 <small>시장 약세라 대기 · 참고용</small></summary>${L.map((x, i) => pullCard(x, i, m)).join("")}</details>`;
-  h += `<details class="pc" style="cursor:default;margin-top:14px"><summary style="font-weight:800">10년 백테스트 (상승장, 거래 1번당 평균)</summary><div class="ln" style="font-size:12.5px">
-    • 미국: 눌림목 +1.5% · 상대강도 우위만 +1.6% · 그냥 20일 고점 돌파 +1.0% (−7% 손절·+20% 익절)<br>
-    • 한국: 눌림목 +2.7% (내 매매법 청산: 슈퍼트렌드 선 손절, 2R 절반, 빨강 전환 매도) · 그냥 돌파 +3.6% (50일선까지 보유)<br>
-    • 승률은 33~44%라 손절이 자주 나와요. 손절은 꼭 지키세요.</div></details>`;
   $("sOut").innerHTML = h;
 }
 
@@ -152,11 +148,11 @@ function render() {
     G.map(([gs, t, sub]) => { const P = OK.filter(x => gs.includes(x.grade)); return P.length ? `<div class="sw-h">${t} <small>${sub}</small></div>` + P.map(x => card(x, k++, m)).join("") : ""; }).join("") + `</details>`;
   if (NG.length) h += `<details class="ngw"><summary>패턴만 있는 종목 ${NG.length}개 <small>실적·상대강도 미달 · 참고용</small></summary>${NG.map(x => card(x, k++, m)).join("")}</details>`;
   h += `<details class="pc" style="cursor:default;margin-top:14px"><summary style="font-weight:800">찾는 기준</summary><div class="ln" style="font-size:12.5px">
-    • 컵: 25% 넘게 오른 뒤 12~38% 조정, 7주~1년에 걸쳐 U자로 회복(왼쪽 고점의 90% 이상). 교과서 U자 곡선과 얼마나 비슷한지는 카드에 참고로 표시(10년 백테스트에서 모양이 예쁘다고 더 잘 오르지는 않았어요)<br>
-    • 손잡이: ${R.strict_handle ? "컵 위쪽에서 1주 이상, 2~12% 살짝 흘러내리며 거래량이 줄어야 완성 (미국은 이 조건이 성과를 2배로 올렸어요)" : "컵 위쪽 절반에서 1주 이상, 15% 이내로 쉬면 완성 (한국은 조건을 느슨하게 둔 쪽이 성과가 좋았어요)"}<br>
+    • 컵: 25% 넘게 오른 뒤 12~38% 조정, 7주~1년에 걸쳐 U자로 회복(왼쪽 고점의 90% 이상). 교과서 U자 곡선과 얼마나 비슷한지는 카드에 참고로 표시<br>
+    • 손잡이: ${R.strict_handle ? "컵 위쪽에서 1주 이상, 2~12% 살짝 흘러내리며 거래량이 줄어야 완성" : "컵 위쪽 절반에서 1주 이상, 15% 이내로 쉬면 완성"}<br>
     • 매수점: 손잡이 최고가. 종가로 넘고 거래량이 50일 평균 1.4배 이상이면 돌파, 피벗 +5%까지만 매수<br>
     • C 최근 분기 이익 +10% 이상 또는 매출 +15% 이상 · A 최근 1년 EPS 증가 · N 52주 고점 근처 · S 돌파 거래량 · L 상대강도 60 이상(전체 종목 대비 1년 수익률 순위) · I 기관·외국인 매수 · M 지수 200일선 위<br>
-    • 매도: 매수가 −7%면 손절, 그 뒤로는 익절 없이 들고 가다가 종가가 50일선 아래로 내려가면 매도. 10년 백테스트(한국 상승장)에서 +20% 익절보다 거래당 수익이 훨씬 컸어요(+1.6% → +11.2%). 대신 승률은 약 30%라 손절이 자주 나와요.<br>
+    • 매도: 매수가 −7%면 손절, 그 뒤로는 익절 없이 들고 가다가 종가가 50일선 아래로 내려가면 매도<br>
     • 종목을 누르면 7인 위원회와 내 슈퍼트렌드 판정도 볼 수 있어요.</div></details>
     <p style="font-size:12px;color:var(--lime);opacity:.75;margin-top:12px">매일 장 마감 후 자동 계산(한국 16:40, 미국 07:30 무렵).</p>`;
   $("sOut").innerHTML = h;
