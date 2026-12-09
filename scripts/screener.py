@@ -472,13 +472,13 @@ def run_market(mkt, uni, idx_t, min_val):
         if sp["bounce"]:
             verdict, tier = ("매수 타점", 0) if reg == "상승장" else ("반등했지만 시장 약세 · 대기", 1)
         else:
-            verdict, tier = "이평선 도착 · 반등 양봉 대기", 2
+            verdict, tier = "지지선에서 눌리는 중", 2
         surge_cards.append({"ticker": t, "code": meta.get("code", t), "name": meta["name"], "ind": meta.get("sub") if mkt == "us" else meta.get("sector"), "sec": meta.get("sector"),
             "price": round(b[-1][4], 2), "rs": rs.get(t), "verdict": verdict, "tier": tier, "bounce": sp["bounce"], "days": sp["days"], "gain": round(sp["gain"] * 100, 1),
-            "svr": round(sp["svr"], 1), "depth": round(sp["depth"] * 100, 1), "pvr": round(sp["pvr"], 2), "ma": sp["ma"], "stop": round(sp["stop"], 2), "peak": round(sp["peak"], 2),
+            "svr": round(sp["svr"], 1), "depth": round(sp["depth"] * 100, 1), "pvr": round(sp["pvr"], 2), "ma": sp["ma"], "sup": round(sp["sup"], 2), "stop": round(sp["stop"], 2), "peak": round(sp["peak"], 2),
             "rr": None if sp["rr"] is None else round(sp["rr"], 1),
             "bars": {"o": [r2(x) for x in A["o"][k0:]], "h": [r2(x) for x in A["h"][k0:]], "l": [r2(x) for x in A["l"][k0:]], "c": [r2(x) for x in A["c"][k0:]],
-                     "m": [r2(x) for x in A["m20" if sp["ma"] == "20일선" else "m10"][k0:]], "s": sp["s"] - k0}})
+                     "m": [r2(x) for x in A["m20" if sp["ma"] != "10일선" else "m10"][k0:]], "s": sp["s"] - k0}})
     print(mkt, "장대양봉 후 눌림", len(surges), [(x["name"][:12], x["verdict"]) for x in surge_cards[:5]])
     print(mkt, "눌림목", len(pulls), [(x["name"][:12], x["rs"]) for x in pull_cards[:5]])
     try:

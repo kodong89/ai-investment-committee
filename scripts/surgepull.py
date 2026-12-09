@@ -1,10 +1,10 @@
 """장대양봉 후 눌림 (그림 모양): 거래량 실린 장대양봉으로 급등 → 며칠 거래량 줄며 눌림 → 올라오는 이동평균선(10일·20일)에 닿고 반등 양봉
 
-  장대양봉   3~12일 전. 하루 +6% 이상, 몸통이 ATR 1.5배 이상, 거래량 50일 평균 2배 이상, 종가가 그날 위쪽 30% 안
+  장대양봉   3~15일 전. 하루 +6% 이상, 몸통이 ATR 1.5배 이상, 거래량 50일 평균 2배 이상, 종가가 그날 위쪽 30% 안
   눌림       급등 뒤 고점에서 4~25% 조정, 장대양봉 시가 아래로는 안 빠짐, 눌리는 동안 거래량은 장대양봉 날의 60% 이하
-  이평선     20일선이 올라가는 중, 최근 3일 안에 10일선이나 20일선에 닿음(2% 이내), 그 아래로 1% 넘게 종가 마감한 날 없음
+  지지선     20일선이 올라가는 중. 최근 2일 안에 지지선(10일선·20일선·장대양봉이 뚫은 직전 저항·장대양봉 몸통 절반) 2% 안까지 내려옴, 그 아래로 1% 넘게 종가 마감한 날 없음
   타점       오늘 양봉(종가 > 시가, 종가 > 어제 종가) = 반등 첫날 매수. 아직 음봉이면 '반등 대기'
-  손절       눌림 최저가 −1%   목표  직전 고점(급등 뒤 최고가)
+  손절       눌림 최저가와 지지선 중 낮은 쪽 −1%   목표  직전 고점(급등 뒤 최고가)
 """
 
 
@@ -47,7 +47,7 @@ def detect(A, n, kr=False):
     if n < 70 or not m20[n] or not m20[n - 5] or m20[n] <= m20[n - 5]:
         return None
     gmin = 0.08 if kr else 0.06
-    for s in range(n - 3, n - 13, -1):
+    for s in range(n - 3, n - 16, -1):
         if not atr[s - 1] or not v50[s - 1]:
             continue
         if c[s] / c[s - 1] - 1 < gmin or c[s] - o[s] < 1.5 * atr[s - 1] or v[s] < 2 * v50[s - 1]:
@@ -64,18 +64,15 @@ def detect(A, n, kr=False):
         pv = sum(v[p + 1:n]) / max(1, n - 1 - p) if n - 1 > p else v[n]
         if pv > 0.6 * v[s]:
             return None
-        # 이평선 닿음 + 그 아래로 크게 마감하지 않음
-        touch = None
-        for k in range(n - 2, n + 1):
-            for nm, m in (("10일선", m10), ("20일선", m20)):
-                if m[k] and l[k] <= m[k] * 1.02:
-                    touch = touch or nm
-        if not touch:
+        # 지지선: 10일선 · 20일선 · 장대양봉이 뚫은 직전 저항(그 전 20일 고점) · 장대양봉 몸통 절반
+        # 최근 2일 안에 지지선 2% 안까지 내려왔고, 눌리는 동안 종가가 그 지지선 아래로 1% 넘게 빠진 날이 없어야 함
+        sups = [("10일선", m10[n]), ("20일선", m20[n]), ("돌파한 저항", max(h[s - 20:s])), ("장대양봉 절반", (o[s] + c[s]) / 2)]
+        ok = [(nm, x) for nm, x in sups if x and x < h[p] and min(l[n - 1:n + 1]) <= x * 1.02 and all(c[k] >= x * 0.99 for k in range(p + 1, n + 1))]
+        if not ok:
             return None
-        if any(c[k] < m20[k] * 0.99 for k in range(p + 1, n + 1)):
-            return None
+        touch, sup = max(ok, key=lambda z: z[1])
         bounce = c[n] > o[n] and c[n] > c[n - 1]
-        stop = lo * 0.99
+        stop = min(lo, sup) * 0.99
         return {"s": s, "p": p, "gain": c[s] / c[s - 1] - 1, "svr": v[s] / v50[s - 1], "peak": h[p], "low": lo, "depth": depth, "pvr": pv / v[s],
-                "ma": touch, "bounce": bounce, "stop": stop, "rr": (h[p] - c[n]) / (c[n] - stop) if c[n] > stop else None, "days": n - s}
+                "ma": touch, "sup": sup, "bounce": bounce, "stop": stop, "rr": (h[p] - c[n]) / (c[n] - stop) if c[n] > stop else None, "days": n - s}
     return None
