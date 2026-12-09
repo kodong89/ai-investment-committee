@@ -1,6 +1,7 @@
 """종목 찾기 (한국·미국 따로): 윌리엄 오닐 컵 위드 핸들 + CAN SLIM
 
-대상: 미국 S&P500 + S&P400 중형주 + 나스닥100, 한국 코스피 시총 상위 200 + 코스닥 상위 300 (ETF·우선주·스팩 제외)
+대상: 미국 S&P500 + 나스닥100, 한국 코스피 시총 상위 200 + 코스닥 상위 300 (ETF·우선주·스팩 제외)
+   대형주만: 미국 시가총액 100억 달러 이상, 한국 1조원 이상 (시총 상위 20 제외 모든 화면)
 1. 거래대금 충분, 200일선 위, 52주 고점 −30% 이내인 종목만 검사
 2. 컵 위드 핸들 패턴 찾기 (scripts/canslim.py): 오늘 돌파 / 최근 5일 안 돌파 후 매수 범위 / 돌파 임박 / 손잡이 완성 / 손잡이 만드는 중
 3. 패턴이 나온 종목만 실적·수급 조회 → C 분기 이익 · A 연간 이익 · N 신고가 · S 거래량 · L 상대강도 · I 수급 · M 시장(지수 200일선·분산일)
@@ -43,15 +44,6 @@ def us_universe():
             out[str(r["Symbol"]).replace(".", "-")] = {"name": str(r["Security"]), "sector": str(r.get("GICS Sector", "")), "sub": str(r.get("GICS Sub-Industry", ""))}
     except Exception as e:
         print("S&P500 목록 실패", e)
-    try:  # 오닐식 성장주는 중형주에서 많이 나와서 S&P 400 중형주도 포함
-        t = pd.read_html(io.StringIO(get("https://en.wikipedia.org/wiki/List_of_S%26P_400_companies")))[0]
-        cols = {str(c).lower(): c for c in t.columns}
-        sym = cols.get("symbol") or cols.get("ticker symbol") or cols.get("ticker")
-        for _, r in t.iterrows():
-            out.setdefault(str(r[sym]).replace(".", "-"), {"name": str(r.get(cols.get("security", sym), "")), "sector": str(r.get(cols.get("gics sector", sym), "")),
-                                                          "sub": str(r.get(cols.get("gics sub-industry", sym), ""))})
-    except Exception as e:
-        print("S&P400 목록 실패", e)
     try:
         for t in pd.read_html(io.StringIO(get("https://en.wikipedia.org/wiki/Nasdaq-100"))):
             cols = {str(c).lower(): c for c in t.columns}
@@ -323,6 +315,22 @@ def cs_card(t, b, p, meta, mkt, rs, reg, flow):
 
 
 
+# ── 대형주만: 미국 100억 달러, 한국 1조원(네이버 시총 단위 억원) 이상 ──
+MIN_CAP = {"us": 10e9, "kr": 10000}
+_CAP = {}
+
+
+def big_enough(t, mkt, meta):
+    if mkt == "kr":
+        return (meta.get("mcap") or 0) >= MIN_CAP["kr"]
+    if t not in _CAP:
+        try:
+            _CAP[t] = float(yf.Ticker(t).fast_info["marketCap"] or 0)
+        except Exception:
+            _CAP[t] = None
+    return _CAP[t] is None or _CAP[t] >= MIN_CAP["us"]   # 조회 실패면 통과 (S&P500·나스닥100이라 대부분 대형주)
+
+
 # ── 시가총액 상위 20 매수 점검 ──────────────────────────────
 import bigcap as BC
 import surgepull as SPL
@@ -425,6 +433,8 @@ def run_market(mkt, uni, idx_t, min_val):
             c = [x[4] for x in b]; v = [x[5] for x in b]
             if sum(c[k] * v[k] for k in range(-20, 0)) / 20 < min_val:
                 continue
+            if mkt == "kr" and not big_enough(t, mkt, uni[t]):   # 한국은 시총을 이미 알아서 여기서 바로 거름
+                continue
             s200 = sum(c[-200:]) / 200
             if c[-1] < s200 or c[-1] < 0.70 * max(x[2] for x in b[-252:]):
                 continue
@@ -432,14 +442,16 @@ def run_market(mkt, uni, idx_t, min_val):
             try:   # 눌림목: 종목 분석 '내 매매법' ① 눌림과 같은 규칙
                 stc = BC.st_check(b)
                 if stc["green"] and stc["ribbon"] and "눌림" in stc["entries"]:
-                    pulls.append((t, b, stc))
+                    if big_enough(t, mkt, uni[t]):
+                        pulls.append((t, b, stc))
             except Exception as e:
                 print("pull err", t, e)
             try:   # 장대양봉 후 눌림 (그림 모양)
                 A = SPL.prep([x[1] for x in b], [x[2] for x in b], [x[3] for x in b], c, v)
                 sp = SPL.detect(A, len(c) - 1, kr=mkt == "kr")
                 if sp:
-                    surges.append((t, b, A, sp))
+                    if big_enough(t, mkt, uni[t]):
+                        surges.append((t, b, A, sp))
             except Exception as e:
                 print("surge err", t, e)
             p = CS.scan(b)
@@ -450,6 +462,8 @@ def run_market(mkt, uni, idx_t, min_val):
             up = sum(v[k] for k in range(n - 49, n + 1) if c[k] > c[k - 1]); dn = sum(v[k] for k in range(n - 49, n + 1) if c[k] < c[k - 1])
             p["ud"] = up / dn if dn else None
             flow = naver_flow(uni[t]["code"]) if mkt == "kr" else {}
+            if not big_enough(t, mkt, uni[t]):
+                continue
             cards.append(cs_card(t, b, p, uni[t], mkt, rs.get(t, 50), reg, flow))
         except Exception as e:
             print("cup err", t, e)

@@ -152,7 +152,7 @@ function renderPull(m, R) {
   const BUY = S2.filter(x => x.tier === 0), WAIT = S2.filter(x => x.tier !== 0);
   let h = `<div class="rc" style="margin-top:10px"><div><b>${m === "kr" ? "한국" : "미국"} 눌림목</b> · ${md(R.as_of)} 종가 기준</div>
     <div style="font-size:13px;margin-top:4px">${bull ? "🟢 시장: 지수가 200일선 위 · 눌림 매수 가능" : `🔴 시장: ${esc(R.regime || "약세")} · 눌림은 상승장에서만 사요`}</div>
-    <div style="font-size:12px;color:#5b6b66;margin-top:4px">거래량 실린 장대양봉으로 급등 → 거래량 줄며 며칠 눌림 → 지지선(10일·20일선, 장대양봉이 뚫은 직전 저항, 장대양봉 몸통 절반)까지 내려온 종목. 오늘 ${R.surge_n}종목. 차트의 노란 점선이 지지선, 빨간 점선이 손절선이에요.</div></div>`;
+    <div style="font-size:12px;color:#5b6b66;margin-top:4px">거래량 실린 장대양봉으로 급등 → 거래량 줄며 며칠 눌림 → 지지선(10일·20일선, 장대양봉이 뚫은 직전 저항, 장대양봉 몸통 절반)까지 내려온 종목. 오늘 ${R.surge_n}종목. 대형주(${m === "kr" ? "시총 1조원" : "시총 100억 달러"} 이상)만. 차트의 노란 점선이 지지선, 빨간 점선이 손절선이에요.</div></div>`;
   h += BUY.length ? `<div class="sw-h">🟢 지금 매수해도 되는 눌림목 ${BUY.length}개 <small>오늘 이평선에서 반등 양봉</small></div>` + BUY.map((x, i) => surgeCard(x, i, m)).join("")
     : `<div class="sw-empty"><b>오늘은 매수해도 되는 눌림목이 없어요.</b><br>${bull ? "이평선에서 반등 양봉이 나온 종목이 없어요." : "눌림은 상승장에서만 사요. 지수가 200일선 위로 올라오면 다시 매수 목록에 떠요."}</div>`;
   if (WAIT.length) h += `<div class="sw-h">🟡 지지선에서 눌리는 중 ${WAIT.length}개 <small>지지선에서 반등 양봉이 나오는 날이 매수${bull ? "" : " · 시장 약세라 상승장 전환까지 대기"}</small></div>` + WAIT.map((x, i) => surgeCard(x, i, m)).join("");
@@ -168,7 +168,7 @@ function render() {
   const L = R.cups || [], bull = R.regime === "상승장", dd = R.dist_days;
   let h = `<div class="rc" style="margin-top:10px"><div><b>${m === "kr" ? "한국" : "미국"} 컵 위드 핸들</b> · ${md(R.as_of)} 종가 기준</div>
     <div style="font-size:13px;margin-top:4px">${bull ? "🟢 M 시장: 지수가 200일선 위 · 돌파 매수 가능" : `🔴 M 시장: ${esc(R.regime || "약세")} · 돌파 실패가 많은 때라 종목 자체가 정배열일 때만, 비중 절반으로`}${dd != null ? ` · 최근 25일 분산일 ${dd}일${dd >= 5 ? " (매도 압력 큼)" : ""}` : ""}</div>
-    <div style="font-size:12px;color:#5b6b66;margin-top:4px">${R.data_n}종목 중 200일선 위·고점 근처 ${R.scanned}종목을 검사 → 컵·손잡이 ${R.found}개. 실적(C·A)·상대강도(L)·수급(I)까지 점수로 정렬했어요.</div></div>`;
+    <div style="font-size:12px;color:#5b6b66;margin-top:4px">대형주(${m === "kr" ? "시총 1조원" : "시총 100억 달러"} 이상)만 · ${R.data_n}종목 중 200일선 위·고점 근처 ${R.scanned}종목을 검사 → 컵·손잡이 ${R.found}개. 실적(C·A)·상대강도(L)·수급(I)까지 점수로 정렬했어요.</div></div>`;
   const G = [[[0, 1], "🟢 매수 범위", "피벗을 거래량 실어 넘었고 아직 +5% 안 · 오닐의 매수 자리"], [[2, 3], "🟡 돌파 대기", "손잡이 완성 · 피벗을 종가로, 거래량 1.4배 이상으로 넘는 날이 매수"],
     [[4], "⚪ 손잡이 만드는 중", "컵은 거의 완성 · 1주 이상 짧게 쉬면서 거래량이 줄면 손잡이 완성, 그 최고가가 매수점"]];
   // 패턴 + 실적(C·A)·상대강도(L)까지 통과한 종목만 본 목록에. 패턴만 있는 종목은 접어서 참고로
