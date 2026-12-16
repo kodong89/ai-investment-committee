@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 투자위원회</title>
-<meta name="description" content="투자 대가 7인 관점의 스윙 투자 심사 위원회 (Gemini 무료 API)">
+<meta name="description" content="슈퍼트렌드 스윙 매매 심사 · 무료 · 실제 일봉 데이터로 계산">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -317,12 +317,9 @@ details.x .in{padding-bottom:14px;font-size:15px}
   <div class="bar0"><span style="color:var(--lime);font-size:14px">스윙 투자 심사</span><button type="button" id="openSet">설정</button></div>
 
   <div class="setup" id="setup">
-    <h3>Gemini API 키 설정</h3>
-    <p>무료 키는 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>에서 발급해요. 키는 이 기기의 브라우저에만 저장돼요.</p>
-    <div class="rowk"><input id="key" type="password" placeholder="AIza로 시작하는 키" autocomplete="off"><button type="button" id="saveKey">저장</button></div>
-    <label>분석 모드<select id="mode"><option value="eco">절약 · 1회에 API 약 5번</option><option value="full">정밀 · 위원별 따로, 약 14번</option></select></label>
-    <label>모델<select id="model"><option value="gemini-flash-latest">gemini-flash-latest</option></select></label>
-    <div class="histw"><div style="font-size:13px;color:var(--lime);margin:14px 0 6px">지난 분석 · 눌러서 다시 보기 (API 사용 안 함)</div><div id="hist"></div></div>
+    <h3>설정</h3>
+    <p>AI·API 키 없이 실제 일봉 데이터로만 계산해요. 설정은 이 기기의 브라우저에만 저장돼요.</p>
+    <div class="histw"><div style="font-size:13px;color:var(--lime);margin:14px 0 6px">지난 분석 · 눌러서 다시 보기</div><div id="hist"></div></div>
     <label>차트 계산 서버 주소 <small style="opacity:.7">(Cloudflare Worker · 넣으면 EMA·CCI·ATR을 직접 계산)</small><input id="workerUrl" placeholder="https://aic-chart.xxxx.workers.dev" autocomplete="off"></label>
     <label>1회 매매 허용 손실 (계좌 대비 %)<input id="riskPct" inputmode="decimal" value="1.5"></label>
     <label>종목당 최대 비중 % (최대 4종목 기준)<input id="maxPos" inputmode="decimal" value="30"></label>
@@ -338,7 +335,7 @@ details.x .in{padding-bottom:14px;font-size:15px}
   <div id="tab-ana">
   <form id="f">
     <input id="tk" placeholder="종목명 또는 티커 (예: NVDA, 삼성전자)" autocomplete="off" required>
-    <button id="go" type="submit">위원회 소집</button>
+    <button id="go" type="submit">분석</button>
   </form>
   <div class="status" id="status" aria-live="polite"></div>
   <div class="err" id="err"></div>
@@ -352,12 +349,7 @@ details.x .in{padding-bottom:14px;font-size:15px}
           <div id="ncInfo" style="font-size:12.5px;line-height:1.7;color:#cfe3da;margin-top:6px"></div>
           <div id="stCard" style="display:none"></div></div>
         <button type="button" id="tvOpen" class="mini" style="margin-top:10px">트레이딩뷰로 크게 보기</button><div id="tvBox"></div></div>
-      <div class="snews" id="snews"></div>
-      <div class="snews" id="sanal"></div>
-      <div class="board" id="board"><div class="bh"><span>7인 위원 의견</span><span>눌러서 채점표 보기</span></div><div id="rows"></div></div>
-      <div class="board floor" id="floor" style="display:none"></div>
     </div>
-    <aside class="side"><div class="week" id="week"></div></aside>
   </div>
   </div>
 
@@ -383,18 +375,18 @@ details.x .in{padding-bottom:14px;font-size:15px}
       </div>
       <div class="trow" style="margin-top:14px"><label>원화 현금 (원)<input id="pfKRW" inputmode="numeric" placeholder="예: 5000000"></label><label>달러 현금 ($)<input id="pfUSD" inputmode="decimal" placeholder="예: 1200"></label></div>
     </details>
-    <button type="button" id="pfGo" class="wide">포트폴리오 점검</button>
+    <button type="button" id="pfGo" class="wide">보유 종목 점검</button>
     <div class="status" id="pfStatus"></div>
     <div id="pfOut"></div>
   </div>
 </div></section>
 
 <section class="band"><div class="wrap" id="extra"></div>
-<p class="note">각 위원은 실제 투자자 본인이 아니라 공개된 투자 철학을 바탕으로 한 AI 분석 역할입니다. 점수는 채점 기준 충족도이며 상승 확률이 아닙니다. 수치는 검색 결과를 AI가 정리한 것이라 틀릴 수 있어요. 투자 권유가 아닙니다.</p>
+<p class="note">AI 없이 실제 일봉 데이터(네이버 금융·Yahoo Finance)로 코드가 계산해요. 뉴스·실적처럼 검색이 필요한 정보는 넣지 않았어요. 점수는 내 매매법 기준 충족도이며 상승 확률이 아닙니다. 투자 권유가 아닙니다.</p>
 </section>
 <script src="st.js?v=12052330"></script>
-<script src="app.js?v=12162200"></script>
-<script src="features.js?v=12090830"></script>
+<script src="app.js?v=12162300"></script>
+<script src="features.js?v=12162300"></script>
 <script src="swing.js?v=12092300"></script>
 </body>
 </html>
