@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T18:21:10Z",
+ "updated": "2026-12-16T19:56:07Z",
  "kind": "cup",
  "markets": {
   "us": {
@@ -17,7 +17,7 @@
      "name": "Meta Platforms, Inc.",
      "ind": "Interactive Media & Services",
      "sec": "Communication Services",
-     "mcap": 1701843201560.5735,
+     "mcap": 1729386607449.2979,
      "price": 657.72,
      "verdict": "좋은 종목 · 타점 대기",
      "tier": 1,
@@ -49,9 +49,9 @@
      "fund": {
       "c_eps": 264.0,
       "c_rev": 26.1,
-      "fpe": 18.7,
+      "fpe": 19.0,
       "fg": 21.3,
-      "peg": 0.88,
+      "peg": 0.89,
       "upside": 28.2,
       "target": 842.9173
      }
@@ -63,7 +63,7 @@
      "name": "Cisco Systems, Inc.",
      "ind": "Communications Equipment",
      "sec": "Information Technology",
-     "mcap": 468481124923.5582,
+     "mcap": 474631334465.4806,
      "price": 118.44,
      "verdict": "좋은 종목 · 타점 대기",
      "tier": 1,
@@ -95,9 +95,9 @@
      "fund": {
       "c_eps": 59.2,
       "c_rev": 24.4,
-      "fpe": 19.6,
+      "fpe": 19.9,
       "fg": 60.9,
-      "peg": 0.32,
+      "peg": 0.33,
       "upside": 9.0,
       "target": 129.04167
      }
@@ -109,7 +109,7 @@
      "name": "Eli Lilly and Company",
      "ind": "Pharmaceuticals",
      "sec": "Health Care",
-     "mcap": 1191286884280.6008,
+     "mcap": 1187879719296.9111,
      "price": 1347.48,
      "verdict": "좋은 종목 · 타점 대기",
      "tier": 1,
@@ -141,9 +141,9 @@
      "fund": {
       "c_eps": 15.5,
       "c_rev": 38.6,
-      "fpe": 26.2,
+      "fpe": 26.1,
       "fg": 67.8,
-      "peg": 0.39,
+      "peg": 0.38,
       "upside": 13.4,
       "target": 1528.2257
      }
@@ -155,7 +155,7 @@
      "name": "Broadcom Inc.",
      "ind": "Semiconductors",
      "sec": "Information Technology",
-     "mcap": 1702061561551.9656,
+     "mcap": 1729724810718.6746,
      "price": 349.95,
      "verdict": "좋은 종목 · 타점 대기",
      "tier": 1,
@@ -187,8 +187,8 @@
      "fund": {
       "c_eps": 84.5,
       "c_rev": 96.7,
-      "fpe": 11.6,
-      "fg": 227.9,
+      "fpe": 11.8,
+      "fg": 229.6,
       "peg": null,
       "upside": 43.5,
       "target": 502.06512
@@ -201,7 +201,7 @@
      "name": "AbbVie Inc.",
      "ind": "Biotechnology",
      "sec": "Health Care",
-     "mcap": 505405670715.7025,
+     "mcap": 506422233499.10614,
      "price": 280.53,
      "verdict": "좋은 종목 · 타점 대기",
      "tier": 1,
@@ -233,8 +233,8 @@
      "fund": {
       "c_eps": 2167.7,
       "c_rev": 10.3,
-      "fpe": 17.6,
-      "fg": 178.7,
+      "fpe": 17.7,
+      "fg": 178.8,
       "peg": null,
       "upside": 14.1,
       "target": 320.07407
@@ -247,7 +247,7 @@
      "name": "Visa Inc.",
      "ind": "Transaction & Payment Processing Services",
      "sec": "Financials",
-     "mcap": 783863222338.029,
+     "mcap": 781765885747.029,
      "price": 417.06,
      "verdict": "좋은 종목 · 타점 대기",
      "tier": 1,
@@ -293,7 +293,7 @@
      "name": "Mastercard Incorporated",
      "ind": "Transaction & Payment Processing Services",
      "sec": "Financials",
-     "mcap": 562030570947.3289,
+     "mcap": 560253337644.4519,
      "price": 639.88,
      "verdict": "좋은 종목 · 타점 대기",
      "tier": 1,
@@ -325,9 +325,9 @@
      "fund": {
       "c_eps": 17.9,
       "c_rev": 14.0,
-      "fpe": 27.9,
-      "fg": 21.2,
-      "peg": 1.31,
+      "fpe": 27.7,
+      "fg": 21.3,
+      "peg": 1.3,
       "upside": 14.6,
       "target": 733.45874
      }
@@ -339,7 +339,7 @@
      "name": "Amazon.com, Inc.",
      "ind": "Broadline Retail",
      "sec": "Consumer Discretionary",
-     "mcap": 2685552191245.7515,
+     "mcap": 2700473219938.7827,
      "price": 250.87,
      "verdict": "타점이지만 시장 약세 · 정배열 아님",
      "tier": 1,
@@ -373,8 +373,8 @@
      "fund": {
       "c_eps": -2.4,
       "c_rev": 12.1,
-      "fpe": 22.7,
-      "fg": -13.0,
+      "fpe": 22.8,
+      "fg": -11.6,
       "peg": null,
       "upside": 30.4,
       "target": 327.2036
@@ -387,7 +387,7 @@
      "name": "ExxonMobil Holdings Corporation",
      "ind": "Integrated Oil & Gas",
      "sec": "Energy",
-     "mcap": 597728459739.8004,
+     "mcap": 598319964422.499,
      "price": 146.63,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -433,7 +433,7 @@
      "name": "Microsoft Corporation",
      "ind": "Systems Software",
      "sec": "Information Technology",
-     "mcap": 3145735377664.6772,
+     "mcap": 3155241577514.4756,
      "price": 422.28,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -465,9 +465,9 @@
      "fund": {
       "c_eps": 32.0,
       "c_rev": 18.8,
-      "fpe": 17.5,
-      "fg": 26.4,
-      "peg": 0.66,
+      "fpe": 17.6,
+      "fg": 26.3,
+      "peg": 0.67,
       "upside": 50.3,
       "target": 634.695
      }
@@ -479,7 +479,7 @@
      "name": "NVIDIA Corporation",
      "ind": "Semiconductors",
      "sec": "Information Technology",
-     "mcap": 2882759948730.4688,
+     "mcap": 2946719970703.125,
      "price": 119.22,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -511,9 +511,9 @@
      "fund": {
       "c_eps": 104.6,
       "c_rev": 103.2,
-      "fpe": 7.2,
+      "fpe": 7.4,
       "fg": 85.1,
-      "peg": 0.08,
+      "peg": 0.09,
       "upside": 94.7,
       "target": 232.0731
      }
@@ -525,7 +525,7 @@
      "name": "Micron Technology, Inc.",
      "ind": "Semiconductors",
      "sec": "Information Technology",
-     "mcap": 891558996149.4443,
+     "mcap": 909927905234.5135,
      "price": 743.26,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -571,7 +571,7 @@
      "name": "Johnson & Johnson",
      "ind": "Pharmaceuticals",
      "sec": "Health Care",
-     "mcap": 615765876777.7786,
+     "mcap": 613382663123.3279,
      "price": 255.67,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -603,7 +603,7 @@
      "fund": {
       "c_eps": -95.9,
       "c_rev": 5.9,
-      "fpe": 22.7,
+      "fpe": 22.6,
       "fg": 73.4,
       "peg": 0.31,
       "upside": 11.9,
@@ -617,7 +617,7 @@
      "name": "Apple Inc.",
      "ind": "Technology Hardware, Storage & Peripherals",
      "sec": "Information Technology",
-     "mcap": 4745483854705.2,
+     "mcap": 4756673918676.88,
      "price": 327.68,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -649,7 +649,7 @@
      "fund": {
       "c_eps": 11.8,
       "c_rev": 11.7,
-      "fpe": 30.9,
+      "fpe": 31.0,
       "fg": 19.5,
       "peg": 1.59,
       "upside": 6.9,
@@ -663,7 +663,7 @@
      "name": "Advanced Micro Devices, Inc.",
      "ind": "Semiconductors",
      "sec": "Information Technology",
-     "mcap": 729734967852.4612,
+     "mcap": 747320191091.365,
      "price": 415.79,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -695,8 +695,8 @@
      "fund": {
       "c_eps": 95.3,
       "c_rev": 44.7,
-      "fpe": 25.1,
-      "fg": 276.2,
+      "fpe": 25.6,
+      "fg": 276.9,
       "peg": null,
       "upside": 54.7,
       "target": 643.1306
@@ -709,7 +709,7 @@
      "name": "JP Morgan Chase & Co.",
      "ind": "Diversified Banks",
      "sec": "Financials",
-     "mcap": 770365752740.6775,
+     "mcap": 773950841786.3816,
      "price": 290.41,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -741,7 +741,7 @@
      "fund": {
       "c_eps": 6.3,
       "c_rev": 10.2,
-      "fpe": 11.3,
+      "fpe": 11.4,
       "fg": 8.9,
       "peg": 1.27,
       "upside": 28.4,
@@ -755,7 +755,7 @@
      "name": "Walmart Inc.",
      "ind": "Consumer Staples Merchandise Retail",
      "sec": "Consumer Staples",
-     "mcap": 948632717945.6523,
+     "mcap": 948553516330.9957,
      "price": 120.36,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -788,8 +788,8 @@
       "c_eps": -19.5,
       "c_rev": 5.2,
       "fpe": 37.1,
-      "fg": 17.0,
-      "peg": 2.19,
+      "fg": 22.7,
+      "peg": 1.64,
       "upside": 13.7,
       "target": 136.80489
      }
@@ -801,7 +801,7 @@
      "name": "Alphabet Inc.",
      "ind": "Interactive Media & Services",
      "sec": "Communication Services",
-     "mcap": 3238485645080.5664,
+     "mcap": 3270256900817.871,
      "price": 262.57,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -833,7 +833,7 @@
      "fund": {
       "c_eps": -24.3,
       "c_rev": 24.7,
-      "fpe": 17.1,
+      "fpe": 17.3,
       "fg": -19.5,
       "peg": null,
       "upside": 49.4,
@@ -847,7 +847,7 @@
      "name": "Berkshire Hathaway Inc. New",
      "ind": "Multi-Sector Holdings",
      "sec": "Financials",
-     "mcap": 1183335946841.4119,
+     "mcap": 1181615091449.4963,
      "price": 554.25,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -893,7 +893,7 @@
      "name": "Tesla, Inc.",
      "ind": "Automobile Manufacturers",
      "sec": "Consumer Discretionary",
-     "mcap": 1433665355265.6396,
+     "mcap": 1449990144254.5962,
      "price": 366.18,
      "verdict": "매수 금지 · 슈퍼트렌드 빨강",
      "tier": 3,
@@ -925,7 +925,7 @@
      "fund": {
       "c_eps": -42.7,
       "c_rev": -0.2,
-      "fpe": 167.6,
+      "fpe": 169.4,
       "fg": 140.6,
       "peg": null,
       "upside": 11.1,
@@ -2253,7 +2253,7 @@
       "cci": -239,
       "stop": null,
       "stop_why": null,
-      "res": 135686.28,
+      "res": 135686.27,
       "rr": null
      },
      "r3": -24.1,
@@ -2299,7 +2299,7 @@
       "cci": -274,
       "stop": null,
       "stop_why": null,
-      "res": 112289.65,
+      "res": 112289.64,
       "rr": null
      },
      "r3": -22.6,
