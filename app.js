@@ -146,6 +146,7 @@ $("workerUrl").value = cfg.worker || ""; $("workerUrl").addEventListener("change
 $("riskPct").value = cfg.riskPct ?? 1.5; $("riskPct").addEventListener("change", () => { cfg.riskPct = $("riskPct").value; saveCfg(); });
 $("maxPos").value = cfg.maxPos ?? 30; $("maxPos").addEventListener("change", () => { cfg.maxPos = $("maxPos").value; saveCfg(); });
 
+const GROUND_MODEL = "gemini-2.5-flash";   // 무료 키에서 구글 검색을 쓸 수 있는 모델
 let MODELS = null;   // 이 키로 쓸 수 있는 모델 (혼잡할 때 대신 쓸 모델 고르기용)
 async function loadModels() {
   try {
@@ -192,7 +193,11 @@ async function gemini(prompt, { search = false, urls = false, label = "", raw = 
       try { s = JSON.stringify(await r.json()); const d = s.match(/"retryDelay":"(\d+)/); if (d) wait = Math.min(60, +d[1] + 2); daily = /PerDay/i.test(s); } catch (e) {}
       last = { status: r.status, msg: (s.match(/"message":"([^"]{0,140})/) || [])[1] || "" };
       // 구글 검색 도구가 한도(무료 키는 검색 한도가 따로·작음)나 혼잡으로 막히면 검색 없이 계속
-      if (body.tools && (daily || /search|grounding|limit: ?0/i.test(s) || i >= 1)) { noTools(); setStatus(`${label} · 구글 검색이 막혀 검색 없이 진행`); await sleep(1500); continue; }
+      // 무료 키는 Gemini 3 계열에서 구글 검색이 막혀요 → 먼저 2.5 Flash로 검색을 시도하고, 그것도 막히면 검색 없이
+      if (body.tools && (daily || /search|grounding|limit: ?0/i.test(s) || i >= 1)) {
+        if (model !== GROUND_MODEL) { model = GROUND_MODEL; setStatus(`${label} · 구글 검색은 ${GROUND_MODEL}로 진행`); await sleep(1000); continue; }
+        noTools(); setStatus(`${label} · 구글 검색이 막혀 검색 없이 진행`); await sleep(1500); continue;
+      }
       // 모델이 붐비면(503) 같은 키의 다른 모델로
       if (r.status === 503 && i >= 1) { const alt = (MODELS || []).find(n => n !== model && /flash/.test(n) && !/preview|exp/.test(n)); if (alt) { model = alt; setStatus(`${label} · ${cfg.model} 혼잡 → ${alt}로 진행`); await sleep(1000); continue; } }
       if (daily) { const e = new Error("오늘 무료 호출 한도를 다 썼어요. 한도는 한국시간 오후 4~5시쯤 초기화돼요. 설정에서 다른 모델을 고르면 별도 한도로 계속 쓸 수 있어요."); e.status = 429; throw e; }
