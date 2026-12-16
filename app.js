@@ -146,13 +146,14 @@ $("workerUrl").value = cfg.worker || ""; $("workerUrl").addEventListener("change
 $("riskPct").value = cfg.riskPct ?? 1.5; $("riskPct").addEventListener("change", () => { cfg.riskPct = $("riskPct").value; saveCfg(); });
 $("maxPos").value = cfg.maxPos ?? 30; $("maxPos").addEventListener("change", () => { cfg.maxPos = $("maxPos").value; saveCfg(); });
 
+let MODELS = null;   // 이 키로 쓸 수 있는 모델 (혼잡할 때 대신 쓸 모델 고르기용)
 async function loadModels() {
   try {
     const r = await fetch(`${API}/models?pageSize=200`, { headers: { "x-goog-api-key": cfg.key } });
     if (!r.ok) return;
     const ids = ((await r.json()).models || []).filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
       .map(m => m.name.replace(/^models\//, "")).filter(n => /^gemini/.test(n) && !/(image|tts|live|audio|embedding|robotics|translate)/.test(n));
-    const list = ["gemini-flash-latest", ...ids.filter(n => n !== "gemini-flash-latest")];
+    const list = ["gemini-flash-latest", ...ids.filter(n => n !== "gemini-flash-latest")]; MODELS = ids;
     $("model").innerHTML = list.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
     if (!list.includes(cfg.model)) cfg.model = list[0];
     $("model").value = cfg.model; return list;
@@ -172,11 +173,13 @@ function parseJSON(t) {
 }
 async function gemini(prompt, { search = false, urls = false, label = "", raw = null } = {}) {
   const body = { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3 } };
+  let model = cfg.model, last = null;
+  const noTools = () => { delete body.tools; body.generationConfig.responseMimeType = "application/json"; body.contents[0].parts[0].text += "\n(검색을 쓸 수 없으면 알고 있는 가장 최근 값으로 답하라)"; };
   if (search || urls) { body.tools = []; if (search) body.tools.push({ google_search: {} }); if (urls) body.tools.push({ url_context: {} }); } else body.generationConfig.responseMimeType = "application/json";
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 5; i++) {
     let r;
     try {
-      r = await fetch(`${API}/models/${encodeURIComponent(cfg.model)}:generateContent`, {
+      r = await fetch(`${API}/models/${encodeURIComponent(model)}:generateContent`, {
         method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": cfg.key }, body: JSON.stringify(body) });
     } catch (netErr) {
       // 네트워크 끊김(Safari "Load failed", Chrome "Failed to fetch"): 잠시 후 재시도
@@ -185,8 +188,13 @@ async function gemini(prompt, { search = false, urls = false, label = "", raw = 
       continue;
     }
     if (r.status === 429 || r.status === 503) {
-      let wait = 20, daily = false;
-      try { const s = JSON.stringify(await r.json()); const d = s.match(/"retryDelay":"(\d+)/); if (d) wait = Math.min(60, +d[1] + 2); daily = /PerDay/i.test(s); } catch (e) {}
+      let wait = 20, daily = false, s = "";
+      try { s = JSON.stringify(await r.json()); const d = s.match(/"retryDelay":"(\d+)/); if (d) wait = Math.min(60, +d[1] + 2); daily = /PerDay/i.test(s); } catch (e) {}
+      last = { status: r.status, msg: (s.match(/"message":"([^"]{0,140})/) || [])[1] || "" };
+      // 구글 검색 도구가 한도(무료 키는 검색 한도가 따로·작음)나 혼잡으로 막히면 검색 없이 계속
+      if (body.tools && (daily || /search|grounding|limit: ?0/i.test(s) || i >= 1)) { noTools(); setStatus(`${label} · 구글 검색이 막혀 검색 없이 진행`); await sleep(1500); continue; }
+      // 모델이 붐비면(503) 같은 키의 다른 모델로
+      if (r.status === 503 && i >= 1) { const alt = (MODELS || []).find(n => n !== model && /flash/.test(n) && !/preview|exp/.test(n)); if (alt) { model = alt; setStatus(`${label} · ${cfg.model} 혼잡 → ${alt}로 진행`); await sleep(1000); continue; } }
       if (daily) { const e = new Error("오늘 무료 호출 한도를 다 썼어요. 한도는 한국시간 오후 4~5시쯤 초기화돼요. 설정에서 다른 모델을 고르면 별도 한도로 계속 쓸 수 있어요."); e.status = 429; throw e; }
       for (let s = wait; s > 0; s--) { setStatus(`${label} · 무료 한도 대기 ${s}초`); await sleep(1000); }
       continue;
@@ -194,7 +202,7 @@ async function gemini(prompt, { search = false, urls = false, label = "", raw = 
     if (!r.ok) {
       let m = `HTTP ${r.status}`; try { m = (await r.json()).error?.message || m; } catch (e) {}
       // 검색 도구를 이 모델/키에서 못 쓰면 검색 없이 다시
-      if (r.status === 400 && body.tools && /search|grounding|tool/i.test(m)) { delete body.tools; body.generationConfig.responseMimeType = "application/json"; body.contents[0].parts[0].text += "\n(검색을 쓸 수 없으면 알고 있는 가장 최근 값으로 답하라)"; continue; }
+      if (r.status === 400 && body.tools && /search|grounding|tool/i.test(m)) { noTools(); continue; }
       const e = new Error(m); e.status = r.status; throw e;
     }
     const j = await r.json(), c = j.candidates?.[0];
@@ -209,7 +217,8 @@ async function gemini(prompt, { search = false, urls = false, label = "", raw = 
       continue;
     }
   }
-  const e = new Error(`${label}: 무료 한도 초과 또는 응답 오류가 계속돼요. 1~2분 뒤 다시 시도해 주세요.`); e.status = 429; throw e;
+  const why = !last ? "응답 오류가 계속돼요" : last.status === 503 ? "구글 AI 서버가 붐벼요(503)" : `무료 한도 초과(429)${last.msg ? " · " + last.msg.slice(0, 90) : ""}`;
+  const e = new Error(`${label}: ${why}. 1~2분 뒤 다시 시도해 주세요.`); e.status = 429; throw e;
 }
 const today = () => new Date().toISOString().slice(0, 10);
 
