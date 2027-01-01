@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T08:07:32Z",
+ "updated": "2027-01-01T16:00:51Z",
  "kind": "cup",
  "markets": {
   "us": {
@@ -2710,7 +2710,7 @@
       "cci": -18,
       "stop": null,
       "stop_why": null,
-      "res": 113846.51,
+      "res": 113846.52,
       "rr": null
      },
      "r3": -15.1,
